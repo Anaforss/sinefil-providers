@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Standalone guard: main manifest is one-entry-per-site, selectable, hash-consistent. Run: python3 tests/test_manifest_dedupe.py"""
 import hashlib, json, os, unittest
+from pathlib import Path
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def J(n):
     with open(os.path.join(R, n), encoding="utf-8") as f: return json.load(f)
@@ -27,10 +28,27 @@ class T(unittest.TestCase):
             for r in g["removedIds"]: self.assertNotIn(r, ids)
         self.assertEqual(self.c["after"], len(self.s))
         self.assertEqual(self.c["before"] - self.c["after"], sum(len(g["removedIds"]) for g in self.c["groups"]))
-    def test_alternates_are_exactly_removed(self):
-        alt = {x["id"] for x in J("manifest.alternates.json")["scrapers"]}
-        self.assertEqual(alt, {r for g in self.c["groups"] for r in g["removedIds"]})
-        self.assertFalse(alt & {x["id"] for x in self.s})
+    def test_provider_tree_contains_only_flat_canonical_scripts(self):
+        provider_dir = Path(R) / "providers"
+        actual = {f.relative_to(R).as_posix() for f in provider_dir.iterdir()}
+        expected = {x["filename"] for x in self.s}
+        self.assertEqual(len(expected), len(self.s))
+        self.assertEqual(actual, expected)
+        self.assertEqual(set(self.src), expected)
+        self.assertTrue(all(f.is_file() and f.suffix == ".js" for f in provider_dir.iterdir()))
+    def test_alternates_survive_as_provenance_not_imports(self):
+        self.assertFalse(Path(R, "manifest.alternates.json").exists())
+        archived = {r["file"] for r in self.c["archivedProviderSources"]}
+        self.assertEqual(archived, {g["files"][i] for g in self.c["groups"] for i in g["removedIds"]}
+                         | {r["filename"] for r in self.c["retiredProviders"]})
+        for g in self.c["groups"]:
+            canonical = next(x for x in self.s if x["id"] == g["keptId"])
+            self.assertEqual(g["files"][g["keptId"]], canonical["filename"])
+    def test_all_import_views_use_the_canonical_paths(self):
+        by_id = {x["id"]: x for x in self.s}
+        for manifest in Path(R).glob("manifest*.json"):
+            for entry in J(manifest.name)["scrapers"]:
+                self.assertEqual(entry["filename"], by_id[entry["id"]]["filename"])
     def test_verified_subset_kept(self):
         ids = {x["id"] for x in self.s}
         for x in J("manifest.verified.json")["scrapers"]: self.assertIn(x["id"], ids)
@@ -54,10 +72,9 @@ class T(unittest.TestCase):
     def test_anime_only_providers_are_not_importable(self):
         retired = {"animecix", "animecix-turkish-nuvio", "anizm", "animom", "animeprax",
                    "anizium", "asyaanimeleri", "sonanime", "seicode"}
-        for manifest in ("manifest.json", "manifest.all-sources.json", "manifest.alternates.json",
-                         "manifest.verified.json", "manifest.quarantine.json"):
-            with self.subTest(manifest=manifest):
-                self.assertFalse(retired & {entry["id"] for entry in J(manifest)["scrapers"]})
+        for manifest in Path(R).glob("manifest*.json"):
+            with self.subTest(manifest=manifest.name):
+                self.assertFalse(retired & {entry["id"] for entry in J(manifest.name)["scrapers"]})
     def test_canonical_catalog_keeps_one_implementation_per_shared_feed(self):
         ids = {x["id"] for x in self.s}
         self.assertTrue({"vidmody", "anthology_m3u"} <= ids)

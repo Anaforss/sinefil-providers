@@ -1,6 +1,6 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.17.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.18.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
@@ -9,7 +9,7 @@ Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 
 ## Dürüst durum
 - Varsayılan `manifest.json` 12 seçili sağlayıcı içerir. Animeye özel kaynaklar tüm import listelerinden çıkarıldı; çizgi film ile karma film/dizi katalogları korundu. Lanettirr servisi gerekmez. Dizibal ve TMDB ile eşleştirme yapan diğer sağlayıcılar için TMDB API anahtarı gerekir.
-- `manifest.all-sources.json` 48 benzersiz kaynağı `enabled: true` ile listeler. MoonVidmodyFilmDizi için mevcut Vidmody, ayrı MoOnCrOwN film/dizi M3U kayıtları için iki listeyi de okuyan Anthology M3U seçildi. Aynı oynatıcıyı kullanıp farklı katalog sunan kaynaklar ayrı kaldı. Eşlemeler ve emekliye ayrılan kaynaklar `CANONICAL.json` dosyasındadır; eşdeğer uygulama alternatifleri `manifest.alternates.json` içinde tutulur. Bu değişiklik canlı oynatma doğrulaması değildir.
+- `manifest.all-sources.json` 48 benzersiz kaynağı `enabled: true` ile listeler. Her biri doğrudan `providers/` altında tek JS dosyasıdır; kaynak depolarına göre alt klasör yoktur. Aynı oynatıcıyı kullanıp farklı katalog sunan kaynaklar ayrı kaldı. Eşlemeler ve kaldırılan dosyaların geçmişteki konumu `CANONICAL.json` içinde kayıtlıdır. `manifest.alternates.json` artık yayımlanmıyor. Bu değişiklik canlı oynatma doğrulaması değildir.
 - Tam liste çalışıyor anlamına gelmez; yalnızca 5 aday doğrulama sürecinden geçmiştir, diğerlerinin durumu bilinmiyor/doğrulanmadı.
 - `manifest.verified.json`: önceki testte akış URL'si üreten 5 sağlayıcı. `manifest.quarantine.json`: 43 kısmi veya doğrulanmamış sağlayıcı.
 - Bazı sağlayıcılar çalışma anında üçüncü taraf ham GitHub dosyalarını/yapılandırmasını çeker; paket tamamen bağımsız değildir.

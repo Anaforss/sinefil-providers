@@ -1,7 +1,7 @@
 // Kalite seçimi: Dzen MPD'deki GERÇEK yükseklikler başına bir giriş; her biri farklı istek (fragment) taşır.
 // MPD'ler SENTETİK (ffmpeg testsrc ile üretilmiş fixture'ın yapısı); ağ yanıtları mock.
 const assert = require('assert'), fs = require('fs'), path = require('path');
-const code = fs.readFileSync(path.join(__dirname, '..', 'providers/wekmed/cizgimax.js'), 'utf8');
+const code = fs.readFileSync(path.join(__dirname, '..', 'providers/cizgimax.js'), 'utf8');
 const servers = [{ type: 'iframe', src: '/oynat/?t=SYNTH_DZEN', label: 'Dublaj - Dzen', embedId: 1 }];
 const page = '<script>var servers = JSON.parse(atob("' + Buffer.from(JSON.stringify(servers)).toString('base64') + '"));</script>';
 const rep = (id, h, bw, codec) => '<Representation bandwidth="' + bw + '" id="' + id + '" mimeType="video/mp4" codecs="' + (codec || 'avc1.42c028') + '" width="' + Math.round(h * 16 / 9) + '" height="' + h + '"><BaseURL>v' + id + '.mp4</BaseURL></Representation>';

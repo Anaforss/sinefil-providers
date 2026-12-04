@@ -6,7 +6,7 @@
 // 5) Site geçici 503 verirse istek yeniden denenmeli.
 // 3) Bölüm sayfası önbelleği atlayan benzersiz sorguyla istenmeli (eski sayfadaki /oynat/ jetonu süresi dolmuş olur).
 const assert = require('assert'), fs = require('fs'), path = require('path');
-const file = process.env.CIZGIMAX_CODE || path.join(__dirname, '..', 'providers/wekmed/cizgimax.js');
+const file = process.env.CIZGIMAX_CODE || path.join(__dirname, '..', 'providers/cizgimax.js');
 const code = fs.readFileSync(file, 'utf8');
 const SUGGEST = {
   'Ben 10': [

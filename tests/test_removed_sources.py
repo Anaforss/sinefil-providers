@@ -6,7 +6,7 @@ NAMES = re.compile(r"hdfilmcehennemi|filmmodu|ddizibox", re.I)
 CIZGI_SHA = "ac8ce12d81bf3cab66bf25a5df97054846909a962fdec6423e1f9fd69caf135c"
 class T(unittest.TestCase):
     def test_cizgimax_bytes_unchanged(self):
-        with open(os.path.join(R, "providers/wekmed/cizgimax.js"), "rb") as f:
+        with open(os.path.join(R, "providers/cizgimax.js"), "rb") as f:
             self.assertEqual(hashlib.sha256(f.read()).hexdigest(), CIZGI_SHA)
     def test_no_references_in_tracked_files(self):
         files = subprocess.run(["git", "ls-files"], cwd=R, capture_output=True, text=True, check=True).stdout.split("\n")

@@ -2,7 +2,7 @@
 // labels 'Dublaj - Dzen' and 'Vidmoly', src=/oynat/?t=<TOKEN>. Tokens/hosts below are SYNTHETIC.
 // Fetch responses are synthetic mocks (site is behind a Cloudflare challenge for non-browser clients).
 const assert = require('assert'), fs = require('fs'), path = require('path');
-const code = fs.readFileSync(path.join(__dirname, '..', 'providers/wekmed/cizgimax.js'), 'utf8');
+const code = fs.readFileSync(path.join(__dirname, '..', 'providers/cizgimax.js'), 'utf8');
 const servers = [
   { type: 'iframe', src: '/oynat/?t=SYNTH_DZEN', label: 'Dublaj - Dzen', lang: 'dub', embedId: 1 },
   { type: 'iframe', src: '/oynat/?t=SYNTH_VIDMOLY', label: 'Vidmoly', lang: 'dub', embedId: 2 },

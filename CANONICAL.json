@@ -1,5 +1,5 @@
 {
-  "manifestVersion": "1.0.17",
+  "manifestVersion": "1.0.18",
   "before": 63,
   "after": 48,
   "removed": 15,
@@ -16,7 +16,7 @@
         "JetFilmizle (mooncrown)"
       ],
       "files": {
-        "jetfilmizle-wekmed": "providers/wekmed/jetfilmizle.js",
+        "jetfilmizle-wekmed": "providers/jetfilmizle.js",
         "jetfilmizle-mooncrown": "providers/mooncrown/jetfilmizle.js"
       }
     },
@@ -34,7 +34,7 @@
         "WebteIzle (mooncrown)"
       ],
       "files": {
-        "webteizle-wekmed": "providers/wekmed/webteizle.js",
+        "webteizle-wekmed": "providers/webteizle.js",
         "webteizle": "providers/anthology/webteizle.js",
         "webteizle-mooncrown": "providers/mooncrown/webteizle.js"
       }
@@ -51,7 +51,7 @@
         "SezonlukDizi (mooncrown)"
       ],
       "files": {
-        "sezonlukdizi-wekmed": "providers/wekmed/sezonlukdizi.js",
+        "sezonlukdizi-wekmed": "providers/sezonlukdizi.js",
         "sezonlukdizi-mooncrown": "providers/mooncrown/sezonlukdizi.js"
       }
     },
@@ -69,7 +69,7 @@
         "FullHdFilmizlesene (mooncrown)"
       ],
       "files": {
-        "fullhdfilm": "providers/turkish-nuvio/fullhdfilm.js",
+        "fullhdfilm": "providers/fullhdfilm.js",
         "fullhdfilmizlesene-wekmed": "providers/wekmed/fullhdfilmizlesene.js",
         "fullhdfilmizlesene-mooncrown": "providers/mooncrown/fullhdfilmizlesene.js"
       }
@@ -88,7 +88,7 @@
         "SineWix (mooncrown)"
       ],
       "files": {
-        "sinewix": "providers/anthology/sinewix.js",
+        "sinewix": "providers/sinewix.js",
         "sinewix-wekmed": "providers/wekmed/sinewix.js",
         "sinewix-mooncrown": "providers/mooncrown/sinewix.js"
       }
@@ -107,7 +107,7 @@
         "DiziYou (mooncrown)"
       ],
       "files": {
-        "diziyou": "providers/anthology/diziyou.js",
+        "diziyou": "providers/diziyou.js",
         "diziyou-wekmed": "providers/wekmed/diziyou.js",
         "diziyou-mooncrown": "providers/mooncrown/diziyou.js"
       }
@@ -124,7 +124,7 @@
         "Vidlink (mooncrown)"
       ],
       "files": {
-        "vidlink": "providers/anthology/vidlink.js",
+        "vidlink": "providers/vidlink.js",
         "vidlink-mooncrown": "providers/mooncrown/vidlink.js"
       }
     },
@@ -140,7 +140,7 @@
         "SinemaCx (mooncrown)"
       ],
       "files": {
-        "sinemacx": "providers/anthology/sinemacx.js",
+        "sinemacx": "providers/sinemacx.js",
         "sinemacx-mooncrown": "providers/mooncrown/sinemacx.js"
       }
     },
@@ -156,7 +156,7 @@
         "MoonVidmodyFilmDizi"
       ],
       "files": {
-        "vidmody": "providers/anthology/vidmody.js",
+        "vidmody": "providers/vidmody.js",
         "moonvidmodyfilmdizi-mooncrown": "providers/mooncrown/moonvidmodyfilmdizi.js"
       }
     },
@@ -174,13 +174,13 @@
         "MoOnCrOwNDiziM3U"
       ],
       "files": {
-        "anthology_m3u": "providers/anthology/anthology_m3u.js",
+        "anthology_m3u": "providers/anthology_m3u.js",
         "MoOnCrOwNFilmM3U-mooncrown": "providers/mooncrown/MoOnCrOwNFilmM3U.js",
         "MoOnCrOwNDiziM3U-mooncrown": "providers/mooncrown/MoOnCrOwNDiziM3U.js"
       }
     }
   ],
-  "note": "before/after sayıları anime nedeniyle emekliye ayrılanları içermez. Alternatif ve emekli kod dosyaları SOURCES.json ile birlikte depoda korunur. Aynı oynatıcıyı kullanmak tek başına aynı katalog demek değildir. Seçimler canlı oynatma kanıtı değildir.",
+  "note": "Aktif sağlayıcılar tek providers/ dizinindedir. Alternatif ve animeye özel dosyalar yalnızca archiveCommit ile belirtilen Git geçmişinde bulunur; eski yollar ve kaynak izleri burada korunur. before/after sayıları anime nedeniyle emekliye ayrılanları içermez.",
   "retiredProviders": [
     {
       "id": "animecix",
@@ -226,6 +226,446 @@
       "id": "sonanime",
       "filename": "providers/anthology/sonanime.js",
       "reason": "Animeye odaklanan katalog; kullanıcı isteğiyle tüm import listelerinden çıkarıldı."
+    }
+  ],
+  "archiveCommit": "1cf5af63ac2fd579495bec1cf1a15425664c44af",
+  "archivedProviderSources": [
+    {
+      "file": "providers/wekmed/fullhdfilmizlesene.js",
+      "origin_repo": "Wekmed/nuvio",
+      "origin_sha": "c48881cb0b6ce191af3eba4163f2f8016ae3531d",
+      "origin_path": "providers/fullhdfilmizlesene.js",
+      "origin_id": "fullhdfilmizlesene",
+      "origin_version": "1.0.0",
+      "originalSha256": "e221975016b50482d5b425f32b3f130ffb70920e0276d31c46e27293d667579b",
+      "vendoredSha256": "a71d1b4eeb9fc0be31122abfbf68c6cac57de614454b07870dd3796c3e982d4f",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "NONE-FOUND",
+      "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
+      "permissionBasis": "user-reported-permission",
+      "permissionDate": "2026-11-15"
+    },
+    {
+      "file": "providers/wekmed/sinewix.js",
+      "origin_repo": "Wekmed/nuvio",
+      "origin_sha": "c48881cb0b6ce191af3eba4163f2f8016ae3531d",
+      "origin_path": "providers/sinewix.js",
+      "origin_id": "sinewix",
+      "origin_version": "1.0.0",
+      "originalSha256": "d778207af2d7cdcc8322235978f61711065ebcdb5e8526d38b6c050ebcc44c27",
+      "vendoredSha256": "cc59129cad4d70a43cc78cd7e503760bf59e5ad5fff836a6c9f4114f950bba43",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed",
+        "client-key-removed"
+      ],
+      "spdx": "NONE-FOUND",
+      "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
+      "permissionBasis": "user-reported-permission",
+      "permissionDate": "2026-11-15"
+    },
+    {
+      "file": "providers/wekmed/diziyou.js",
+      "origin_repo": "Wekmed/nuvio",
+      "origin_sha": "c48881cb0b6ce191af3eba4163f2f8016ae3531d",
+      "origin_path": "providers/diziyou.js",
+      "origin_id": "diziyou",
+      "origin_version": "1.0.0",
+      "originalSha256": "8fda72c358f800c683e516f4548e83442413e05e0eeb6b2396d12aa5245fbc69",
+      "vendoredSha256": "6caa471ae5ada46042bdc51d3cf3d9132a2db32ac8d6c5063db9fa101921b2d1",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "NONE-FOUND",
+      "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
+      "permissionBasis": "user-reported-permission",
+      "permissionDate": "2026-11-15"
+    },
+    {
+      "file": "providers/anthology/animecix.js",
+      "origin_repo": "falsisdev/anthology",
+      "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",
+      "origin_path": "providers/animecix.js",
+      "origin_id": "animecix",
+      "origin_version": "1.8.39",
+      "originalSha256": "76b8e877164285d401dcf1cd7c21efb6e13bc17496be302f837586f4cb7841eb",
+      "vendoredSha256": "69a8c75c6fcf0783b43c4a8ac8f28ee6ca72c907488384559299f12f64b5bde1",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed",
+        "client-key-removed"
+      ],
+      "spdx": "GPL-3.0",
+      "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
+      "permissionBasis": "published-licence",
+      "permissionDate": null
+    },
+    {
+      "file": "providers/anthology/anizm.js",
+      "origin_repo": "falsisdev/anthology",
+      "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",
+      "origin_path": "providers/anizm.js",
+      "origin_id": "anizm",
+      "origin_version": "1.8.39",
+      "originalSha256": "8809643d58279594551aef445f80ef32c7094faae0889ea30333e2a0f2282d44",
+      "vendoredSha256": "c37cb7ac8b99407516b4b7bb54552519f97872fbc332c055652a5ab56ac463a4",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "GPL-3.0",
+      "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
+      "permissionBasis": "published-licence",
+      "permissionDate": null
+    },
+    {
+      "file": "providers/anthology/animom.js",
+      "origin_repo": "falsisdev/anthology",
+      "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",
+      "origin_path": "providers/animom.js",
+      "origin_id": "animom",
+      "origin_version": "1.8.39",
+      "originalSha256": "3703215e1fe97b900db35cb75381d3e6dcd03db784aec82e110efbcb73ec74a8",
+      "vendoredSha256": "7df5a55635e072043164572c10ac2da87710b5ceb1c2e276bbc9775c5cedf65e",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "GPL-3.0",
+      "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
+      "permissionBasis": "published-licence",
+      "permissionDate": null
+    },
+    {
+      "file": "providers/anthology/animeprax.js",
+      "origin_repo": "falsisdev/anthology",
+      "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",
+      "origin_path": "providers/animeprax.js",
+      "origin_id": "animeprax",
+      "origin_version": "1.8.39",
+      "originalSha256": "f5eb4fb690d0fef11dc71c10befdfa2372b1988212a06aa004152afff4943cdf",
+      "vendoredSha256": "55426a8861f347ec7dfe7b7bf99941e1942aaef775b370b489b640805eba5d07",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "GPL-3.0",
+      "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
+      "permissionBasis": "published-licence",
+      "permissionDate": null
+    },
+    {
+      "file": "providers/anthology/anizium.js",
+      "origin_repo": "falsisdev/anthology",
+      "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",
+      "origin_path": "providers/anizium.js",
+      "origin_id": "anizium",
+      "origin_version": "1.8.39",
+      "originalSha256": "2b9f7eeb553c9c85621a20ff3c067c0879b794190a1d8e3e28ad40e41b652c0c",
+      "vendoredSha256": "7c5bbf17f9b2afe52414b1471e4e6785974bc75067f54c50444aad7a8c589bd7",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed",
+        "client-key-removed"
+      ],
+      "spdx": "GPL-3.0",
+      "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
+      "permissionBasis": "published-licence",
+      "permissionDate": null
+    },
+    {
+      "file": "providers/anthology/asyaanimeleri.js",
+      "origin_repo": "falsisdev/anthology",
+      "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",
+      "origin_path": "providers/asyaanimeleri.js",
+      "origin_id": "asyaanimeleri",
+      "origin_version": "1.8.39",
+      "originalSha256": "8e814c5210348cb89bb33760d1cf60682018f8d0ff45dedba1ab844653f1de2a",
+      "vendoredSha256": "c8b232908a666774e728b003923b624177faf18b31dc0b221ee7d7597c6eaaea",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "GPL-3.0",
+      "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
+      "permissionBasis": "published-licence",
+      "permissionDate": null
+    },
+    {
+      "file": "providers/anthology/sonanime.js",
+      "origin_repo": "falsisdev/anthology",
+      "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",
+      "origin_path": "providers/sonanime.js",
+      "origin_id": "sonanime",
+      "origin_version": "1.8.39",
+      "originalSha256": "c321c4997136e32c24d5d2464989718f16ebc022693dc1c4d379bc97a965f3b4",
+      "vendoredSha256": "fd0f0d53a38eff67e42c6c407dd6bca144004d55c76c51938ac7034aeebfebed",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "GPL-3.0",
+      "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
+      "permissionBasis": "published-licence",
+      "permissionDate": null
+    },
+    {
+      "file": "providers/anthology/webteizle.js",
+      "origin_repo": "falsisdev/anthology",
+      "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",
+      "origin_path": "providers/webteizle.js",
+      "origin_id": "webteizle",
+      "origin_version": "1.8.39",
+      "originalSha256": "d9216023016223bdc43be6416c1becb18d8395766090dc929b77dbd94df5b8cb",
+      "vendoredSha256": "cc4175a9f0136f4287059b6e3076f712690bc138b14665a423649b3705939d31",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "GPL-3.0",
+      "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
+      "permissionBasis": "published-licence",
+      "permissionDate": null
+    },
+    {
+      "file": "providers/anthology/seicode.js",
+      "origin_repo": "falsisdev/anthology",
+      "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",
+      "origin_path": "providers/seicode.js",
+      "origin_id": "seicode",
+      "origin_version": "1.8.39",
+      "originalSha256": "676fd1c0915118039a0d22d58225070d91be310b84b4f5530d2e70dd4926e804",
+      "vendoredSha256": "30e8f6a80a252290789f67f288d9992f4e7a80ed10851786e750129e86b067d0",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "GPL-3.0",
+      "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
+      "permissionBasis": "published-licence",
+      "permissionDate": null
+    },
+    {
+      "file": "providers/turkish-nuvio/animecix.js",
+      "origin_repo": "fmustafayaman/turkish-nuvio",
+      "origin_sha": "20206fd6a947ac262f98e5e4ce621c7b06e232d0",
+      "origin_path": "providers/animecix.js",
+      "origin_id": "animecix",
+      "origin_version": "1.3.4",
+      "originalSha256": "068363c12afc5967dcea87f320dc77e7f5504d99b8da69769e1b84ad161ad338",
+      "vendoredSha256": "fc0cd49fbcaee7d525ea322f32cf1a67cfef8a7d256db93c11a37b4649dd6caf",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed",
+        "client-key-removed"
+      ],
+      "spdx": "GPL-3.0",
+      "license_note": "LICENSE GPL-3.0, Copyright (C) 2026 Mustafa Yaman.",
+      "permissionBasis": "published-licence",
+      "permissionDate": null
+    },
+    {
+      "file": "providers/mooncrown/moonvidmodyfilmdizi.js",
+      "origin_repo": "mooncrown04/nuviotr",
+      "origin_sha": "8337e4636079d32c97c60b65dd5a09878e60cd31",
+      "origin_path": "providers/moonvidmodyfilmdizi.js",
+      "origin_id": "moonvidmodyfilmdizi",
+      "origin_version": "1.0.0",
+      "originalSha256": "836d183bfa45522bfbca2f9cf91a3de398156574ca189371fc5f4dc987d72dfa",
+      "vendoredSha256": "48ef6b217d65f168a2f3f5d4527d5bab4dc9a9b95e2d887a4cc0e5301bc838c3",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "NONE-FOUND",
+      "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
+      "permissionBasis": "user-reported-permission",
+      "permissionDate": "2026-11-15"
+    },
+    {
+      "file": "providers/mooncrown/MoOnCrOwNFilmM3U.js",
+      "origin_repo": "mooncrown04/nuviotr",
+      "origin_sha": "8337e4636079d32c97c60b65dd5a09878e60cd31",
+      "origin_path": "providers/MoOnCrOwNFilmM3U.js",
+      "origin_id": "MoOnCrOwNFilmM3U",
+      "origin_version": "1.0.0",
+      "originalSha256": "b098b2ff44eeff670de501acb446d834c84d22ba6bddee07263d5172b3263aaf",
+      "vendoredSha256": "91b88adfcaccb9fea1cd765e6be9d7e16cb90a4e29e10f7b5da59919b263dfc2",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "NONE-FOUND",
+      "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
+      "permissionBasis": "user-reported-permission",
+      "permissionDate": "2026-11-15"
+    },
+    {
+      "file": "providers/mooncrown/MoOnCrOwNDiziM3U.js",
+      "origin_repo": "mooncrown04/nuviotr",
+      "origin_sha": "8337e4636079d32c97c60b65dd5a09878e60cd31",
+      "origin_path": "providers/MoOnCrOwNDiziM3U.js",
+      "origin_id": "MoOnCrOwNDiziM3U",
+      "origin_version": "1.0.0",
+      "originalSha256": "ec8c67337599828bf6a688f7c6ef4a9d5ad2fbf0603baa075f352f2b2b841733",
+      "vendoredSha256": "46d20eb19e88ef25ba1dffbdf752a8903701daaaecdda0878f6098f49e50f0ae",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "NONE-FOUND",
+      "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
+      "permissionBasis": "user-reported-permission",
+      "permissionDate": "2026-11-15"
+    },
+    {
+      "file": "providers/mooncrown/sinemacx.js",
+      "origin_repo": "mooncrown04/nuviotr",
+      "origin_sha": "8337e4636079d32c97c60b65dd5a09878e60cd31",
+      "origin_path": "providers/sinemacx.js",
+      "origin_id": "sinemacx",
+      "origin_version": "1.0.0",
+      "originalSha256": "8ab5b4de45f13787566237377f1e32c12207763d1ad8dd4932351b26f702b74f",
+      "vendoredSha256": "d4758227e3633312e2b3bbd6465770382c38e5f6d043502d02ed347c0ee1ae10",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "NONE-FOUND",
+      "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
+      "permissionBasis": "user-reported-permission",
+      "permissionDate": "2026-11-15"
+    },
+    {
+      "file": "providers/mooncrown/diziyou.js",
+      "origin_repo": "mooncrown04/nuviotr",
+      "origin_sha": "8337e4636079d32c97c60b65dd5a09878e60cd31",
+      "origin_path": "providers/diziyou.js",
+      "origin_id": "diziyou",
+      "origin_version": "1.0.4",
+      "originalSha256": "b9507a24de55f0abdbc04943eb1872fef85a07aeba2b623e0b0428448d587cd9",
+      "vendoredSha256": "3ebfdf32ddfbf8d7f802cbdc508d68487a08e4789135e70c4925bd4ba4b4c82d",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "NONE-FOUND",
+      "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
+      "permissionBasis": "user-reported-permission",
+      "permissionDate": "2026-11-15"
+    },
+    {
+      "file": "providers/mooncrown/fullhdfilmizlesene.js",
+      "origin_repo": "mooncrown04/nuviotr",
+      "origin_sha": "8337e4636079d32c97c60b65dd5a09878e60cd31",
+      "origin_path": "providers/fullhdfilmizlesene.js",
+      "origin_id": "fullhdfilmizlesene",
+      "origin_version": "1.0.0",
+      "originalSha256": "5f930f4fbb4c8ab59307100eebb60807e3d99ae3392fae2b54f6da737b8bb264",
+      "vendoredSha256": "9adb1b9312a5a12c42d8b476319cea1d742aa26867216d55c6b5c4e71d2793a0",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "NONE-FOUND",
+      "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
+      "permissionBasis": "user-reported-permission",
+      "permissionDate": "2026-11-15"
+    },
+    {
+      "file": "providers/mooncrown/sinewix.js",
+      "origin_repo": "mooncrown04/nuviotr",
+      "origin_sha": "8337e4636079d32c97c60b65dd5a09878e60cd31",
+      "origin_path": "providers/sinewix.js",
+      "origin_id": "sinewix",
+      "origin_version": "1.0.0",
+      "originalSha256": "80eafe8ac302b4b35647c17de23ad46be00d519c05f394fff1c8c1f100d4ee56",
+      "vendoredSha256": "36e6a65caa876fe87ef400920419f67bf846cc9972172d45e0b7512c785d404d",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed",
+        "client-key-removed"
+      ],
+      "spdx": "NONE-FOUND",
+      "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
+      "permissionBasis": "user-reported-permission",
+      "permissionDate": "2026-11-15"
+    },
+    {
+      "file": "providers/mooncrown/jetfilmizle.js",
+      "origin_repo": "mooncrown04/nuviotr",
+      "origin_sha": "8337e4636079d32c97c60b65dd5a09878e60cd31",
+      "origin_path": "providers/jetfilmizle.js",
+      "origin_id": "jetfilmizle",
+      "origin_version": "1.0.0",
+      "originalSha256": "312dbc6702f07bef1f49f463c8b165313dcd28c89cddc6447f43493744fdffd1",
+      "vendoredSha256": "015a071287692ec1e1775d787c98cca5806ae97ea794b773d42d35fafec7bc1b",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "NONE-FOUND",
+      "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
+      "permissionBasis": "user-reported-permission",
+      "permissionDate": "2026-11-15"
+    },
+    {
+      "file": "providers/mooncrown/sezonlukdizi.js",
+      "origin_repo": "mooncrown04/nuviotr",
+      "origin_sha": "8337e4636079d32c97c60b65dd5a09878e60cd31",
+      "origin_path": "providers/sezonlukdizi.js",
+      "origin_id": "sezonlukdizi",
+      "origin_version": "1.0.0",
+      "originalSha256": "39a1c9f15e73387e19fcbda0c615c67def5ef73225f487cd2d1bd240ab282ebc",
+      "vendoredSha256": "58ef60ae12a41cdeda731cdf8f2d6dec366a3fbfb40fbeb42db48d21dce94b02",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "NONE-FOUND",
+      "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
+      "permissionBasis": "user-reported-permission",
+      "permissionDate": "2026-11-15"
+    },
+    {
+      "file": "providers/mooncrown/webteizle.js",
+      "origin_repo": "mooncrown04/nuviotr",
+      "origin_sha": "8337e4636079d32c97c60b65dd5a09878e60cd31",
+      "origin_path": "providers/webteizle.js",
+      "origin_id": "webteizle",
+      "origin_version": "1.0.0",
+      "originalSha256": "1b7d931eb11ab98db50b6c07271555817fd37cebcfceeb6c1bb1152be4f63cb9",
+      "vendoredSha256": "f4dfde1204d5ac5dd8c232664a26ea2f4378a161f14eb8bb47508356357e9af6",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "NONE-FOUND",
+      "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
+      "permissionBasis": "user-reported-permission",
+      "permissionDate": "2026-11-15"
+    },
+    {
+      "file": "providers/mooncrown/vidlink.js",
+      "origin_repo": "mooncrown04/nuviotr",
+      "origin_sha": "8337e4636079d32c97c60b65dd5a09878e60cd31",
+      "origin_path": "providers/vidlink.js",
+      "origin_id": "vidlink",
+      "origin_version": "1.0.0",
+      "originalSha256": "931d0f342ef8090b3bc4e56ccec5f79fba95137dd8a723b714aee60b57674fa5",
+      "vendoredSha256": "0afb957db78054d67c28d61ec9a1d34aafc347dffc9f5a1a28c7846f5721c472",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "NONE-FOUND",
+      "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
+      "permissionBasis": "user-reported-permission",
+      "permissionDate": "2026-11-15"
     }
   ]
 }

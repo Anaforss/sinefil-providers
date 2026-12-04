@@ -1,7 +1,7 @@
 // Hız regresyonu: tercih edilen Dzen başarılı olunca Vidmoly hiç istenmemeli (istek sayısı + süre).
 // Yanıtlar SENTETİK; gecikmeler kontrollü (Dzen 80 ms, Vidmoly 600 ms). Eski kod: CIZGIMAX_CODE ortam değişkeni.
 const assert = require('assert'), fs = require('fs'), path = require('path');
-const file = process.env.CIZGIMAX_CODE || path.join(__dirname, '..', 'providers/wekmed/cizgimax.js');
+const file = process.env.CIZGIMAX_CODE || path.join(__dirname, '..', 'providers/cizgimax.js');
 const code = fs.readFileSync(file, 'utf8');
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const DZEN_MS = 80, VID_MS = 600;

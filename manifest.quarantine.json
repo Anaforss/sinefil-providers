@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Repository (karantina)",
-  "version": "1.0.17",
+  "version": "1.0.18",
   "description": "Kararsız / kısmi / doğrulanmamış sağlayıcılar. Varsayılan içe aktarma için DEĞİL.",
   "author": "Sinefil (kaynak: falsisdev/anthology, fmustafayaman/turkish-nuvio, Wekmed/nuvio ve mooncrown04/nuviotr [kullanıcı bildirimli izin])",
   "scrapers": [
@@ -14,7 +14,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/wekmed/filmmakinesi.js",
+      "filename": "providers/filmmakinesi.js",
       "enabled": false,
       "logo": "https://www.google.com/s2/favicons?domain=filmmakinesi.film&sz=%size%",
       "contentLanguage": [
@@ -38,7 +38,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/wekmed/filmekseni.js",
+      "filename": "providers/filmekseni.js",
       "enabled": false,
       "formats": [
         "mp4",
@@ -58,7 +58,7 @@
       "supportedTypes": [
         "movie"
       ],
-      "filename": "providers/wekmed/m3u_provider.js",
+      "filename": "providers/m3u_provider.js",
       "enabled": false,
       "contentLanguage": [
         "tr"
@@ -75,7 +75,7 @@
       "supportedTypes": [
         "movie"
       ],
-      "filename": "providers/wekmed/jetfilmizle.js",
+      "filename": "providers/jetfilmizle.js",
       "enabled": false,
       "logo": "https://jetfilmizle.net/public/icons/apple-touch-icon.png",
       "contentLanguage": [
@@ -94,7 +94,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/wekmed/webteizle.js",
+      "filename": "providers/webteizle.js",
       "enabled": false,
       "logo": "https://webteizle3.xyz/images/logo.png",
       "contentLanguage": [
@@ -112,7 +112,7 @@
       "supportedTypes": [
         "tv"
       ],
-      "filename": "providers/wekmed/sezonlukdizi.js",
+      "filename": "providers/sezonlukdizi.js",
       "enabled": false,
       "contentLanguage": [
         "tr"
@@ -129,7 +129,7 @@
       "supportedTypes": [
         "tv"
       ],
-      "filename": "providers/wekmed/cizgimax.js",
+      "filename": "providers/cizgimax.js",
       "enabled": false,
       "logo": "https://www.google.com/s2/favicons?domain=cizgimax.online&sz=64",
       "contentLanguage": [
@@ -148,7 +148,7 @@
         "tv",
         "movie"
       ],
-      "filename": "providers/wekmed/cizgivedizi.js",
+      "filename": "providers/cizgivedizi.js",
       "enabled": false,
       "logo": "https://www.google.com/s2/favicons?domain=cizgivedizi.com&sz=64",
       "contentLanguage": [
@@ -167,7 +167,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/wekmed/dizilife.js",
+      "filename": "providers/dizilife.js",
       "enabled": false,
       "formats": [
         "m3u8"
@@ -188,7 +188,7 @@
         "tv",
         "series"
       ],
-      "filename": "providers/anthology/anthology_m3u.js",
+      "filename": "providers/anthology_m3u.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -212,7 +212,7 @@
         "tv",
         "series"
       ],
-      "filename": "providers/anthology/liderfilmizle.js",
+      "filename": "providers/liderfilmizle.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -264,7 +264,7 @@
         "tv",
         "series"
       ],
-      "filename": "providers/anthology/youtube_dizifilm.js",
+      "filename": "providers/youtube_dizifilm.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -316,7 +316,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/sinewix.js",
+      "filename": "providers/sinewix.js",
       "enabled": false,
       "formats": [
         "mp4",
@@ -367,7 +367,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/dizibak.js",
+      "filename": "providers/dizibak.js",
       "enabled": false,
       "formats": [
         "mp4",
@@ -438,7 +438,7 @@
         "meta",
         "stream"
       ],
-      "filename": "providers/anthology/M3U/ListM3u.js",
+      "filename": "providers/anthology_live_m3u.js",
       "enabled": false,
       "formats": [
         "mp4",
@@ -461,7 +461,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/diziyou.js",
+      "filename": "providers/diziyou.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -483,7 +483,7 @@
         "tv",
         "movie"
       ],
-      "filename": "providers/anthology/dizipod.js",
+      "filename": "providers/dizipod.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -517,7 +517,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/diziboxizle.js",
+      "filename": "providers/diziboxizle.js",
       "enabled": false,
       "formats": [
         "mp4",
@@ -558,7 +558,7 @@
         "tv",
         "channel"
       ],
-      "filename": "providers/anthology/anthology_spor.js",
+      "filename": "providers/anthology_spor.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -602,7 +602,7 @@
         "tv",
         "channel"
       ],
-      "filename": "providers/anthology/anthology_haber.js",
+      "filename": "providers/anthology_haber.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -646,7 +646,7 @@
         "tv",
         "channel"
       ],
-      "filename": "providers/anthology/anthology_ulusal.js",
+      "filename": "providers/anthology_ulusal.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -690,7 +690,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/ddizi.js",
+      "filename": "providers/ddizi.js",
       "enabled": false,
       "formats": [
         "mp4",
@@ -731,7 +731,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/dizimom.js",
+      "filename": "providers/dizimom.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -771,7 +771,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/vidmody.js",
+      "filename": "providers/vidmody.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -794,7 +794,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/yabancidizi.js",
+      "filename": "providers/yabancidizi.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -817,7 +817,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/tvdiziler.js",
+      "filename": "providers/tvdiziler.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -858,7 +858,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/kultfilmler.js",
+      "filename": "providers/kultfilmler.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -898,7 +898,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/hdfilmdelisi.js",
+      "filename": "providers/hdfilmdelisi.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -938,7 +938,7 @@
         "tv",
         "channel"
       ],
-      "filename": "providers/anthology/anthology_belgesel_cocuk.js",
+      "filename": "providers/anthology_belgesel_cocuk.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -982,7 +982,7 @@
         "tv",
         "channel"
       ],
-      "filename": "providers/anthology/anthology_muzik.js",
+      "filename": "providers/anthology_muzik.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -1026,7 +1026,7 @@
         "tv",
         "channel"
       ],
-      "filename": "providers/anthology/anthology_sinema.js",
+      "filename": "providers/anthology_sinema.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -1072,7 +1072,7 @@
         "series",
         "anime"
       ],
-      "filename": "providers/anthology/diziwatch.js",
+      "filename": "providers/diziwatch.js",
       "enabled": false,
       "formats": [
         "hls",
@@ -1102,7 +1102,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/anthology_diziler.js",
+      "filename": "providers/anthology_diziler.js",
       "formats": [
         "hls",
         "m3u8"
@@ -1136,7 +1136,7 @@
         "tv",
         "movie"
       ],
-      "filename": "providers/anthology/puhutv.js",
+      "filename": "providers/puhutv.js",
       "formats": [
         "hls",
         "m3u8"
@@ -1170,7 +1170,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/trdiziizle.js",
+      "filename": "providers/trdiziizle.js",
       "formats": [
         "hls",
         "m3u8"
@@ -1201,7 +1201,7 @@
       "supportedTypes": [
         "movie"
       ],
-      "filename": "providers/turkish-nuvio/fullhdfilm.js",
+      "filename": "providers/fullhdfilm.js",
       "enabled": false,
       "logo": "https://www.fullhdfilmizlesene.now/favicon.ico",
       "contentLanguage": [
@@ -1225,7 +1225,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/turkish-nuvio/dizifilm.js",
+      "filename": "providers/dizifilm.js",
       "enabled": false,
       "logo": "https://dizifilmizle.to/favicon.ico",
       "contentLanguage": [
@@ -1249,7 +1249,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/mooncrown/M3U/m3u.js",
+      "filename": "providers/m3u.js",
       "enabled": false,
       "formats": [
         "mp4",
@@ -1301,7 +1301,7 @@
         "meta",
         "stream"
       ],
-      "filename": "providers/mooncrown/M3U/ListM3u.js",
+      "filename": "providers/mooncrown_live_m3u.js",
       "enabled": false,
       "formats": [
         "mp4",
@@ -1323,7 +1323,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/mooncrown/netmirror.js",
+      "filename": "providers/netmirror.js",
       "enabled": false,
       "logo": "https://net22.cc/favicon.ico",
       "contentLanguage": [
@@ -1344,7 +1344,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/mooncrown/rec.js",
+      "filename": "providers/rec.js",
       "enabled": false,
       "formats": [
         "m3u8"
@@ -1363,7 +1363,7 @@
       "supportedTypes": [
         "movie"
       ],
-      "filename": "providers/mooncrown/altiyuzaltmisaltifilm.js",
+      "filename": "providers/altiyuzaltmisaltifilm.js",
       "enabled": false,
       "formats": [
         "m3u8"
@@ -1383,7 +1383,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/mooncrown/cinemacity.js",
+      "filename": "providers/cinemacity.js",
       "enabled": false,
       "formats": [
         "mp4",

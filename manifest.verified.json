@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Repository",
-  "version": "1.0.0",
+  "version": "1.0.18",
   "description": "Yalnızca gerçek uygulama QuickJS çalışma zamanında sayısal TMDB girdisiyle hls/mp4 URL döndüren sağlayıcılar (URL biçimi doğrulaması; oynatma tam doğrulanmadı).",
   "author": "Sinefil (kaynak: falsisdev/anthology, fmustafayaman/turkish-nuvio, Wekmed/nuvio ve mooncrown04/nuviotr [kullanıcı bildirimli izin])",
   "scrapers": [
@@ -14,7 +14,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/vidlink.js",
+      "filename": "providers/vidlink.js",
       "enabled": true,
       "formats": [
         "mp4",
@@ -37,7 +37,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/sinemacx.js",
+      "filename": "providers/sinemacx.js",
       "enabled": true,
       "formats": [
         "hls",
@@ -59,7 +59,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/setfilmizle.js",
+      "filename": "providers/setfilmizle.js",
       "enabled": true,
       "formats": [
         "hls",
@@ -110,7 +110,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/anthology/hdfilmizle.js",
+      "filename": "providers/hdfilmizle.js",
       "enabled": true,
       "formats": [
         "hls",
@@ -150,7 +150,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/turkish-nuvio/dizibal.js",
+      "filename": "providers/dizibal.js",
       "enabled": true,
       "hasSettings": true,
       "logo": "https://dizibal.org/favicon.ico",

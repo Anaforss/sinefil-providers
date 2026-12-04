@@ -7,7 +7,7 @@
 // 3) Site bütün bölümleri tek sezonda düz numarayla tutuyorsa TMDB S2E3 → TMDB sezon uzunluklarından mutlak bölüm.
 // 4) Sitede olmayan bölüm için başka bölümün sayfası istenmemeli (yanlış bölüm oynatılmaz).
 const assert = require('assert'), fs = require('fs'), path = require('path');
-const file = process.env.CIZGIMAX_CODE || path.join(__dirname, '..', 'providers/wekmed/cizgimax.js');
+const file = process.env.CIZGIMAX_CODE || path.join(__dirname, '..', 'providers/cizgimax.js');
 const code = fs.readFileSync(file, 'utf8');
 const card = (x) => '<div class="film-item" data-anime-id="1" data-anime-name="' + x.name + '"><div class="inner"><a href="' + x.url + '" class="poster">' +
   '<span class="corner-tag corner-cizgi-film">ÇİZGİ</span></a><a href="' + x.url + '" class="film-name" data-alt-title="' + x.alt + '">' + x.name + '</a></div>' +
