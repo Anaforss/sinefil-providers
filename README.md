@@ -26,8 +26,6 @@ Her sağlayıcı, sitenin gerçekten barındırdığı bir içerikle tek tek den
 - YabancıDizi 1.8.40: dizi bölümü isterken film sonucunu seçmiyor (ör. Breaking Bad → El Camino).
 - DDizi, TrDiziİzle, TvDiziler 1.8.40 ve Anthology Dizi 1.8.41: yalnızca Türk yapımlarında kaynak döner. Önceden yabancı yapımlarda adı tutan alakasız YouTube videoları dönüyordu (Inception → TRT Çocuk "SER-a 1. Bölüm: Başlangıç").
 
-**Kaldırılan:** DiziWatch (site artık anime ağırlıklı; kullanıcı isteğiyle çıkarıldı, dosya `CANONICAL.json` › `retiredProviders` içinde kayıtlı commit'te durur).
-
 **Çalışıyor (kendi içerikleriyle):** DiziBox, YabancıDizi, DiziBak/DiziMom (yalnız dizi), JetFilmizle/KültFilmler (yalnız film) ve canlı TV/M3U katalogları. İlk taramada boş görünmeleri, denenen yapımın sitede olmamasındandı.
 
 **Site tarafında bozuk; sağlayıcıda düzeltilecek bir şey yok:** ÇizgiMax (sunucu 502), HDFilmİzle (video sunucusu alan adları DNS'te yok), 666FilmIzle ve WebteIzle (alan adları satılık/park), MoOnCrOwN M3U film listesi (adreslerin neredeyse tamamı artık var olmayan vidmody.com'a gidiyor; aynı filmler Vidmody sağlayıcısında çalışıyor).

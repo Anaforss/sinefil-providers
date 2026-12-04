@@ -71,7 +71,7 @@ class T(unittest.TestCase):
         self.assertFalse(b"dle_password=" in _rb(Path(R, "providers", "cinemacity.js")), "cinemacity.js")
     def test_anime_only_providers_are_not_importable(self):
         retired = {"animecix", "animecix-turkish-nuvio", "anizm", "animom", "animeprax",
-                   "anizium", "asyaanimeleri", "sonanime", "seicode", "diziwatch"}
+                   "anizium", "asyaanimeleri", "sonanime", "seicode"}
         for manifest in Path(R).glob("manifest*.json"):
             with self.subTest(manifest=manifest.name):
                 self.assertFalse(retired & {entry["id"] for entry in J(manifest.name)["scrapers"]})
