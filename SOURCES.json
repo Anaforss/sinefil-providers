@@ -62,10 +62,11 @@
     "origin_id": "jetfilmizle",
     "origin_version": "1.0.0",
     "originalSha256": "54a920ebb218de701a3766ace05fe7546b2ee70ee74cf9f756558949b170c3b1",
-    "vendoredSha256": "7ff900f2c5dbc3f8c5aa19dc5c443c7e7dd5e71ac4befe8a976562f12cd644f9",
+    "vendoredSha256": "f1fd55ae4e3d998ddbf0c7ca3a219ca35723141802c59f0a3f352eb3d33cede7",
     "modified": true,
     "modifications": [
-      "tmdb-key-removed"
+      "tmdb-key-removed",
+      "movies-only-no-first-result-fallback"
     ],
     "spdx": "NONE-FOUND",
     "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
@@ -277,10 +278,11 @@
     "origin_id": "dizibak",
     "origin_version": "1.8.39",
     "originalSha256": "b5dd2fe086b554311b135fd771649af9922c9832a01ca348af87c8233a1189ee",
-    "vendoredSha256": "0312850eef7a20c292e94a3744d9570846add863c60686752208476cec33d129",
+    "vendoredSha256": "7ada00f3b20d89b39c3152749aa7b250f69d310f0aadc83a1ea2da7aeccd8c67",
     "modified": true,
     "modifications": [
-      "tmdb-key-removed"
+      "tmdb-key-removed",
+      "exact-series-title-match"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
@@ -348,10 +350,11 @@
     "origin_id": "sinemacx",
     "origin_version": "1.8.39",
     "originalSha256": "09d032371299641c3eb37d3aa2b1406cf1ebcc9b13cae9c635c4ebbdec6fb822",
-    "vendoredSha256": "663227f77dbc408fcc241ae794e3fedda618b38963f772c029c7999372463c12",
+    "vendoredSha256": "e0986328fe443ce0e7f590894661e7c55ddcd0b90befe2964c464033d0a5f36c",
     "modified": true,
     "modifications": [
-      "tmdb-key-removed"
+      "tmdb-key-removed",
+      "movies-only-exact-match-no-slug-guess"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
@@ -366,10 +369,11 @@
     "origin_id": "diziboxizle",
     "origin_version": "1.8.39",
     "originalSha256": "e44a65b0ce13350aa9cd840cca0dbfbeeac608c6be565c2750b8f318d564a18d",
-    "vendoredSha256": "00a40044fa1702017250e2681d8c7468ef5367a9fae45f574c3effff86350dd5",
+    "vendoredSha256": "82e550e8df30b6acd7e4e0f3c6b0682cc36e70ecd2d7de640d91b3ec7413977a",
     "modified": true,
     "modifications": [
-      "tmdb-key-removed"
+      "tmdb-key-removed",
+      "exact-series-title-match"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
@@ -529,10 +533,11 @@
     "origin_id": "setfilmizle",
     "origin_version": "1.8.39",
     "originalSha256": "636b9e7d50659c18d1dee485b749036c29d8eb25d5dbde24c37d26a10d5a9334",
-    "vendoredSha256": "4b1f225b046614c44e00f78be1a21d04b0d2603e7f7974cd21fd279747966420",
+    "vendoredSha256": "08ec4c0f932c6e02d9e661167b3466c3cd0c2e9f7d243fb12f5c7b0a633119fd",
     "modified": true,
     "modifications": [
-      "tmdb-key-removed"
+      "tmdb-key-removed",
+      "exact-title-year-match-no-wrong-episode-fallback"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
@@ -547,10 +552,11 @@
     "origin_id": "kultfilmler",
     "origin_version": "1.8.39",
     "originalSha256": "f3e45726b6880c8833f387d7b8255da84b05b2e548bd7248ae0c0b3f1c8b7b8f",
-    "vendoredSha256": "f2415980b433d2de039e67ce8280a2eab256e25fe7e0f02ac29642c472b58db5",
+    "vendoredSha256": "c115e1e6fa2fbae685a4e16333c2d82bd9396df9ec626c02300dc473bfbc4e99",
     "modified": true,
     "modifications": [
-      "tmdb-key-removed"
+      "tmdb-key-removed",
+      "exact-title-match-no-type-fallback"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
@@ -583,10 +589,11 @@
     "origin_id": "hdfilmizle",
     "origin_version": "1.8.39",
     "originalSha256": "1be40f17b37b462260ced8b14074ac2d72edff370a69bc76949bf16e7b02e89d",
-    "vendoredSha256": "dac42b5ecda3cef7e3a3aef3224ac2b35129604beb2d0789144a990978a6d280",
+    "vendoredSha256": "2a96ea293d0e40cbfd13faeb7dcdbd8838ce7fecc33d69419b4adc4489059560",
     "modified": true,
     "modifications": [
-      "tmdb-key-removed"
+      "tmdb-key-removed",
+      "movies-only-exact-title-match"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",

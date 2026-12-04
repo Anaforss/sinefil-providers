@@ -307,11 +307,17 @@ function pickBest(cards, title) {
   for (var i = 0; i < cards.length; i++) {
     if (ultraClean(cards[i].title) === cleanTarget) return cards[i];
   }
-  for (var j = 0; j < cards.length; j++) {
-    var c = ultraClean(cards[j].title);
-    if (c.includes(cleanTarget) || cleanTarget.includes(c)) return cards[j];
+  // Kart adları çoğunlukla "Inception – Başlangıç" (özgün ad – Türkçe ad) biçiminde: tireyle ayrılmış
+  // adlardan biri tam tutarsa kabul edilir. İki nokta bölünmez ("Matrix: Diriliş" Matrix değildir).
+  for (var k = 0; k < cards.length; k++) {
+    var parts = String(cards[k].title || "").split(/\s+[–—-]\s+/);
+    for (var pi = 0; pi < parts.length; pi++) {
+      if (cleanTarget && ultraClean(parts[pi]) === cleanTarget) return cards[k];
+    }
   }
-  return cards[0];
+  // Sinefil: yalnızca adı aynı olan sonuç kabul edilir. Önceden adın içinde geçmesi ya da ilk
+  // kart yetiyordu; aranan yapım sitede yoksa alakasız bir film açılıyordu (Friends → Goodfellas).
+  return null;
 }
 function pushHls(streams, seenUrls, url, label, referer, subs) {
   if (!url || seenUrls.has(url)) return;
@@ -608,7 +614,7 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
         var filtered = cards.filter(function(c) {
           return wantTv ? c.isTv : !c.isTv;
         });
-        var best = pickBest(filtered.length > 0 ? filtered : cards, searchTitles[t]);
+        var best = pickBest(filtered, searchTitles[t]);
         if (!best) continue;
         if (best.isTv) {
           var showMeta = yield getMeta("kultfilmler:show:" + encodeURIComponent(best.href));

@@ -231,6 +231,7 @@ function resolveTmdbInfo(id, mediaType) {
       var numericId = null;
       var title = "";
       var origTitle = "";
+      var year = "";
       if (cleanId.startsWith("tt")) {
         var findRes = yield fetchWithTimeout("https://api.themoviedb.org/3/find/" + cleanId + "?api_key=" + TMDB_API_KEY + "&external_source=imdb_id", {}, 1e4);
         if (findRes.ok) {
@@ -241,6 +242,7 @@ function resolveTmdbInfo(id, mediaType) {
             title = match.name || match.title || "";
             origTitle = match.original_name || match.original_title || "";
             numericId = match.id;
+            year = String(match.first_air_date || match.release_date || "").slice(0, 4);
           }
         }
       } else {
@@ -251,9 +253,10 @@ function resolveTmdbInfo(id, mediaType) {
           var td = yield tRes.json();
           title = td.name || td.title || "";
           origTitle = td.original_name || td.original_title || "";
+          year = String(td.first_air_date || td.release_date || "").slice(0, 4);
         }
       }
-      return { title, origTitle, numericId };
+      return { title, origTitle, numericId, year };
     } catch (e) {
       return { title: "", origTitle: "", numericId: id };
     }
@@ -302,17 +305,32 @@ function searchSite(query) {
     }
   });
 }
-function pickBest(cards, title) {
+function pickBest(cards, title, year) {
   if (!cards || cards.length === 0) return null;
   var cleanTarget = ultraClean(title);
+  // Sinefil: aynı adlı birden çok yapım olabilir (Başlangıç 2010 / Başlangıç 2023). Adresinde başka
+  // bir yıl yazan sonuç atlanır, istenen yılı taşıyan öne alınır.
+  var hrefYear = function(card) {
+    var m = String(card.href || "").match(/-((?:19|20)\d{2})\/?$/);
+    return m ? m[1] : "";
+  };
+  var yearOk = function(card) {
+    var y = hrefYear(card);
+    return !year || !y || Math.abs(Number(y) - Number(year)) <= 1;
+  };
+  cards = cards.filter(yearOk);
+  cards = cards.filter(function(c) { return year && hrefYear(c) === String(year); })
+    .concat(cards.filter(function(c) { return !(year && hrefYear(c) === String(year)); }));
   for (var i = 0; i < cards.length; i++) {
     if (ultraClean(cards[i].title) === cleanTarget) return cards[i];
   }
+  // Sinefil: yalnızca adı (sondaki yıl hariç) aynı olan sonuç kabul edilir. Önceden adın içinde
+  // geçmesi ya da ilk kart yetiyordu; aranan yapım sitede yoksa alakasız bir film/dizi açılıyordu.
   for (var j = 0; j < cards.length; j++) {
-    var c = ultraClean(cards[j].title);
-    if (c.includes(cleanTarget) || cleanTarget.includes(c)) return cards[j];
+    var c = ultraClean(String(cards[j].title || "").replace(/\s*\(?(19|20)\d{2}\)?\s*$/, ""));
+    if (cleanTarget && c === cleanTarget) return cards[j];
   }
-  return cards[0];
+  return null;
 }
 function spgDecode(n, o) {
   try {
@@ -713,9 +731,10 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
           var vids = meta && meta.meta && meta.meta.videos || [];
           var target = vids.find(function(v) {
             return v.season === (parseInt(seasonNum) || 1) && v.episode === (parseInt(episodeNum) || 1);
-          }) || vids[0];
+          });
+          // Sinefil: istenen bölüm yoksa ilk bölüm ya da dizi ana sayfası verilmez.
           if (target) return yield getStreams(target.id);
-          return yield extractStreamsFromContentPage(href2);
+          return [];
         }
         return yield extractStreamsFromContentPage(href2);
       }
@@ -731,7 +750,8 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
         var filtered = cards.filter(function(c) {
           return wantTv ? c.isTv : !c.isTv;
         });
-        var best = pickBest(filtered.length > 0 ? filtered : cards, searchTitles[t]);
+        // Sinefil: dizi isterken film (ya da tersi) sonucuna düşülmez.
+        var best = pickBest(filtered, searchTitles[t], info.year);
         if (!best) continue;
         if (best.isTv) {
           var streams = yield extractStreamsFromContentPage(best.href);
@@ -747,7 +767,7 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
             var epStreams = yield getStreams(tgt.id);
             if (epStreams.length > 0) return epStreams;
           }
-          if (streams.length > 0) return streams;
+          // Sinefil: istenen bölüm bulunamazsa dizinin ana sayfasındaki (başka bölümün) kaynağı verilmez.
         } else {
           var mStreams = yield extractStreamsFromContentPage(best.href);
           if (mStreams.length > 0) return mStreams;

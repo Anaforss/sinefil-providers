@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Repository (karantina)",
-  "version": "1.0.21",
+  "version": "1.0.22",
   "description": "Kararsız / kısmi / doğrulanmamış sağlayıcılar. Varsayılan içe aktarma için DEĞİL.",
   "author": "Sinefil (kaynak: falsisdev/anthology, fmustafayaman/turkish-nuvio, Wekmed/nuvio ve mooncrown04/nuviotr [kullanıcı bildirimli izin])",
   "scrapers": [
@@ -70,7 +70,7 @@
       "id": "jetfilmizle-wekmed",
       "name": "JetFilmizle (wekmed)",
       "description": "Türkçe dublaj full HD filmler. jetfilmizle.net üzerinden Pixeldrain mp4 stream sağlar.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "port: @keyiflerolsun / nuvio: Wekmed",
       "supportedTypes": [
         "movie"
@@ -361,7 +361,7 @@
       "id": "dizibak",
       "name": "DiziBak",
       "description": "Yabancı dizi arşivi, güncel bölümler kataloğu ve doğrudan d1iz-b0ok.xyz 1080p HLS master akışları.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -511,7 +511,7 @@
       "id": "diziboxizle",
       "name": "DiziBoxİzle",
       "description": "Güncel yabancı dizi arşivi — VidMoly ve Ok.ru üzerinden 1080p doğrudan HLS ve MP4 akışları.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -852,7 +852,7 @@
       "id": "kultfilmler",
       "name": "KultFilmler",
       "description": "KultFilmler arşivi üzerinden VidMoly/Vidpapi HLS akışları.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",

@@ -72,7 +72,9 @@ function findFilmPage(titleTr, titleEn) {
           var slug = (links[i].split('/film/')[1] || '').replace(/\/$/, '');
           if (slug === slugTr || slug === slugEn) { best = links[i]; break; }
         }
-        var target = best || links[0];
+        // Sinefil: adresi aranan adla aynı olmayan ilk sonuca düşülmez.
+        if (!best) throw new Error('Film bulunamadi');
+        var target = best;
         return fetch(target, { headers: HEADERS })
           .then(function(r) { return r.text(); })
           .then(function(html) { return { url: target, html: html }; });
@@ -174,6 +176,9 @@ function fetchJetvStream(iframeUrl, movieName) {
 }
 
 function getStreams(tmdbId, mediaType, season, episode) {
+  // Sinefil: jetfilmizle yalnızca film sitesi. Dizi isteğinde dizinin TMDB numarası film numarası
+  // gibi sorulup aynı numaralı alakasız bir film açılıyordu.
+  if (mediaType === 'tv' || mediaType === 'series') return Promise.resolve([]);
   return fetchTmdbInfo(tmdbId)
     .then(function(info) {
       var movieName = info.titleTr || info.titleEn;

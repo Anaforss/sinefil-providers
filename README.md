@@ -1,6 +1,6 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.21.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.22.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
@@ -16,6 +16,14 @@ Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 - Gömülü kimlik bilgileri/istemci anahtarları kaldırıldı; gerekirse çağıran `globalThis.*` ile sağlar (ör. TMDB_API_KEY, YOUTUBE_API_KEY). Anahtarsız kalan sağlayıcılar tam çalışmayabilir.
 - PuhuTV, Anthology Dizi ve CinemaCity içindeki sabit üçüncü taraf anahtar/oturum bilgileri kaldırıldı. Bu bilgileri zorunlu tutan yollar kaynak döndürmeyebilir; canlı oynatma doğrulanmadı.
 - YouTube Dizi & Film 1.8.40: Sunulan HLS/DASH manifesti varsa kalite Auto, yoksa doğrudan sunulan en yüksek sesli MP4 seçilir. Yalnızca 360p sesli akış varsa sonuç 360p kalır. Seçim testleri temsili yanıtlara dayanır; Tosun Paşa'da canlı HD oynatma doğrulanmadı.
+
+## Yanlış içerik düzeltmeleri (1.0.22, 2026-12-04)
+Kullanıcı bildirimi: dizi açıp kaynak seçince alakasız diziler açılıyordu. 21 dizi sağlayıcısı 10 diziyle (sitede olan ve olmayan) denendi, açılan sayfanın istenen yapım olup olmadığına bakıldı.
+- HDFilmİzle 1.8.40 ve SinemaCX 1.8.40 yalnızca film sitesi; dizi isteğinde dizinin TMDB numarasını film numarası gibi kullanıp aynı numaralı alakasız filmi açıyordu (Breaking Bad 1396 → "Ayna"). Artık yalnızca film (`supportedTypes: movie`). SinemaCX ayrıca bulamadığı yapım için tahmini `/film/<ad>/` adresine gidiyor, site de bunu başka filme yönlendiriyordu (Peep Show → Need for Speed); bu yol kaldırıldı.
+- DiziBak 1.8.40 ve DiziBox 1.8.40: adın içinde geçmesi yetiyordu (Dark → "Corregidora: The Darkest Night…", "A Tale Dark & Grimm"; Friends → "Friends Sex and Games"). Artık adı aynı olan dizi seçilir.
+- SetFilmİzle 1.8.40: adı aynı olan birden çok yapımda yıl da karşılaştırılır (Başlangıç 2010 / 2023); bulunamayan bölüm için dizinin başka bölümü verilmez; dizi isterken film sonucuna düşülmez.
+- KültFilmler 1.8.40 ve JetFilmizle 1.0.1: eşleşme yoksa ilk arama sonucu açılmaz (Friends → Goodfellas). KültFilmler'in "Inception – Başlangıç" biçimli adları tireyle ayrılarak karşılaştırılır.
+- HDFilmDelisi doğru: dizi isteğinde film sayfasını açsa da akışı IMDb kimliğiyle doğru bölümden alıyor.
 
 ## Sağlık taraması (1.0.21, 2026-12-04)
 Her sağlayıcı, sitenin gerçekten barındırdığı bir içerikle tek tek denendi; akış adresinin ve ilk HLS parçasının açıldığı kontrol edildi. Değişen 7 sağlayıcı Sinefil'in kendi QuickJS eklenti motorunda da çalıştırıldı. Bu, uygulama içi oynatma kabulü değildir.

@@ -332,7 +332,9 @@ function searchOnSite(query, year) {
           score -= 25;
         }
         score -= extraWords.length * 2;
-        if (score > 5) {
+        // Sinefil: adın bütün anlamlı kelimeleri tutmayan sonuç kabul edilmez. Önceden tek kelimesi
+        // tutan alakasız bir film seçilebiliyordu.
+        if (score > 5 && matchedWordCount === significantWords.length && significantWords.length > 0) {
           results.push({ url, siteTitle: rawTitle, score });
         }
       });
@@ -349,6 +351,9 @@ function searchOnSite(query, year) {
 function getStreams(tmdbId, mediaType, seasonNum, episodeNum) {
   return __async(this, null, function* () {
     try {
+      // Sinefil: sinemacc.com yalnızca film arşivi (/film/). Dizi bölümü istendiğinde bölümü yok
+      // sayıp aynı adlı ya da alakasız bir filmi döndürüyordu.
+      if (mediaType === "tv" || mediaType === "series") return [];
       const info = yield resolveTmdbInfo(tmdbId, mediaType);
       const trTitle = (info.title || "").trim();
       const orgTitle = (info.origTitle || "").trim();
@@ -371,12 +376,8 @@ function getStreams(tmdbId, mediaType, seasonNum, episodeNum) {
         if (result && result.score >= 10) break;
       }
       let langInfo = "\u{1F1F9}\u{1F1F7} TR Dublaj & \u{1F310} Altyaz\u0131";
-      if (!result || !result.url) {
-        const slugCand = (orgTitle || trTitle || "").toLowerCase().replace(/^the\s+/i, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-        if (slugCand) {
-          result = { url: `${BASE_URL}/film/${slugCand}/`, siteTitle: displayTitle, score: 10 };
-        }
-      }
+      // Sinefil: aramada bulunamayan film için tahmini /film/<ad>/ adresine gidilmez; site
+      // bilinmeyen adresleri alakasız bir filme yönlendiriyor (ör. Peep Show → Need for Speed).
       if (result && result.url) {
         try {
           const pageRes = yield fetch(result.url, { headers: WORKING_HEADERS, signal: timeoutSignal(5e3) });

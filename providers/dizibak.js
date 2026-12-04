@@ -382,16 +382,22 @@ function getStreams(tmdbId, mediaType, seasonNum, episodeNum) {
       if (queries.length === 0) return [];
       var nonce = yield getSearchNonce();
       var showUri = "";
+      // Sinefil: yalnızca adı aynı olan dizi kabul edilir (sondaki yıl yok sayılır). Önceden adın
+      // içinde geçmesi yetiyordu: Dark → "Corregidora: The Darkest Night…", Friends → "Friends Sex and Games".
+      var wantedTitles = queries.map(normalizeTitle).filter(Boolean);
+      var stripYear = function(t) {
+        return String(t || "").replace(/\s*\(?(19|20)\d{2}\)?\s*$/, "").trim();
+      };
       for (var qi = 0; qi < queries.length; qi++) {
         var q = queries[qi];
-        var normQ = normalizeTitle(q);
         var search = yield liveSearch(q, nonce);
         var diziler = search && search.data && search.data.diziler;
         if (!diziler) continue;
         for (var di = 0; di < diziler.length; di++) {
           var item = diziler[di];
           var normTitle = normalizeTitle(item.title || "");
-          if (normTitle.indexOf(normQ) !== -1 || normQ.indexOf(normTitle) !== -1) {
+          var normTitleNoYear = normalizeTitle(stripYear(item.title || ""));
+          if (wantedTitles.indexOf(normTitle) !== -1 || wantedTitles.indexOf(normTitleNoYear) !== -1) {
             showUri = item.link || "";
             break;
           }

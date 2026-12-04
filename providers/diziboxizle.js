@@ -458,13 +458,16 @@ function pickBestSeries(candidates, targetTitle) {
       return candidates[i];
     }
   }
+  // Sinefil: yalnızca adı (sondaki yıl hariç) aynı olan dizi kabul edilir. Önceden adın içinde
+  // geçmesi ya da ilk arama sonucu yetiyordu: Dark → "A Tale Dark & Grimm".
   for (var j = 0; j < candidates.length; j++) {
-    var candClean = ultraClean(candidates[j].title);
-    if (candClean && cleanTarget && (candClean.indexOf(cleanTarget) !== -1 || cleanTarget.indexOf(candClean) !== -1)) {
+    var candNoYear = ultraClean(String(candidates[j].title || "").replace(/\s*\(?(19|20)\d{2}\)?\s*$/, ""));
+    var slugNoYear = ultraClean(String(candidates[j].slug || "").replace(/-(19|20)\d{2}$/, ""));
+    if (cleanTarget && (candNoYear === cleanTarget || slugNoYear === cleanTarget)) {
       return candidates[j];
     }
   }
-  return candidates[0];
+  return null;
 }
 function parseEpisodes(detailHtml) {
   var episodes = [];

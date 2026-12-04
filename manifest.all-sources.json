@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.21",
+  "version": "1.0.22",
   "description": "Sinefil tam kaynak kataloğu (47 benzersiz kaynak, hepsi enabled: true); ana manifestle aynı sağlayıcıları içerir.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
@@ -70,7 +70,7 @@
       "id": "jetfilmizle-wekmed",
       "name": "JetFilmizle",
       "description": "Türkçe dublaj full HD filmler. jetfilmizle.net üzerinden Pixeldrain mp4 stream sağlar.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "port: @keyiflerolsun / nuvio: Wekmed",
       "supportedTypes": [
         "movie"
@@ -384,7 +384,7 @@
       "id": "dizibak",
       "name": "DiziBak",
       "description": "Yabancı dizi arşivi, güncel bölümler kataloğu ve doğrudan d1iz-b0ok.xyz 1080p HLS master akışları.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -534,11 +534,10 @@
       "id": "sinemacx",
       "name": "SinemaCX",
       "description": "Sinema.gg arşivi üzerinden doğrudan 1080p Filmizle HLS master akışları.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/sinemacx.js",
       "enabled": true,
@@ -556,7 +555,7 @@
       "id": "diziboxizle",
       "name": "DiziBoxİzle",
       "description": "Güncel yabancı dizi arşivi — VidMoly ve Ok.ru üzerinden 1080p doğrudan HLS ve MP4 akışları.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -897,7 +896,7 @@
       "id": "setfilmizle",
       "name": "SetFilmIzle",
       "description": "SetFilmIzle arşivi üzerinden FastPlay 1080p HLS master akışları ve TR/EN altyazılar (film + dizi).",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -948,7 +947,7 @@
       "id": "kultfilmler",
       "name": "KultFilmler",
       "description": "KultFilmler arşivi üzerinden VidMoly/Vidpapi HLS akışları.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -1028,11 +1027,10 @@
       "id": "hdfilmizle",
       "name": "HDFilmIzle",
       "description": "HDFilmIzle (Ink/Vip) arşivi üzerinden FastPlay 1080p HLS master akışları ve TR/EN altyazılar.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/hdfilmizle.js",
       "enabled": true,

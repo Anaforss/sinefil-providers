@@ -31,11 +31,10 @@
       "id": "sinemacx",
       "name": "SinemaCX",
       "description": "Sinema.gg arşivi üzerinden doğrudan 1080p Filmizle HLS master akışları.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/sinemacx.js",
       "enabled": true,
@@ -53,7 +52,7 @@
       "id": "setfilmizle",
       "name": "SetFilmIzle",
       "description": "SetFilmIzle arşivi üzerinden FastPlay 1080p HLS master akışları ve TR/EN altyazılar (film + dizi).",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -104,11 +103,10 @@
       "id": "hdfilmizle",
       "name": "HDFilmIzle",
       "description": "HDFilmIzle (Ink/Vip) arşivi üzerinden FastPlay 1080p HLS master akışları ve TR/EN altyazılar.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/hdfilmizle.js",
       "enabled": true,

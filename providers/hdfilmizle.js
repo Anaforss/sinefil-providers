@@ -394,24 +394,29 @@ function searchAll(query) {
 function pickBest(cards, title, year) {
   if (!cards || cards.length === 0) return null;
   var cleanTarget = ultraClean(title);
+  // "The Matrix" ile "Matrix" aynı yapım sayılır.
+  var targetNoThe = ultraClean(String(title || "").replace(/^the\s+/i, ""));
+  var sameTitle = function(t) {
+    var c = ultraClean(t);
+    var cNoThe = ultraClean(String(t || "").replace(/^the\s+/i, ""));
+    return !!c && (c === cleanTarget || cNoThe === targetNoThe);
+  };
   if (year) {
     for (var y = 0; y < cards.length; y++) {
       if (cards[y].year && cards[y].year === year) {
         var cy = ultraClean(cards[y].title);
-        if (cy === cleanTarget || cy.includes(cleanTarget) || cleanTarget.includes(cy)) {
+        if (sameTitle(cards[y].title)) {
           return cards[y];
         }
       }
     }
   }
   for (var i = 0; i < cards.length; i++) {
-    if (ultraClean(cards[i].title) === cleanTarget) return cards[i];
+    if (sameTitle(cards[i].title)) return cards[i];
   }
-  for (var j = 0; j < cards.length; j++) {
-    var c = ultraClean(cards[j].title);
-    if (c.includes(cleanTarget) || cleanTarget.includes(c)) return cards[j];
-  }
-  return cards[0];
+  // Sinefil: yalnızca adı aynı olan sonuç kabul edilir. Önceden adın içinde geçmesi ya da ilk
+  // kart yetiyordu; aranan yapım sitede yoksa alakasız bir film açılıyordu (Friends → Goodfellas).
+  return null;
 }
 function spgDecode(n, o) {
   try {
@@ -888,6 +893,10 @@ function getMeta(args) {
 function getStreams(tmdbIdOrArgs, mediaType) {
   return __async(this, null, function* () {
     try {
+      // Sinefil: hdfilmizle yalnızca film sitesi. Dizi isteğinde dizinin TMDB numarası film numarası
+      // gibi sorulup aynı numaralı alakasız bir film açılıyordu (Breaking Bad 1396 → "Ayna").
+      var requestedType = tmdbIdOrArgs && typeof tmdbIdOrArgs === "object" ? tmdbIdOrArgs.type || tmdbIdOrArgs.mediaType || mediaType : mediaType;
+      if (requestedType === "tv" || requestedType === "series") return [];
       if (typeof tmdbIdOrArgs === "object" && tmdbIdOrArgs && tmdbIdOrArgs.id) {
         return getStreams(tmdbIdOrArgs.id, mediaType);
       }
