@@ -1,6 +1,6 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.16.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.17.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
@@ -8,10 +8,10 @@ Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 `https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/manifest.json`
 
 ## Dürüst durum
-- Varsayılan `manifest.json` **ÇizgiMax**, **Dizibal** ve Lanettirr’in Türkçe listesinden seçilen **13 deneme sağlayıcısı** içerir. Bunlar bu depodaki mevcut arşiv sürümleridir; Lanettirr servisi gerekmez. Manifest ve JS dosyaları doğrulandı; bu güncellemede canlı oynatma doğrulanmadı. Dizibal ve TMDB ile eşleştirme yapan diğer sağlayıcılar için TMDB API anahtarı gerekir.
-- `manifest.all-sources.json` 59 benzersiz kaynağı `enabled: true` ile listeler (aynı siteyi sunan tekrarlar tek girişe indirildi; eşleme ve gerekçe `CANONICAL.json`, kaldırılan alternatifler isteğe bağlı `manifest.alternates.json`). Bu, kullanıcı seçimine izin verir; çalışırlık garantisi değildir.
+- Varsayılan `manifest.json` 12 seçili sağlayıcı içerir. Animeye özel kaynaklar tüm import listelerinden çıkarıldı; çizgi film ile karma film/dizi katalogları korundu. Lanettirr servisi gerekmez. Dizibal ve TMDB ile eşleştirme yapan diğer sağlayıcılar için TMDB API anahtarı gerekir.
+- `manifest.all-sources.json` 48 benzersiz kaynağı `enabled: true` ile listeler. MoonVidmodyFilmDizi için mevcut Vidmody, ayrı MoOnCrOwN film/dizi M3U kayıtları için iki listeyi de okuyan Anthology M3U seçildi. Aynı oynatıcıyı kullanıp farklı katalog sunan kaynaklar ayrı kaldı. Eşlemeler ve emekliye ayrılan kaynaklar `CANONICAL.json` dosyasındadır; eşdeğer uygulama alternatifleri `manifest.alternates.json` içinde tutulur. Bu değişiklik canlı oynatma doğrulaması değildir.
 - Tam liste çalışıyor anlamına gelmez; yalnızca 5 aday doğrulama sürecinden geçmiştir, diğerlerinin durumu bilinmiyor/doğrulanmadı.
-- `manifest.verified.json`: yalnızca 5 doğrulanmış. `manifest.quarantine.json`: 54 karantina (tekilleştirme sonrası).
+- `manifest.verified.json`: önceki testte akış URL'si üreten 5 sağlayıcı. `manifest.quarantine.json`: 43 kısmi veya doğrulanmamış sağlayıcı.
 - Bazı sağlayıcılar çalışma anında üçüncü taraf ham GitHub dosyalarını/yapılandırmasını çeker; paket tamamen bağımsız değildir.
 - Gömülü kimlik bilgileri/istemci anahtarları kaldırıldı; gerekirse çağıran `globalThis.*` ile sağlar (ör. TMDB_API_KEY, YOUTUBE_API_KEY). Anahtarsız kalan sağlayıcılar tam çalışmayabilir.
 

@@ -1,8 +1,8 @@
 {
-  "manifestVersion": "1.0.14",
-  "before": 72,
-  "after": 59,
-  "removed": 13,
+  "manifestVersion": "1.0.17",
+  "before": 63,
+  "after": 48,
+  "removed": 15,
   "groups": [
     {
       "group": "jetfilmizle",
@@ -145,21 +145,87 @@
       }
     },
     {
-      "group": "animecix",
-      "keptId": "animecix",
+      "group": "vidmody",
+      "keptId": "vidmody",
       "removedIds": [
-        "animecix-turkish-nuvio"
+        "moonvidmodyfilmdizi-mooncrown"
       ],
-      "reason": "İkisi engelli; kaldırılan anahtar yüzünden yapılandırma gerekli; belirleyici kural: Anthology daha zengin yetenek (v1.8.39, ANIMECIX_XEH_KEY ile) ; çalışıyor iddiası yok",
-      "keptNameBefore": "AnimeciX",
+      "reason": "İki uygulama aynı Vixolity /vs IMDb film/bölüm uçlarını kullanır. Anthology sürümü HLS altyazılarını da iletir; canlı oynatma karşılaştırılmadı.",
+      "keptNameBefore": "Vidmody",
       "removedNames": [
-        "Animecix (turkish-nuvio)"
+        "MoonVidmodyFilmDizi"
       ],
       "files": {
-        "animecix": "providers/anthology/animecix.js",
-        "animecix-turkish-nuvio": "providers/turkish-nuvio/animecix.js"
+        "vidmody": "providers/anthology/vidmody.js",
+        "moonvidmodyfilmdizi-mooncrown": "providers/mooncrown/moonvidmodyfilmdizi.js"
+      }
+    },
+    {
+      "group": "m3ubirlestir",
+      "keptId": "anthology_m3u",
+      "removedIds": [
+        "MoOnCrOwNFilmM3U-mooncrown",
+        "MoOnCrOwNDiziM3U-mooncrown"
+      ],
+      "reason": "Aynı m3ubirlestir deposunda aynı nuvio_parcalari film ve nuvio_dizi_parcalari sezon dosyaları. Anthology M3U iki kataloğu tek sağlayıcıda kapsar; oynatma karşılaştırılmadı.",
+      "keptNameBefore": "Anthology M3U",
+      "removedNames": [
+        "MoOnCrOwNFilmM3U",
+        "MoOnCrOwNDiziM3U"
+      ],
+      "files": {
+        "anthology_m3u": "providers/anthology/anthology_m3u.js",
+        "MoOnCrOwNFilmM3U-mooncrown": "providers/mooncrown/MoOnCrOwNFilmM3U.js",
+        "MoOnCrOwNDiziM3U-mooncrown": "providers/mooncrown/MoOnCrOwNDiziM3U.js"
       }
     }
   ],
-  "note": "Kaldırılan dosyalar depoda tutulur (kaynak izi, SOURCES.json); id'ler değişmedi. Seçimler çalışırlık kanıtı değildir; kanıt katmanı reason alanında."
+  "note": "before/after sayıları anime nedeniyle emekliye ayrılanları içermez. Alternatif ve emekli kod dosyaları SOURCES.json ile birlikte depoda korunur. Aynı oynatıcıyı kullanmak tek başına aynı katalog demek değildir. Seçimler canlı oynatma kanıtı değildir.",
+  "retiredProviders": [
+    {
+      "id": "animecix",
+      "filename": "providers/anthology/animecix.js",
+      "reason": "Animeye odaklanan katalog; kullanıcı isteğiyle tüm import listelerinden çıkarıldı."
+    },
+    {
+      "id": "animecix-turkish-nuvio",
+      "filename": "providers/turkish-nuvio/animecix.js",
+      "reason": "Animeye odaklanan katalog; kullanıcı isteğiyle tüm import listelerinden çıkarıldı."
+    },
+    {
+      "id": "animeprax",
+      "filename": "providers/anthology/animeprax.js",
+      "reason": "Animeye odaklanan katalog; kullanıcı isteğiyle tüm import listelerinden çıkarıldı."
+    },
+    {
+      "id": "animom",
+      "filename": "providers/anthology/animom.js",
+      "reason": "Animeye odaklanan katalog; kullanıcı isteğiyle tüm import listelerinden çıkarıldı."
+    },
+    {
+      "id": "anizium",
+      "filename": "providers/anthology/anizium.js",
+      "reason": "Animeye odaklanan katalog; kullanıcı isteğiyle tüm import listelerinden çıkarıldı."
+    },
+    {
+      "id": "anizm",
+      "filename": "providers/anthology/anizm.js",
+      "reason": "Animeye odaklanan katalog; kullanıcı isteğiyle tüm import listelerinden çıkarıldı."
+    },
+    {
+      "id": "asyaanimeleri",
+      "filename": "providers/anthology/asyaanimeleri.js",
+      "reason": "Animeye odaklanan katalog; kullanıcı isteğiyle tüm import listelerinden çıkarıldı."
+    },
+    {
+      "id": "seicode",
+      "filename": "providers/anthology/seicode.js",
+      "reason": "Animeye odaklanan katalog; kullanıcı isteğiyle tüm import listelerinden çıkarıldı."
+    },
+    {
+      "id": "sonanime",
+      "filename": "providers/anthology/sonanime.js",
+      "reason": "Animeye odaklanan katalog; kullanıcı isteğiyle tüm import listelerinden çıkarıldı."
+    }
+  ]
 }

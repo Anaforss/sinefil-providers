@@ -39,18 +39,37 @@ class T(unittest.TestCase):
     def test_main_manifest_lists_each_selected_provider_once(self):
         self.assertEqual([x["id"] for x in self.main], [
             "cizgimax-wekmed", "dizibal", "jetfilmizle-wekmed", "cizgivedizi-wekmed",
-            "liderfilmizle", "dizibak", "dizipod", "sinemacx", "animom", "animeprax",
-            "asyaanimeleri", "dizimom", "setfilmizle", "moonvidmodyfilmdizi-mooncrown",
+            "liderfilmizle", "dizibak", "dizipod", "sinemacx",
+            "dizimom", "setfilmizle", "vidmody",
             "altiyuzaltmisaltifilm-mooncrown",
         ])
         self.assertTrue(all(x["enabled"] is True for x in self.main))
         full = {x["id"]: x for x in self.s}
-        self.assertEqual(len(full), 59)
+        self.assertEqual(len(full), 48)
         self.assertEqual(self.main[0]["version"], "1.0.8")
         for x in self.main: self.assertEqual(x, full[x["id"]])
         self.assertEqual(J("manifest.json")["version"], J("manifest.all-sources.json")["version"])
         for x in self.main:
             self.assertEqual(hashlib.sha256(_rb(os.path.join(R, x["filename"]))).hexdigest(), self.src[x["filename"]]["vendoredSha256"])
+    def test_anime_only_providers_are_not_importable(self):
+        retired = {"animecix", "animecix-turkish-nuvio", "anizm", "animom", "animeprax",
+                   "anizium", "asyaanimeleri", "sonanime", "seicode"}
+        for manifest in ("manifest.json", "manifest.all-sources.json", "manifest.alternates.json",
+                         "manifest.verified.json", "manifest.quarantine.json"):
+            with self.subTest(manifest=manifest):
+                self.assertFalse(retired & {entry["id"] for entry in J(manifest)["scrapers"]})
+    def test_canonical_catalog_keeps_one_implementation_per_shared_feed(self):
+        ids = {x["id"] for x in self.s}
+        self.assertTrue({"vidmody", "anthology_m3u"} <= ids)
+        self.assertFalse({"moonvidmodyfilmdizi-mooncrown", "MoOnCrOwNFilmM3U-mooncrown",
+                          "MoOnCrOwNDiziM3U-mooncrown"} & ids)
+        self.assertTrue({"m3u_provider-wekmed", "m3u-mooncrown", "cizgimax-wekmed",
+                         "cizgivedizi-wekmed", "diziwatch"} <= ids)
+    def test_quarantine_and_verified_partition_canonical_catalog(self):
+        v = {x["id"] for x in J("manifest.verified.json")["scrapers"]}
+        q = {x["id"] for x in J("manifest.quarantine.json")["scrapers"]}
+        self.assertFalse(v & q)
+        self.assertEqual(v | q, {x["id"] for x in self.s})
     def test_all_sources_reference_existing_files(self):
         for x in self.s: self.assertTrue(os.path.isfile(os.path.join(R, x["filename"])), x["id"])
 if __name__ == "__main__": unittest.main()
