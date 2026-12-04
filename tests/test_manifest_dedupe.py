@@ -54,12 +54,16 @@ class T(unittest.TestCase):
         for x in J("manifest.verified.json")["scrapers"]: self.assertIn(x["id"], ids)
     def test_no_variant_suffix_in_names(self):
         for x in self.s: self.assertNotRegex(x["name"].lower(), r"\((wekmed|mooncrown|anthology)\)|turkish-nuvio\)") if x["id"] in {g["keptId"] for g in self.c["groups"]} else None
-    def test_main_manifest_lists_every_canonical_provider_once(self):
+    def test_main_manifest_lists_every_provider_except_temporarily_held_sources(self):
         self.assertTrue(all(x["enabled"] is True for x in self.main))
         full = {x["id"]: x for x in self.s}
         self.assertEqual(len(full), 47)
-        self.assertEqual(len(self.main), len(full))
-        self.assertEqual({x["id"] for x in self.main}, full.keys())
+        held = {"filmmakinesi-wekmed", "cinemacity-mooncrown", "fullhdfilm",
+                "sezonlukdizi-wekmed", "cizgivedizi-wekmed", "puhutv", "sinewix",
+                "rec-mooncrown", "netmirror-mooncrown", "youtube_dizifilm"}
+        self.assertTrue(held <= full.keys())
+        self.assertEqual(len(self.main), 37)
+        self.assertEqual({x["id"] for x in self.main}, full.keys() - held)
         self.assertEqual(full["cizgimax-wekmed"]["version"], "1.0.8")
         for x in self.main: self.assertEqual(x, full[x["id"]])
         self.assertEqual(J("manifest.json")["version"], J("manifest.all-sources.json")["version"])

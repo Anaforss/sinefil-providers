@@ -1,7 +1,7 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.23",
-  "description": "Sinefil tam kaynak kataloğu (47 benzersiz kaynak, hepsi enabled: true); ana manifestle aynı sağlayıcıları içerir.",
+  "version": "1.0.24",
+  "description": "Sinefil tam kaynak kataloğu: 47 sağlayıcı; ana listeden geçici olarak çıkarılan 10 kaynak burada korunur.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
     {

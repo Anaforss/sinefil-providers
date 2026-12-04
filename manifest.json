@@ -1,33 +1,9 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.23",
-  "description": "Sinefil kaynak paketi: depodaki 47 sağlayıcının tamamı. Listelenmesi çalışırlık garantisi değildir.",
+  "version": "1.0.24",
+  "description": "Sinefil kaynak paketi: 37 aktif sağlayıcı. Geçici olarak çıkarılan 10 sağlayıcı tam katalogda saklanıyor.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
-    {
-      "id": "filmmakinesi-wekmed",
-      "name": "FilmMakinesi",
-      "description": "FilmMakinesi.to uzerinden Turkce dublajli ve altyazili filmler.",
-      "version": "1.0.1",
-      "author": "patr0n",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/filmmakinesi.js",
-      "enabled": true,
-      "logo": "https://www.google.com/s2/favicons?domain=filmmakinesi.film&sz=%size%",
-      "contentLanguage": [
-        "tr"
-      ],
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "limited": false,
-      "disabledPlatforms": [],
-      "supportsExternalPlayer": true
-    },
     {
       "id": "filmekseni-wekmed",
       "name": "Film Ekseni",
@@ -104,23 +80,6 @@
       "disabledPlatforms": []
     },
     {
-      "id": "sezonlukdizi-wekmed",
-      "name": "SezonlukDizi",
-      "description": "Türkçe dublaj ve altyazılı diziler. sezonlukdizi8.com üzerinden VidMoly/Sibnet stream sağlar.",
-      "version": "1.0.0",
-      "author": "port: @keyiflerolsun / nuvio: Wekmed",
-      "supportedTypes": [
-        "tv"
-      ],
-      "filename": "providers/sezonlukdizi.js",
-      "enabled": true,
-      "contentLanguage": [
-        "tr"
-      ],
-      "limited": false,
-      "disabledPlatforms": []
-    },
-    {
       "id": "cizgimax-wekmed",
       "name": "CizgiMax",
       "description": "CizgiMax.online üzerinden çizgi film ve anime bölümleri.",
@@ -132,25 +91,6 @@
       "filename": "providers/cizgimax.js",
       "enabled": true,
       "logo": "https://www.google.com/s2/favicons?domain=cizgimax.online&sz=64",
-      "contentLanguage": [
-        "tr"
-      ],
-      "limited": false,
-      "disabledPlatforms": []
-    },
-    {
-      "id": "cizgivedizi-wekmed",
-      "name": "ÇizgiVeDizi",
-      "description": "Türkçe çizgi film, animasyon dizi ve filmler. cizgivedizi.com üzerinden Sibnet/MailRu/MP4Upload stream sağlar.",
-      "version": "1.1.0",
-      "author": "Wekmed",
-      "supportedTypes": [
-        "tv",
-        "movie"
-      ],
-      "filename": "providers/cizgivedizi.js",
-      "enabled": true,
-      "logo": "https://www.google.com/s2/favicons?domain=cizgivedizi.com&sz=64",
       "contentLanguage": [
         "tr"
       ],
@@ -238,110 +178,6 @@
           "type": "tv",
           "id": "anthology_liderfilm_series",
           "name": "LiderFilm — Popüler Diziler",
-          "extra": [
-            {
-              "name": "search",
-              "isRequired": false
-            }
-          ]
-        }
-      ],
-      "resources": [
-        "catalog",
-        "meta",
-        "stream"
-      ],
-      "supportsExternalPlayer": true
-    },
-    {
-      "id": "youtube_dizifilm",
-      "name": "YouTube Dizi & Film",
-      "description": "YouTube resmî yapımcı kanalları: sunulan HLS/DASH veya mevcut en yüksek sesli MP4; kalite yüklemeye ve erişime bağlıdır.",
-      "version": "1.8.40",
-      "author": "metemel",
-      "supportedTypes": [
-        "movie",
-        "tv",
-        "series"
-      ],
-      "filename": "providers/youtube_dizifilm.js",
-      "enabled": true,
-      "formats": [
-        "hls",
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://www.youtube.com/s/desktop/f4ff17dc/img/favicon_144x144.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "catalogs": [
-        {
-          "type": "series",
-          "id": "anthology_youtube_diziler",
-          "name": "YouTube — Popüler Yerli Diziler",
-          "extra": [
-            {
-              "name": "search",
-              "isRequired": false
-            }
-          ]
-        },
-        {
-          "type": "movie",
-          "id": "anthology_youtube_filmler",
-          "name": "YouTube — Klasik & Yerli Filmler",
-          "extra": [
-            {
-              "name": "search",
-              "isRequired": false
-            }
-          ]
-        }
-      ],
-      "resources": [
-        "catalog",
-        "meta",
-        "stream"
-      ],
-      "supportsExternalPlayer": true
-    },
-    {
-      "id": "sinewix",
-      "name": "SineWix",
-      "description": "5000+ HD film, dizi ve anime - Türkçe dublaj & altyazı, 1080p çift ses direct MKV.",
-      "version": "1.8.39",
-      "author": "falsisdev",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/sinewix.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "mkv"
-      ],
-      "logo": "https://play-lh.googleusercontent.com/brwGNmr7IjA_MKk_TTPs0va10hdKE_bD_a1lnKoiMuCayW98EHpRv55edA6aEoJlmwfX=w240-h480",
-      "contentLanguage": [
-        "tr"
-      ],
-      "catalogs": [
-        {
-          "type": "movie",
-          "id": "anthology_sinewix_movies",
-          "name": "SineWix — Popüler Filmler",
-          "extra": [
-            {
-              "name": "search",
-              "isRequired": false
-            }
-          ]
-        },
-        {
-          "type": "tv",
-          "id": "anthology_sinewix_series",
-          "name": "SineWix — Popüler Diziler",
           "extra": [
             {
               "name": "search",
@@ -1233,40 +1069,6 @@
       "version": "1.8.40",
       "enabled": true,
       "supportsExternalPlayer": true,
-      "id": "puhutv",
-      "name": "PuhuTV",
-      "description": "puhutv.com arşivi — DYG video_info üzerinden mncdn 1080p HLS ve Türkçe altyazı.",
-      "supportedTypes": [
-        "tv",
-        "movie"
-      ],
-      "filename": "providers/puhutv.js",
-      "formats": [
-        "hls",
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=puhutv.com&sz=128",
-      "catalogs": [
-        {
-          "id": "anthology_puhutv",
-          "name": "PuhuTV Yerli Diziler & Filmler",
-          "type": "series"
-        }
-      ],
-      "resources": [
-        "catalog",
-        "meta",
-        "stream"
-      ],
-      "contentLanguage": [
-        "tr"
-      ]
-    },
-    {
-      "author": "falsisdev",
-      "version": "1.8.40",
-      "enabled": true,
-      "supportsExternalPlayer": true,
       "id": "trdiziizle",
       "name": "TR Dizi İzle",
       "description": "trdiziizle.xyz yerli dizi arşivi (Cloudflare koruması varsa boş döner).",
@@ -1295,29 +1097,6 @@
       "contentLanguage": [
         "tr"
       ]
-    },
-    {
-      "id": "fullhdfilm",
-      "name": "FullHDFilmizlesene",
-      "description": "Türkçe dublaj/altyazılı film kaynağı — fullhdfilmizlesene.now",
-      "version": "1.4.1",
-      "author": "turkish-nuvio",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "providers/fullhdfilm.js",
-      "enabled": true,
-      "logo": "https://www.fullhdfilmizlesene.now/favicon.ico",
-      "contentLanguage": [
-        "tr"
-      ],
-      "formats": [
-        "m3u8"
-      ],
-      "limited": false,
-      "disabledPlatforms": [],
-      "supportsExternalPlayer": true,
-      "hasSettings": true
     },
     {
       "id": "dizifilm",
@@ -1442,47 +1221,6 @@
       ]
     },
     {
-      "id": "netmirror-mooncrown",
-      "name": "NetMirror",
-      "description": "Streaming links from netmirror. Automatically disabled on iOS due to compatibility issues.",
-      "version": "1.0.2",
-      "author": "Nuvio Team",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/netmirror.js",
-      "enabled": true,
-      "logo": "https://net22.cc/favicon.ico",
-      "contentLanguage": [
-        "en"
-      ],
-      "disabledPlatforms": [
-        "ios"
-      ],
-      "supportsExternalPlayer": false
-    },
-    {
-      "id": "rec-mooncrown",
-      "name": "Rec",
-      "description": "En yeni dizileri güvenli ve hızlı şekilde sunar.",
-      "version": "1.0.4",
-      "author": "MoOnCrOwN",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/rec.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://rectvapp.com.tr/wp-content/uploads/2024/08/cropped-cropped-Screenshot_2023-08-31_at_11.02.55_PM-removebg-preview-32x32.webp",
-      "contentLanguage": [
-        "tr"
-      ]
-    },
-    {
       "id": "altiyuzaltmisaltifilm-mooncrown",
       "name": "AltiYuzAltmisAltiFilm",
       "description": "Türkçe Dublaj ve Altyazılı Film izle",
@@ -1498,30 +1236,6 @@
       ],
       "logo": "https://www.google.com/s2/favicons?domain=666filmizle.site&sz=%size%",
       "contentLanguage": [
-        "tr"
-      ]
-    },
-    {
-      "id": "cinemacity-mooncrown",
-      "name": "CinemaCity",
-      "description": "Multi Language Provider",
-      "version": "1.0.1",
-      "author": "Nuvio Team",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/cinemacity.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://i.postimg.cc/XYjKhS3b/cinemacity.png",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "ar",
         "tr"
       ]
     }
