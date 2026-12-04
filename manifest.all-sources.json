@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "description": "Sinefil tam kaynak kataloğu (59 benzersiz kaynak, hepsi enabled: true). Ana manifest.json seçili kaynakları içerir. Erişilebilirlik/oynatma garantisi değildir.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [

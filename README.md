@@ -1,6 +1,6 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.15.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.16.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
@@ -8,7 +8,7 @@ Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 `https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/manifest.json`
 
 ## Dürüst durum
-- Varsayılan `manifest.json` **ÇizgiMax** ve **Dizibal** içerir. Dizibal, Lanettirr’in Türkçe Hub’ında kullanılan Turkish Nuvio deposundan daha önce arşivlenen sürümdür; Lanettirr servisi gerekmez, TMDB API anahtarı gerekir. Bu güncellemede canlı oynatma yeniden doğrulanmadı.
+- Varsayılan `manifest.json` **ÇizgiMax**, **Dizibal** ve Lanettirr’in Türkçe listesinden seçilen **13 deneme sağlayıcısı** içerir. Bunlar bu depodaki mevcut arşiv sürümleridir; Lanettirr servisi gerekmez. Manifest ve JS dosyaları doğrulandı; bu güncellemede canlı oynatma doğrulanmadı. Dizibal ve TMDB ile eşleştirme yapan diğer sağlayıcılar için TMDB API anahtarı gerekir.
 - `manifest.all-sources.json` 59 benzersiz kaynağı `enabled: true` ile listeler (aynı siteyi sunan tekrarlar tek girişe indirildi; eşleme ve gerekçe `CANONICAL.json`, kaldırılan alternatifler isteğe bağlı `manifest.alternates.json`). Bu, kullanıcı seçimine izin verir; çalışırlık garantisi değildir.
 - Tam liste çalışıyor anlamına gelmez; yalnızca 5 aday doğrulama sürecinden geçmiştir, diğerlerinin durumu bilinmiyor/doğrulanmadı.
 - `manifest.verified.json`: yalnızca 5 doğrulanmış. `manifest.quarantine.json`: 54 karantina (tekilleştirme sonrası).

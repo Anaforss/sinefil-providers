@@ -36,8 +36,13 @@ class T(unittest.TestCase):
         for x in J("manifest.verified.json")["scrapers"]: self.assertIn(x["id"], ids)
     def test_no_variant_suffix_in_names(self):
         for x in self.s: self.assertNotRegex(x["name"].lower(), r"\((wekmed|mooncrown|anthology)\)|turkish-nuvio\)") if x["id"] in {g["keptId"] for g in self.c["groups"]} else None
-    def test_main_manifest_preserves_cizgimax_and_enables_dizibal_once(self):
-        self.assertEqual([x["id"] for x in self.main], ["cizgimax-wekmed", "dizibal"])
+    def test_main_manifest_lists_each_selected_provider_once(self):
+        self.assertEqual([x["id"] for x in self.main], [
+            "cizgimax-wekmed", "dizibal", "jetfilmizle-wekmed", "cizgivedizi-wekmed",
+            "liderfilmizle", "dizibak", "dizipod", "sinemacx", "animom", "animeprax",
+            "asyaanimeleri", "dizimom", "setfilmizle", "moonvidmodyfilmdizi-mooncrown",
+            "altiyuzaltmisaltifilm-mooncrown",
+        ])
         self.assertTrue(all(x["enabled"] is True for x in self.main))
         full = {x["id"]: x for x in self.s}
         self.assertEqual(len(full), 59)
