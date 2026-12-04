@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Repository (karantina)",
-  "version": "1.0.19",
+  "version": "1.0.20",
   "description": "Kararsız / kısmi / doğrulanmamış sağlayıcılar. Varsayılan içe aktarma için DEĞİL.",
   "author": "Sinefil (kaynak: falsisdev/anthology, fmustafayaman/turkish-nuvio, Wekmed/nuvio ve mooncrown04/nuviotr [kullanıcı bildirimli izin])",
   "scrapers": [
@@ -256,8 +256,8 @@
     {
       "id": "youtube_dizifilm",
       "name": "YouTube Dizi & Film",
-      "description": "YouTube resmi yapımcı kanalları, yerli dizi ve Yeşilçam film arşivleri, 1080p resmi akışlar.",
-      "version": "1.8.39",
+      "description": "YouTube resmî yapımcı kanalları: sunulan HLS/DASH veya mevcut en yüksek sesli MP4; kalite yüklemeye ve erişime bağlıdır.",
+      "version": "1.8.40",
       "author": "metemel",
       "supportedTypes": [
         "movie",

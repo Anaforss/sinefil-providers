@@ -218,12 +218,13 @@
     "origin_id": "youtube_dizifilm",
     "origin_version": "1.8.39",
     "originalSha256": "d4580b6e3e78d63367497c2f62f4e124423d7a5d58967ec238e40ab636d762c1",
-    "vendoredSha256": "e13d7983070a64b40b72ce99b62e3bbb2dd29e29c57d73dc008f571cf4593bb8",
+    "vendoredSha256": "715c5bfe3d30ec41f5eb680255949a70c122881ec1d0cf506f751e3dfdff543b",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
       "tmdb-remote-config-key-ignored",
-      "client-key-removed"
+      "client-key-removed",
+      "youtube-prefer-available-adaptive-manifest-or-best-muxed-mp4"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",

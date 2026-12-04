@@ -450,6 +450,12 @@ var require_turkish_series = __commonJS({
 var require_ytmp4 = __commonJS({
   "src/shared/ytmp4.js"(exports2, module2) {
     var { timeoutSignal: timeoutSignal2 } = require_http();
+    function videoHeight(f) {
+      var height = Number(f.height);
+      if (Number.isInteger(height) && height > 0) return height;
+      var label = /^(\d+)p(?:\d+)?(?:\s+HDR)?$/i.exec(f.qualityLabel || "");
+      return label ? Number(label[1]) : 0;
+    }
     function resolveYouTubeMp42(ytId) {
       return __async(this, null, function* () {
         try {
@@ -468,18 +474,25 @@ var require_ytmp4 = __commonJS({
           });
           if (!res.ok) return null;
           var data = yield res.json();
+          var status = data.playabilityStatus && data.playabilityStatus.status;
+          if (status && status !== "OK") return null;
           if (!data.streamingData) return null;
           var details = data.videoDetails || {};
           var author = details.author || null;
           var channelId = details.channelId || null;
           var videoTitle = details.title || null;
           var viewCount = details.viewCount || null;
-          if (data.streamingData.hlsManifestUrl) {
+          var hls = data.streamingData.hlsManifestUrl;
+          var dash = data.streamingData.dashManifestUrl;
+          var manifest = [hls, dash].find(function(url) {
+            return typeof url === "string" && /^https:\/\//i.test(url);
+          });
+          if (manifest) {
             return {
-              url: data.streamingData.hlsManifestUrl,
-              quality: "1080p",
-              isHls: true,
-              format: "hls",
+              url: manifest,
+              quality: "Auto",
+              isHls: manifest === hls,
+              format: manifest === hls ? "hls" : "dash",
               author,
               channelId,
               videoTitle,
@@ -487,14 +500,18 @@ var require_ytmp4 = __commonJS({
               headers: { "User-Agent": "com.google.android.youtube/20.10.38 (Linux; U; Android 11) gzip" }
             };
           }
-          if (data.streamingData.formats) {
+          if (Array.isArray(data.streamingData.formats)) {
             var formats = data.streamingData.formats.filter(function(f) {
-              return f.url && (f.mimeType || "").indexOf("mp4") !== -1;
+              if (!f || typeof f.url !== "string" || !/^https:\/\//i.test(f.url)) return false;
+              if (!/^video\/mp4(?:\s*;|$)/i.test(f.mimeType || "")) return false;
+              return Number(f.audioChannels) > 0 || /(?:["\s,])(?:mp4a|opus|ac-3|ec-3)(?:[.\s,";]|$)/i.test(f.mimeType);
+            }).sort(function(a, b) {
+              return videoHeight(b) - videoHeight(a) || (Number(b.bitrate) || 0) - (Number(a.bitrate) || 0);
             });
             if (formats.length > 0) {
               return {
                 url: formats[0].url,
-                quality: formats[0].qualityLabel || "360p",
+                quality: videoHeight(formats[0]) ? videoHeight(formats[0]) + "p" : "Auto",
                 isHls: false,
                 format: "mp4",
                 author,
@@ -943,7 +960,7 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
         var vViews = streamData && streamData.viewCount ? formatNumberCompact(streamData.viewCount) : "";
         var viewsTag = vViews ? " \xB7 \u{1F441} " + vViews : "";
         if (streamData && streamData.url) {
-          var qBase = streamData.quality || (streamData.isHls ? "1080p" : "360p");
+          var qBase = streamData.quality || "Auto";
           streams.push({
             name: streamName,
             title: "\u231C YouTube \u231F | " + streamName + " (" + qBase + ")",
@@ -1062,7 +1079,7 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
         var streamName2 = "\u{1F4FA} " + (candObj.channel || "YouTube") + (badge2 ? " " + badge2 : "");
         var viewsLabel = candObj.views ? " \xB7 \u{1F441} " + candObj.views : "";
         if (resolved && resolved.url) {
-          var qLabel = resolved.quality || (resolved.isHls ? "1080p" : "360p");
+          var qLabel = resolved.quality || "Auto";
           streams.push({
             name: streamName2,
             title: "\u231C YouTube \u231F | " + streamName2 + " (" + qLabel + ")",
