@@ -1,7 +1,7 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.14",
-  "description": "Sinefil kaynak paketi: yalnızca ÇizgiMax. Diğer kaynaklar silinmedi; manifest.all-sources.json içinde saklıdır.",
+  "version": "1.0.15",
+  "description": "Sinefil kaynak paketi: ÇizgiMax ve deneme amaçlı Dizibal.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
     {
@@ -21,6 +21,30 @@
       ],
       "limited": false,
       "disabledPlatforms": []
+    },
+    {
+      "id": "dizibal",
+      "name": "Dizibal",
+      "description": "Türkçe dublaj/altyazılı film, dizi ve anime kaynağı — dizibal.org",
+      "version": "1.4.0",
+      "author": "turkish-nuvio",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/turkish-nuvio/dizibal.js",
+      "enabled": true,
+      "hasSettings": true,
+      "logo": "https://dizibal.org/favicon.ico",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
     }
   ]
 }

@@ -36,9 +36,8 @@ class T(unittest.TestCase):
         for x in J("manifest.verified.json")["scrapers"]: self.assertIn(x["id"], ids)
     def test_no_variant_suffix_in_names(self):
         for x in self.s: self.assertNotRegex(x["name"].lower(), r"\((wekmed|mooncrown|anthology)\)|turkish-nuvio\)") if x["id"] in {g["keptId"] for g in self.c["groups"]} else None
-    def test_main_manifest_is_cizgimax_only(self):
-        # Ana manifest yalnızca ÇizgiMax; kaldırılan kaynaklar için bkz. test_removed_sources.py.
-        self.assertEqual([x["id"] for x in self.main], ["cizgimax-wekmed"])
+    def test_main_manifest_preserves_cizgimax_and_enables_dizibal_once(self):
+        self.assertEqual([x["id"] for x in self.main], ["cizgimax-wekmed", "dizibal"])
         self.assertTrue(all(x["enabled"] is True for x in self.main))
         full = {x["id"]: x for x in self.s}
         self.assertEqual(len(full), 59)
@@ -46,7 +45,7 @@ class T(unittest.TestCase):
         for x in self.main: self.assertEqual(x, full[x["id"]])
         self.assertEqual(J("manifest.json")["version"], J("manifest.all-sources.json")["version"])
         for x in self.main:
-            self.assertEqual(hashlib.sha256(open(os.path.join(R, x["filename"]), "rb").read()).hexdigest(), self.src[x["filename"]]["vendoredSha256"])
+            self.assertEqual(hashlib.sha256(_rb(os.path.join(R, x["filename"]))).hexdigest(), self.src[x["filename"]]["vendoredSha256"])
     def test_all_sources_reference_existing_files(self):
         for x in self.s: self.assertTrue(os.path.isfile(os.path.join(R, x["filename"])), x["id"])
 if __name__ == "__main__": unittest.main()
