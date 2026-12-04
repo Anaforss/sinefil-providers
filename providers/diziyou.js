@@ -212,6 +212,49 @@ var WORKING_HEADERS = {
   "Referer": BASE_URL + "/",
   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8"
 };
+// DiziYou 2026 sonu: bölüm sayfası artık bir dzembed.php oynatıcısı gömüyor.
+// Oynatıcı sayfasında JSON ayar nesnesi var: sources[].master (çok sesli HLS) ve subtitles[].
+function extractDzEmbed(embedSrc, displayTitle, pageUrl) {
+  return __async(this, null, function* () {
+    try {
+      // Uygulamanın URL çoklu dolgusu "//" ile başlayan adresleri çözemez; elle tamamla.
+      const embedUrl = /^https?:\/\//i.test(embedSrc) ? embedSrc
+        : embedSrc.startsWith("//") ? "https:" + embedSrc
+        : BASE_URL + (embedSrc.startsWith("/") ? "" : "/") + embedSrc;
+      const res = yield fetch(embedUrl, { headers: { ...WORKING_HEADERS, "Referer": pageUrl } });
+      if (!res.ok) return [];
+      const html = yield res.text();
+      const masters = [];
+      const re = /"title":"([^"]*)","kind":"([^"]*)","master":"([^"]+)"/g;
+      let m;
+      while ((m = re.exec(html)) !== null) masters.push({ title: m[1], kind: m[2], url: m[3].replace(/\\\//g, "/") });
+      if (!masters.length) return [];
+      const subtitles = [];
+      const subRe = /"label":"([^"]*)","lang":"([^"]*)","forced":(?:true|false),"url":"([^"]+)"/g;
+      while ((m = subRe.exec(html)) !== null) {
+        subtitles.push({ label: m[1], lang: m[2], url: m[3].replace(/\\\//g, "/") });
+      }
+      const origin = (embedUrl.match(/^(https?:\/\/[^\/?#]+)/i) || [])[1] || "";
+      const headers = { "Referer": origin + "/", "Origin": origin, "User-Agent": WORKING_HEADERS["User-Agent"] };
+      const dual = /"dual":true/.test(html);
+      return masters.map((src) => ({
+        name: displayTitle,
+        title: "⌜ DiziYou ⌟ | " + (dual ? "\u{1F1F9}\u{1F1F7} Dublaj + \u{1F310} Orijinal ses" : "\u{1F310} " + (src.title || "Orijinal")),
+        url: src.url,
+        quality: "Auto",
+        type: "hls",
+        isHls: true,
+        format: "hls",
+        provider: "diziyou",
+        headers,
+        behaviorHints: { notWebReady: true, headers, proxyHeaders: { request: headers } },
+        subtitles
+      }));
+    } catch (e) {
+      return [];
+    }
+  });
+}
 function resolveTmdbInfo(id, mediaType) {
   return __async(this, null, function* () {
     try {
@@ -268,9 +311,9 @@ function getStreams(tmdbId, mediaType, seasonNum, episodeNum) {
         const $2 = cheerio.load(html);
         const searchTitleLower = q.toLowerCase().trim();
         const orgTitleLower = (orgTitle || "").toLowerCase().trim();
-        const results = $2("#list-series a, .list-series a, .cat-img a, .post-title a, #categorytitle a, .entry-title a");
+        const results = $2("#list-series a, .list-series a, .cat-img a, .post-title a, #categorytitle a, .entry-title a, article.card a[href*='/dizi/']");
         results.each(function() {
-          const textTitle = $2(this).text().toLowerCase().replace("izle", "").trim();
+          const textTitle = ($2(this).text().trim() || $2(this).attr("title") || "").toLowerCase().replace("izle", "").trim();
           const currentHref = $2(this).attr("href");
           if (!currentHref || currentHref.includes("/kategori/")) return;
           const hrefTitle = currentHref.split("/").filter(Boolean).pop().replace(/\d+$/, "").replace(/-/g, " ").trim().toLowerCase();
@@ -324,7 +367,11 @@ function getStreams(tmdbId, mediaType, seasonNum, episodeNum) {
       const epHtml = yield epRes.text();
       const $ = cheerio.load(epHtml);
       const playerSrc = $("#diziyouPlayer").attr("src");
-      if (!playerSrc) return [];
+      if (!playerSrc) {
+        const embedSrc = $("iframe[src*='dzembed']").attr("src") || $("iframe[src]").first().attr("src");
+        if (!embedSrc) return [];
+        return yield extractDzEmbed(embedSrc, displayTitle, epUrl);
+      }
       const itemId = playerSrc.split("/").pop().replace(".html", "").split("?")[0];
       const streams = [];
       const hasSub = epHtml.indexOf("turkceAltyazili") !== -1;

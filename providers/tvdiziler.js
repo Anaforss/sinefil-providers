@@ -1288,3 +1288,47 @@ if (typeof globalThis !== 'undefined' && typeof module !== 'undefined' && module
     if (module.exports.getSubtitles) globalThis.getSubtitles = module.exports.getSubtitles;
 }
 
+
+// --- Sinefil: yalnızca Türk yapımları -----------------------------------------
+// Bu sağlayıcı Türk TV dizileri için YouTube'daki resmi yayınları arar. Yabancı
+// bir yapım istendiğinde adı aynı olan alakasız bir videoyu döndürüyordu
+// (ör. Inception → TRT Çocuk "SER-a 1. Bölüm: Başlangıç"). TMDB kimliği verilen
+// isteklerde yapım Türk değilse (orijinal dil tr değil ve yapım ülkesi TR değil)
+// boş liste döner. TMDB'ye ulaşılamazsa eski davranış korunur.
+(function () {
+  if (typeof module === "undefined" || !module.exports || typeof module.exports.getStreams !== "function") return;
+  var innerGetStreams = module.exports.getStreams;
+  function tmdbKey() {
+    return typeof globalThis !== "undefined" && globalThis.TMDB_API_KEY ? String(globalThis.TMDB_API_KEY) : "";
+  }
+  function numericTmdbId(raw) {
+    var id = raw && typeof raw === "object" ? raw.id || raw.tmdbId || "" : raw;
+    var m = /^(?:tmdb:)?(\d+)$/.exec(String(id || "").trim());
+    return m ? m[1] : null;
+  }
+  function isTurkishProduction(id, mediaType) {
+    var key = tmdbKey();
+    if (!key) return Promise.resolve(true);
+    var kind = mediaType === "movie" ? "movie" : "tv";
+    return fetch("https://api.themoviedb.org/3/" + kind + "/" + id + "?api_key=" + key)
+      .then(function (res) { return res && res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data) return true;
+        var countries = [].concat(data.origin_country || [], (data.production_countries || []).map(function (c) { return c && c.iso_3166_1; }));
+        return data.original_language === "tr" || countries.indexOf("TR") !== -1;
+      })
+      .catch(function () { return true; });
+  }
+  var guarded = function (tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
+    var args = arguments;
+    var self = this;
+    var id = numericTmdbId(tmdbIdOrArgs);
+    if (!id) return innerGetStreams.apply(self, args);
+    var type = tmdbIdOrArgs && typeof tmdbIdOrArgs === "object" ? tmdbIdOrArgs.type || tmdbIdOrArgs.mediaType || mediaType : mediaType;
+    return isTurkishProduction(id, type).then(function (turkish) {
+      return turkish ? innerGetStreams.apply(self, args) : [];
+    });
+  };
+  module.exports.getStreams = guarded;
+  if (typeof globalThis !== "undefined") globalThis.getStreams = guarded;
+})();

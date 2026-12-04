@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.20",
+  "version": "1.0.21",
   "description": "Sinefil tam kaynak kataloğu (48 benzersiz kaynak, hepsi enabled: true); ana manifestle aynı sağlayıcıları içerir.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
@@ -31,8 +31,8 @@
     {
       "id": "filmekseni-wekmed",
       "name": "Film Ekseni",
-      "description": "Türkçe film ve diziler - filmekseni.cc",
-      "version": "1.0.0",
+      "description": "Türkçe film ve diziler - filmekseni.pro",
+      "version": "1.1.0",
       "author": "",
       "supportedTypes": [
         "movie",
@@ -44,7 +44,7 @@
         "mp4",
         "m3u8"
       ],
-      "logo": "https://filmekseni.cc/favicon.ico",
+      "logo": "https://filmekseni.pro/filmekseni/images/favicon.ico",
       "contentLanguage": [
         "tr"
       ]
@@ -478,7 +478,7 @@
       "id": "diziyou",
       "name": "DiziYou",
       "description": "DiziYou doğrudan depolama akışları ve Türkçe altyazı desteği.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -729,7 +729,7 @@
       "id": "ddizi",
       "name": "DDizi",
       "description": "Yerli dizi arşivi, güncel bölümler kataloğu ve doğrudan Ciner/Yandex CDN MP4/HLS akışları.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -833,7 +833,7 @@
       "id": "yabancidizi",
       "name": "YabancıDizi",
       "description": "YabancıDizi arşivi üzerinden Türkçe Dublaj ve Altyazılı VidMoly 1080p master HLS akışları.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -856,7 +856,7 @@
       "id": "tvdiziler",
       "name": "TvDiziler",
       "description": "TvDiziler.tv yerli dizi arşivi üzerinden 1080p HLS (Twitter Amplify), doğrudan MP4 (Ciner/CDN) ve YouTube akışları.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -1228,7 +1228,7 @@
     },
     {
       "author": "falsisdev",
-      "version": "1.8.40",
+      "version": "1.8.41",
       "enabled": true,
       "supportsExternalPlayer": true,
       "id": "anthology_diziler",
@@ -1296,7 +1296,7 @@
     },
     {
       "author": "falsisdev",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "enabled": true,
       "supportsExternalPlayer": true,
       "id": "trdiziizle",

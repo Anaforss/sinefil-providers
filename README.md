@@ -1,6 +1,6 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.20.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.21.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
@@ -16,6 +16,23 @@ Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 - Gömülü kimlik bilgileri/istemci anahtarları kaldırıldı; gerekirse çağıran `globalThis.*` ile sağlar (ör. TMDB_API_KEY, YOUTUBE_API_KEY). Anahtarsız kalan sağlayıcılar tam çalışmayabilir.
 - PuhuTV, Anthology Dizi ve CinemaCity içindeki sabit üçüncü taraf anahtar/oturum bilgileri kaldırıldı. Bu bilgileri zorunlu tutan yollar kaynak döndürmeyebilir; canlı oynatma doğrulanmadı.
 - YouTube Dizi & Film 1.8.40: Sunulan HLS/DASH manifesti varsa kalite Auto, yoksa doğrudan sunulan en yüksek sesli MP4 seçilir. Yalnızca 360p sesli akış varsa sonuç 360p kalır. Seçim testleri temsili yanıtlara dayanır; Tosun Paşa'da canlı HD oynatma doğrulanmadı.
+
+## Sağlık taraması (1.0.21, 2026-12-04)
+Her sağlayıcı, sitenin gerçekten barındırdığı bir içerikle tek tek denendi; akış adresinin ve ilk HLS parçasının açıldığı kontrol edildi. Değişen 7 sağlayıcı Sinefil'in kendi QuickJS eklenti motorunda da çalıştırıldı. Bu, uygulama içi oynatma kabulü değildir.
+
+**Düzeltilenler**
+- Film Ekseni 1.1.0: site filmekseni.pro'ya ve yeni altyapıya taşındı. Arama `/api/search`, video listesi sayfadaki `videoPlayerData` içinde, akış EksenLoad HLS (1080p).
+- DiziYou 1.8.40: arama sonuçları yeni kart yapısından okunuyor; bölümler yeni `dzembed.php` oynatıcısından geliyor (dublaj + orijinal ses tek HLS'te, TR/EN altyazı).
+- YabancıDizi 1.8.40: dizi bölümü isterken film sonucunu seçmiyor (ör. Breaking Bad → El Camino).
+- DDizi, TrDiziİzle, TvDiziler 1.8.40 ve Anthology Dizi 1.8.41: yalnızca Türk yapımlarında kaynak döner. Önceden yabancı yapımlarda adı tutan alakasız YouTube videoları dönüyordu (Inception → TRT Çocuk "SER-a 1. Bölüm: Başlangıç").
+
+**Çalışıyor (kendi içerikleriyle):** DiziBox, DiziWatch (artık anime ağırlıklı), YabancıDizi, DiziBak/DiziMom (yalnız dizi), JetFilmizle/KültFilmler (yalnız film) ve canlı TV/M3U katalogları. İlk taramada boş görünmeleri, denenen yapımın sitede olmamasındandı.
+
+**Site tarafında bozuk; sağlayıcıda düzeltilecek bir şey yok:** ÇizgiMax (sunucu 502), HDFilmİzle (video sunucusu alan adları DNS'te yok), 666FilmIzle ve WebteIzle (alan adları satılık/park), MoOnCrOwN M3U film listesi (adreslerin neredeyse tamamı artık var olmayan vidmody.com'a gidiyor; aynı filmler Vidmody sağlayıcısında çalışıyor).
+
+**Bilinçli olarak düzeltilmeyenler:** FilmMakinesi, CinemaCity, FullHDFilmizlesene ve WebteIzle'nin olası yeni adresi Cloudflare bot doğrulaması ister. SezonlukDizi kaynakları reCAPTCHA ve bot engelli oynatıcı arkasında. ÇizgiVeDizi, indirme tespiti ve IP engeli olan şifreli bir oynatıcıya geçti. PuhuTV ve Sinewix gizli yayıncı/panel kimlik bilgisi ister (depodan bilerek kaldırıldı). RecTV API'si Cloudflare Access girişine kapandı. NetMirror kimlik doğrulamasını atlatarak çalışıyor ve sunucusu 403 veriyor. Bu korumalar aşılmaz.
+
+**YouTube kalitesi:** YouTube sesli tek parça akışı yalnızca 360p veriyor; 720p ve üstü ayrı görüntü/ses akışı olarak gelir ve YouTube'un bot korumasına (PO token) takılır. YouTube tabanlı sağlayıcılar bu yüzden çoğu videoda 360p kalır.
 
 ## ÇizgiMax kalite seçimi (1.0.4)
 Dzen DASH MPD'sindeki **gerçek** video yükseklikleri ayrı kaynak girişi olarak sunulur (ör. Auto, 1080p, 720p); yalnızca MPD'de bulunan yükseklikler listelenir. Seçim, URL parçası `#sinefil-video-height=H` ile istenir ve **oynatıcının** (native köprü) o yükseklikteki video track'ini seçmesiyle uygulanır; ses track'i korunur. **Bunun çalışması için uygulamanın yeni sürümü gerekir**; eski uygulamada parça yok sayılır ve her giriş Auto gibi oynar.

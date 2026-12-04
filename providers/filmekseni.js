@@ -1,12 +1,16 @@
 /**
  * FilmEkseni - Nuvio Provider
- * Kaynak: filmekseni.cc (Türkçe Film & Dizi)
+ * Kaynak: filmekseni.pro (Türkçe Film & Dizi; eski adres filmekseni.cc)
  * Reverse engineered from FilmEkseni.cs3 CloudStream3 plugin
+ *
+ * 1.1.0: Site yeni altyapıya geçti. Arama /api/search (JSON), video listesi
+ * sayfadaki videoPlayerData(JSON.parse('...')) içinde; her video EksenLoad
+ * oynatıcısına (eksenload.top/eplayer/<link>) gider.
  */
 
 const PROVIDER_ID = 'filmekseni';
 const PROVIDER_NAME = 'Film Ekseni';
-const MAIN_URL = 'https://filmekseni.cc';
+const MAIN_URL = 'https://filmekseni.pro';
 const TMDB_API_KEY = (typeof globalThis !== "undefined" && globalThis.TMDB_API_KEY ? String(globalThis.TMDB_API_KEY) : "");
 const TMDB_BASE = 'https://api.themoviedb.org/3';
 
@@ -17,6 +21,14 @@ const HEADERS = {
   'Accept-Language': 'tr-TR,tr;q=0.9,en;q=0.8',
 };
 
+const LANGUAGE_LABELS = {
+  dual: 'Dublaj & Altyazı',
+  tr: 'Türkçe Dublaj',
+  dublaj: 'Türkçe Dublaj',
+  altyazi: 'Türkçe Altyazı',
+  en: 'Altyazı',
+};
+
 // ─── Yardımcı Fonksiyonlar ───────────────────────────────────────────────────
 
 async function safeFetch(url, options = {}) {
@@ -25,6 +37,7 @@ async function safeFetch(url, options = {}) {
     skipSizeCheck: true,
     ...options,
   };
+  merged.headers = { ...HEADERS, ...(options.headers || {}) };
   if (typeof fetchv2 === 'function') {
     try {
       return await fetchv2(
@@ -50,14 +63,39 @@ async function fetchJson(url, options = {}) {
   return res && res.ok ? res.json() : null;
 }
 
-function extractQuality(url) {
-  const s = (url || '').toLowerCase();
-  if (s.includes('2160') || s.includes('4k')) return '4K';
-  if (s.includes('1080')) return '1080p';
-  if (s.includes('720')) return '720p';
-  if (s.includes('480')) return '480p';
-  if (s.includes('360')) return '360p';
-  return 'HD';
+function normalizeTitle(s) {
+  return String(s || '')
+    .toLocaleLowerCase('tr-TR')
+    .replace(/[ıİ]/g, 'i').replace(/[şŞ]/g, 's').replace(/[ğĞ]/g, 'g')
+    .replace(/[üÜ]/g, 'u').replace(/[öÖ]/g, 'o').replace(/[çÇ]/g, 'c')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function decodeBase64(value) {
+  try {
+    // Uygulamanın QuickJS ortamında TextDecoder yok; atob + percent-decode UTF-8'i çözer.
+    const binary = atob(value || '');
+    try {
+      return decodeURIComponent(binary.split('').map(c => '%' + ('0' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+    } catch {
+      return binary;
+    }
+  } catch {
+    return '';
+  }
+}
+
+function originOf(url) {
+  const m = String(url || '').match(/^(https?:\/\/[^\/?#]+)/i);
+  return m ? m[1] : '';
+}
+
+function decodeJsString(raw) {
+  return String(raw || '')
+    .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+    .replace(/\\\//g, '/')
+    .replace(/\\'/g, "'");
 }
 
 // ─── TMDB Yardımcıları ───────────────────────────────────────────────────────
@@ -82,156 +120,114 @@ async function getTmdbInfo(tmdbId, mediaType) {
 // ─── Arama ──────────────────────────────────────────────────────────────────
 
 /**
- * filmekseni.cc'nin /search/ endpoint'i JSON döndürür.
- * DEX analizinden: SearchApiResponse { result: SearchResultItem[] }
- * SearchResultItem: { postid, title, slug, slug_prefix, type, year, posterUrl, akatitle, original_title }
+ * /api/search?q= → { data: [{ id, title, slug, contentableType, releaseYear }] }
+ * contentableType: App\Models\Movie | App\Models\TVSeries
  */
 async function searchFilmEkseni(query) {
-  const url = `${MAIN_URL}/search/?q=${encodeURIComponent(query)}`;
-  const res = await safeFetch(url, { headers: { ...HEADERS, 'Accept': 'application/json, */*' } });
-  if (!res || !res.ok) return [];
-
-  let data = null;
-  try {
-    data = await res.json();
-  } catch {
-    // Bazı durumlarda HTML dönebilir, cheerio ile parse et
-    const html = await res.text();
-    return parseSearchHtml(html);
-  }
-
-  // JSON yanıtı: { result: [...] } formatında
-  const items = data?.result || data?.results || (Array.isArray(data) ? data : []);
-  return items;
+  const url = `${MAIN_URL}/api/search?q=${encodeURIComponent(query)}`;
+  const data = await fetchJson(url, { headers: { Accept: 'application/json' } });
+  return (data && Array.isArray(data.data)) ? data.data : [];
 }
 
-function parseSearchHtml(html) {
-  if (typeof cheerio === 'undefined') return [];
-  const $ = cheerio.load(html);
-  const results = [];
-  $('div.card-list-item, article.card-list-item').each((_, el) => {
-    const a = $(el).find('a').first();
-    const href = a.attr('href') || '';
-    const title = a.text().trim() || $(el).find('.title').text().trim();
-    const poster = $(el).find('img').attr('src') || $(el).find('img').attr('data-src') || '';
-    if (href && title) {
-      results.push({ href, title, posterUrl: poster });
+function isSeriesItem(item) {
+  return /TVSeries|Series/i.test(item.contentableType || '') || /^dizi\//.test(item.slug || '');
+}
+
+function pickBest(results, mediaType, title, originalTitle, year) {
+  const wantSeries = mediaType === 'tv';
+  const typed = results.filter(item => isSeriesItem(item) === wantSeries);
+  if (!typed.length) return null;
+  const names = [normalizeTitle(title), normalizeTitle(originalTitle)].filter(Boolean);
+  const sameName = typed.filter(item => names.includes(normalizeTitle(item.title)));
+  const yearOk = item => !year || !item.releaseYear || Math.abs(Number(item.releaseYear) - Number(year)) <= 1;
+  return sameName.find(yearOk) || (sameName.length && !year ? sameName[0] : null) ||
+    typed.find(item => yearOk(item) && names.some(n => normalizeTitle(item.title).includes(n) && n.length > 3)) ||
+    null;
+}
+
+// ─── Sayfadaki video listesi ─────────────────────────────────────────────────
+
+/** videoPlayerData(JSON.parse('...')) → [{ lang, link, serviceName, quality, template }] */
+function parseVideoList(html) {
+  const match = html.match(/videoPlayerData\(JSON\.parse\('((?:[^'\\]|\\.)*)'\)/);
+  if (!match) return [];
+  let data;
+  try {
+    data = JSON.parse(decodeJsString(match[1]));
+  } catch {
+    return [];
+  }
+  const videos = [];
+  for (const lang of Object.keys(data || {})) {
+    const list = Array.isArray(data[lang]) ? data[lang] : [];
+    for (const video of list) {
+      if (!video || !video.link) continue;
+      videos.push({
+        lang,
+        link: String(video.link),
+        serviceName: video.service_name || video.service_slug || '',
+        quality: video.quality || '',
+        template: decodeBase64(video.template),
+      });
     }
-  });
-  return results;
+  }
+  return videos;
+}
+
+function playerUrlFor(video) {
+  if (/^https?:\/\//i.test(video.link)) return video.link;
+  const src = (video.template.match(/(?:data-src|src)="([^"]+)"/i) || [])[1];
+  if (!src) return null;
+  const url = src.replace('{url}', encodeURIComponent(video.link));
+  return url.startsWith('//') ? 'https:' + url : url;
 }
 
 // ─── EksenLoad Video Extractor ───────────────────────────────────────────────
 
-/**
- * EksenLoad sunucularından stream URL'lerini çıkarır.
- * Sunucular: eksenload.site / eksenload.top / d2.vidload.top
- */
+/** eksenload.top/eplayer/<id> sayfasındaki jwplayer ayarından HLS adresi. */
 async function extractEksenLoad(playerUrl) {
-  const streams = [];
-
   const html = await fetchText(playerUrl, {
-    headers: { ...HEADERS, Referer: MAIN_URL + '/' },
+    headers: { Referer: MAIN_URL + '/' },
   });
-  if (!html) return streams;
-
-  // jwplayer kaynak tespiti
-  const jwMatch = html.match(/file\s*:\s*["']([^"']+\.m3u8[^"']*)['"]/i);
-  if (jwMatch) {
-    const streamUrl = jwMatch[1];
-    streams.push({
-      name: PROVIDER_NAME,
-      url: streamUrl,
-      quality: extractQuality(streamUrl) || '1080p',
-      headers: { Referer: playerUrl, 'User-Agent': HEADERS['User-Agent'] },
-    });
-    return streams;
-  }
-
-  // Script içinden kaynak tespiti
-  const scriptMatches = html.matchAll(/sources?\s*[:=]\s*\[?\s*\{[^}]*file\s*:\s*["']([^"']+)['"]/gi);
-  for (const m of scriptMatches) {
-    if (m[1] && m[1].startsWith('http')) {
-      streams.push({
-        name: PROVIDER_NAME,
-        url: m[1],
-        quality: extractQuality(m[1]) || 'HD',
-        headers: { Referer: playerUrl, 'User-Agent': HEADERS['User-Agent'] },
-      });
-    }
-  }
-
-  // vidload.top CDN tespiti
-  const vidloadMatch = html.match(/https?:\/\/(?:d2\.vidload\.top|eksenload\.(?:site|top))[^\s"'<>]+/gi);
-  if (vidloadMatch) {
-    for (const url of new Set(vidloadMatch)) {
-      if (url.includes('.m3u8') || url.includes('.mp4')) {
-        streams.push({
-          name: PROVIDER_NAME,
-          url,
-          quality: extractQuality(url) || '1080p',
-          headers: { Referer: playerUrl, 'User-Agent': HEADERS['User-Agent'] },
-        });
-      }
-    }
-  }
-
-  return streams;
+  if (!html) return [];
+  const text = decodeJsString(html).replace(/\\+\//g, '/').replace(/\\"/g, '"');
+  const files = text.match(/https?:\/\/[^\s"'<>\\]+\.(?:m3u8|mp4)[^\s"'<>\\]*/gi) || [];
+  const urls = Array.from(new Set(files));
+  const master = urls.find(u => /master\.m3u8/i.test(u)) || urls.find(u => /\.m3u8/i.test(u)) || urls[0];
+  if (!master) return [];
+  return [{
+    url: master,
+    headers: { Referer: playerUrl, Origin: originOf(playerUrl), 'User-Agent': HEADERS['User-Agent'] },
+  }];
 }
 
 // ─── Sayfa Yükleyici ─────────────────────────────────────────────────────────
 
-async function loadStreamsFromPage(pageUrl, mediaType, season, episode) {
-  const streams = [];
+async function loadStreamsFromPage(pageUrl) {
   const html = await fetchText(pageUrl);
-  if (!html || typeof cheerio === 'undefined') return streams;
-
-  const $ = cheerio.load(html);
-
-  if (mediaType === 'tv') {
-    // Dizi: sezon/bölüm seçimi
-    // DEX'ten: #seasonsTabs-tabContent .tab-pane, div.tab-content a.nav-link
-    const tabSelector = `#seasonsTabs-tabContent .tab-pane`;
-    let episodeUrl = null;
-
-    $('div.tab-content a.nav-link, .episode-list a').each((_, el) => {
-      const href = $(el).attr('href') || '';
-      const text = $(el).text().toLowerCase();
-      // Sezon ve bölüm eşleştirme
-      const seasonMatch = text.match(/sezon\s*(\d+)|s(\d+)/i);
-      const epMatch = text.match(/bölüm\s*(\d+)|ep?\s*(\d+)/i);
-      const sNum = parseInt(seasonMatch?.[1] || seasonMatch?.[2] || '0');
-      const eNum = parseInt(epMatch?.[1] || epMatch?.[2] || '0');
-      if (sNum === Number(season) && eNum === Number(episode)) {
-        episodeUrl = href;
-      }
-    });
-
-    if (!episodeUrl) {
-      // Alternatif: /season/ URL yapısı
-      episodeUrl = `${pageUrl}/sezon-${season}/bolum-${episode}`;
-    }
-
-    const epHtml = await fetchText(episodeUrl);
-    if (!epHtml) return streams;
-    const $ep = cheerio.load(epHtml);
-
-    const iframeUrl = $ep('div.card-video iframe, .player-container iframe').attr('src');
-    if (iframeUrl) {
-      const fullIframe = iframeUrl.startsWith('http') ? iframeUrl : `https:${iframeUrl}`;
-      const epStreams = await extractEksenLoad(fullIframe);
-      streams.push(...epStreams);
-    }
-  } else {
-    // Film
-    const iframeUrl = $('div.card-video iframe, .player-container iframe').attr('src');
-    if (iframeUrl) {
-      const fullIframe = iframeUrl.startsWith('http') ? iframeUrl : `https:${iframeUrl}`;
-      const movieStreams = await extractEksenLoad(fullIframe);
-      streams.push(...movieStreams);
+  if (!html) return [];
+  const videos = parseVideoList(html);
+  const streams = [];
+  for (const video of videos) {
+    const playerUrl = playerUrlFor(video);
+    if (!playerUrl) continue;
+    const found = await extractEksenLoad(playerUrl);
+    const langLabel = LANGUAGE_LABELS[video.lang] || video.lang;
+    for (const s of found) {
+      const quality = video.quality || 'Auto';
+      streams.push({
+        name: PROVIDER_NAME,
+        title: `${PROVIDER_NAME} | ${video.serviceName || 'Sunucu'} · ${langLabel} (${quality})`,
+        url: s.url,
+        quality,
+        isHls: /\.m3u8/i.test(s.url),
+        format: /\.m3u8/i.test(s.url) ? 'hls' : 'mp4',
+        provider: PROVIDER_ID,
+        headers: s.headers,
+        behaviorHints: { headers: s.headers },
+      });
     }
   }
-
   return streams;
 }
 
@@ -239,49 +235,25 @@ async function loadStreamsFromPage(pageUrl, mediaType, season, episode) {
 
 async function getStreams(tmdbId, mediaType, seasonNum, episodeNum) {
   try {
-    const tmdbInfo = await getTmdbInfo(tmdbId, mediaType);
+    const isTv = mediaType === 'tv' || mediaType === 'series';
+    const tmdbInfo = await getTmdbInfo(tmdbId, isTv ? 'tv' : 'movie');
     if (!tmdbInfo || !tmdbInfo.title) return [];
 
     const { title, originalTitle, year } = tmdbInfo;
+    const type = isTv ? 'tv' : 'movie';
 
-    // 1. Türkçe başlıkla ara
-    let searchResults = await searchFilmEkseni(title);
-
-    // 2. Sonuç yoksa orijinal başlıkla dene
-    if (!searchResults.length && originalTitle && originalTitle !== title) {
-      searchResults = await searchFilmEkseni(originalTitle);
+    let best = pickBest(await searchFilmEkseni(title), type, title, originalTitle, year);
+    if (!best && originalTitle && originalTitle !== title) {
+      best = pickBest(await searchFilmEkseni(originalTitle), type, title, originalTitle, year);
     }
+    if (!best || !best.slug) return [];
 
-    if (!searchResults.length) return [];
+    const slug = String(best.slug).replace(/^\/+|\/+$/g, '');
+    const pageUrl = isTv
+      ? `${MAIN_URL}/${slug}/sezon-${Number(seasonNum) || 1}/bolum-${Number(episodeNum) || 1}/`
+      : `${MAIN_URL}/${slug}/`;
 
-    // 3. En iyi eşleşmeyi bul
-    const titleLower = title.toLowerCase();
-    const origLower = originalTitle.toLowerCase();
-
-    let best = searchResults.find(item => {
-      const t = (item.title || '').toLowerCase();
-      const at = (item.akatitle || '').toLowerCase();
-      const ot = (item.original_title || '').toLowerCase();
-      return t === titleLower || at === titleLower || ot === origLower;
-    }) || searchResults.find(item => {
-      const t = (item.title || '').toLowerCase();
-      return t.includes(titleLower) || titleLower.includes(t);
-    }) || searchResults[0];
-
-    if (!best) return [];
-
-    // 4. Sayfa URL'sini oluştur
-    let pageUrl = best.href || best.link;
-    if (!pageUrl && best.slug) {
-      const prefix = best.slug_prefix || (mediaType === 'tv' ? 'dizi' : 'film');
-      pageUrl = `${MAIN_URL}/${prefix}/${best.slug}`;
-    }
-    if (!pageUrl) return [];
-    if (!pageUrl.startsWith('http')) pageUrl = MAIN_URL + pageUrl;
-
-    // 5. Stream'leri yükle
-    const streams = await loadStreamsFromPage(pageUrl, mediaType, seasonNum, episodeNum);
-    return streams;
+    return await loadStreamsFromPage(pageUrl);
   } catch (err) {
     return [];
   }

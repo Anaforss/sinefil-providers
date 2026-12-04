@@ -570,6 +570,10 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
             });
           }
         }
+        // s_type "1" = film. Dizi bölümü isterken filmi (ör. "El Camino: A Breaking Bad Movie") seçme.
+        results = results.filter(function(r) {
+          return r.s_type !== "1";
+        });
         if (results.length === 0) continue;
         var cleanTarget = ultraClean(title);
         var matchedShow = null;
