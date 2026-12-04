@@ -1,7 +1,7 @@
 {
   "manifestVersion": "1.0.21",
-  "before": 63,
-  "after": 48,
+  "before": 62,
+  "after": 47,
   "removed": 15,
   "groups": [
     {
@@ -226,6 +226,12 @@
       "id": "sonanime",
       "filename": "providers/anthology/sonanime.js",
       "reason": "Animeye odaklanan katalog; kullanıcı isteğiyle tüm import listelerinden çıkarıldı."
+    },
+    {
+      "id": "diziwatch",
+      "filename": "providers/diziwatch.js",
+      "reason": "Site artık anime ağırlıklı; kullanıcı isteğiyle 2026-12-04 tarihinde tüm import listelerinden çıkarıldı. Dosya feadb06 commitinde durur.",
+      "archiveCommit": "feadb067f9ad7af8f19b3613f321156859437056"
     }
   ],
   "archiveCommit": "1cf5af63ac2fd579495bec1cf1a15425664c44af",
@@ -666,6 +672,24 @@
       "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
       "permissionBasis": "user-reported-permission",
       "permissionDate": "2026-11-15"
+    },
+    {
+      "file": "providers/diziwatch.js",
+      "origin_repo": "falsisdev/anthology",
+      "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",
+      "origin_path": "providers/diziwatch.js",
+      "origin_id": "diziwatch",
+      "origin_version": "1.8.39",
+      "originalSha256": "323c77c19f7231516d4274017cc13abb2b4a203db20050eb4ceee16a8925d6cc",
+      "vendoredSha256": "67331750807a2e11c5df735ca25a4337267b65fb42f936e6dc0b16f8b2ab4590",
+      "modified": true,
+      "modifications": [
+        "tmdb-key-removed"
+      ],
+      "spdx": "GPL-3.0",
+      "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
+      "permissionBasis": "published-licence",
+      "permissionDate": null
     }
   ]
 }

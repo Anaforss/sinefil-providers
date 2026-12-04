@@ -8,10 +8,10 @@ Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 `https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/manifest.json`
 
 ## Dürüst durum
-- Varsayılan `manifest.json` depodaki 48 sağlayıcının tamamını içerir. Animeye özel kaynaklar geri eklenmedi. Lanettirr servisi gerekmez. Dizibal ve TMDB ile eşleştirme yapan diğer sağlayıcılar için TMDB API anahtarı gerekir. NetMirror’ın iOS kısıtlaması korunur.
-- `manifest.all-sources.json` 48 benzersiz kaynağı `enabled: true` ile listeler. Her biri doğrudan `providers/` altında tek JS dosyasıdır; kaynak depolarına göre alt klasör yoktur. Aynı oynatıcıyı kullanıp farklı katalog sunan kaynaklar ayrı kaldı. Eşlemeler ve kaldırılan dosyaların geçmişteki konumu `CANONICAL.json` içinde kayıtlıdır. `manifest.alternates.json` artık yayımlanmıyor. Bu değişiklik canlı oynatma doğrulaması değildir.
+- Varsayılan `manifest.json` depodaki 47 sağlayıcının tamamını içerir. Animeye özel kaynaklar geri eklenmedi. Lanettirr servisi gerekmez. Dizibal ve TMDB ile eşleştirme yapan diğer sağlayıcılar için TMDB API anahtarı gerekir. NetMirror’ın iOS kısıtlaması korunur.
+- `manifest.all-sources.json` 47 benzersiz kaynağı `enabled: true` ile listeler. Her biri doğrudan `providers/` altında tek JS dosyasıdır; kaynak depolarına göre alt klasör yoktur. Aynı oynatıcıyı kullanıp farklı katalog sunan kaynaklar ayrı kaldı. Eşlemeler ve kaldırılan dosyaların geçmişteki konumu `CANONICAL.json` içinde kayıtlıdır. `manifest.alternates.json` artık yayımlanmıyor. Bu değişiklik canlı oynatma doğrulaması değildir.
 - Tam liste çalışıyor anlamına gelmez; yalnızca 5 aday doğrulama sürecinden geçmiştir, diğerlerinin durumu bilinmiyor/doğrulanmadı.
-- `manifest.verified.json`: önceki testte akış URL'si üreten 5 sağlayıcı. `manifest.quarantine.json`: 43 kısmi veya doğrulanmamış sağlayıcı.
+- `manifest.verified.json`: önceki testte akış URL'si üreten 5 sağlayıcı. `manifest.quarantine.json`: 42 kısmi veya doğrulanmamış sağlayıcı.
 - Bazı sağlayıcılar çalışma anında üçüncü taraf ham GitHub dosyalarını/yapılandırmasını çeker; paket tamamen bağımsız değildir.
 - Gömülü kimlik bilgileri/istemci anahtarları kaldırıldı; gerekirse çağıran `globalThis.*` ile sağlar (ör. TMDB_API_KEY, YOUTUBE_API_KEY). Anahtarsız kalan sağlayıcılar tam çalışmayabilir.
 - PuhuTV, Anthology Dizi ve CinemaCity içindeki sabit üçüncü taraf anahtar/oturum bilgileri kaldırıldı. Bu bilgileri zorunlu tutan yollar kaynak döndürmeyebilir; canlı oynatma doğrulanmadı.
@@ -26,7 +26,9 @@ Her sağlayıcı, sitenin gerçekten barındırdığı bir içerikle tek tek den
 - YabancıDizi 1.8.40: dizi bölümü isterken film sonucunu seçmiyor (ör. Breaking Bad → El Camino).
 - DDizi, TrDiziİzle, TvDiziler 1.8.40 ve Anthology Dizi 1.8.41: yalnızca Türk yapımlarında kaynak döner. Önceden yabancı yapımlarda adı tutan alakasız YouTube videoları dönüyordu (Inception → TRT Çocuk "SER-a 1. Bölüm: Başlangıç").
 
-**Çalışıyor (kendi içerikleriyle):** DiziBox, DiziWatch (artık anime ağırlıklı), YabancıDizi, DiziBak/DiziMom (yalnız dizi), JetFilmizle/KültFilmler (yalnız film) ve canlı TV/M3U katalogları. İlk taramada boş görünmeleri, denenen yapımın sitede olmamasındandı.
+**Kaldırılan:** DiziWatch (site artık anime ağırlıklı; kullanıcı isteğiyle çıkarıldı, dosya `CANONICAL.json` › `retiredProviders` içinde kayıtlı commit'te durur).
+
+**Çalışıyor (kendi içerikleriyle):** DiziBox, YabancıDizi, DiziBak/DiziMom (yalnız dizi), JetFilmizle/KültFilmler (yalnız film) ve canlı TV/M3U katalogları. İlk taramada boş görünmeleri, denenen yapımın sitede olmamasındandı.
 
 **Site tarafında bozuk; sağlayıcıda düzeltilecek bir şey yok:** ÇizgiMax (sunucu 502), HDFilmİzle (video sunucusu alan adları DNS'te yok), 666FilmIzle ve WebteIzle (alan adları satılık/park), MoOnCrOwN M3U film listesi (adreslerin neredeyse tamamı artık var olmayan vidmody.com'a gidiyor; aynı filmler Vidmody sağlayıcısında çalışıyor).
 

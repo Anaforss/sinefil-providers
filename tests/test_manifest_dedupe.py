@@ -57,7 +57,7 @@ class T(unittest.TestCase):
     def test_main_manifest_lists_every_canonical_provider_once(self):
         self.assertTrue(all(x["enabled"] is True for x in self.main))
         full = {x["id"]: x for x in self.s}
-        self.assertEqual(len(full), 48)
+        self.assertEqual(len(full), 47)
         self.assertEqual(len(self.main), len(full))
         self.assertEqual({x["id"] for x in self.main}, full.keys())
         self.assertEqual(full["cizgimax-wekmed"]["version"], "1.0.8")
@@ -71,7 +71,7 @@ class T(unittest.TestCase):
         self.assertFalse(b"dle_password=" in _rb(Path(R, "providers", "cinemacity.js")), "cinemacity.js")
     def test_anime_only_providers_are_not_importable(self):
         retired = {"animecix", "animecix-turkish-nuvio", "anizm", "animom", "animeprax",
-                   "anizium", "asyaanimeleri", "sonanime", "seicode"}
+                   "anizium", "asyaanimeleri", "sonanime", "seicode", "diziwatch"}
         for manifest in Path(R).glob("manifest*.json"):
             with self.subTest(manifest=manifest.name):
                 self.assertFalse(retired & {entry["id"] for entry in J(manifest.name)["scrapers"]})
@@ -81,7 +81,7 @@ class T(unittest.TestCase):
         self.assertFalse({"moonvidmodyfilmdizi-mooncrown", "MoOnCrOwNFilmM3U-mooncrown",
                           "MoOnCrOwNDiziM3U-mooncrown"} & ids)
         self.assertTrue({"m3u_provider-wekmed", "m3u-mooncrown", "cizgimax-wekmed",
-                         "cizgivedizi-wekmed", "diziwatch"} <= ids)
+                         "cizgivedizi-wekmed"} <= ids)
     def test_quarantine_and_verified_partition_canonical_catalog(self):
         v = {x["id"] for x in J("manifest.verified.json")["scrapers"]}
         q = {x["id"] for x in J("manifest.quarantine.json")["scrapers"]}

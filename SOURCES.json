@@ -642,24 +642,6 @@
     "permissionDate": null
   },
   {
-    "file": "providers/diziwatch.js",
-    "origin_repo": "falsisdev/anthology",
-    "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",
-    "origin_path": "providers/diziwatch.js",
-    "origin_id": "diziwatch",
-    "origin_version": "1.8.39",
-    "originalSha256": "323c77c19f7231516d4274017cc13abb2b4a203db20050eb4ceee16a8925d6cc",
-    "vendoredSha256": "67331750807a2e11c5df735ca25a4337267b65fb42f936e6dc0b16f8b2ab4590",
-    "modified": true,
-    "modifications": [
-      "tmdb-key-removed"
-    ],
-    "spdx": "GPL-3.0",
-    "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
-    "permissionBasis": "published-licence",
-    "permissionDate": null
-  },
-  {
     "file": "providers/anthology_diziler.js",
     "origin_repo": "falsisdev/anthology",
     "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",

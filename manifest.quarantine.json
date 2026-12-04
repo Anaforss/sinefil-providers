@@ -1061,36 +1061,6 @@
       "supportsExternalPlayer": true
     },
     {
-      "id": "diziwatch",
-      "name": "DiziWatch",
-      "description": "diziwatch.ac arşivi üzerinden güncel anime ve yabancı dizi akışları sunar.",
-      "version": "1.8.39",
-      "author": "falsisdev",
-      "supportedTypes": [
-        "movie",
-        "tv",
-        "series",
-        "anime"
-      ],
-      "filename": "providers/diziwatch.js",
-      "enabled": false,
-      "formats": [
-        "hls",
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/logo_1_transparent.png",
-      "contentLanguage": [
-        "tr"
-      ],
-      "resources": [
-        "catalog",
-        "meta",
-        "stream"
-      ],
-      "supportsExternalPlayer": true
-    },
-    {
       "author": "falsisdev",
       "version": "1.8.41",
       "enabled": false,

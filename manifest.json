@@ -1,7 +1,7 @@
 {
   "name": "Sinefil Sources",
   "version": "1.0.21",
-  "description": "Sinefil kaynak paketi: depodaki 48 sağlayıcının tamamı. Listelenmesi çalışırlık garantisi değildir.",
+  "description": "Sinefil kaynak paketi: depodaki 47 sağlayıcının tamamı. Listelenmesi çalışırlık garantisi değildir.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
     {
@@ -1188,36 +1188,6 @@
             }
           ]
         }
-      ],
-      "resources": [
-        "catalog",
-        "meta",
-        "stream"
-      ],
-      "supportsExternalPlayer": true
-    },
-    {
-      "id": "diziwatch",
-      "name": "DiziWatch",
-      "description": "diziwatch.ac arşivi üzerinden güncel anime ve yabancı dizi akışları sunar.",
-      "version": "1.8.39",
-      "author": "falsisdev",
-      "supportedTypes": [
-        "movie",
-        "tv",
-        "series",
-        "anime"
-      ],
-      "filename": "providers/diziwatch.js",
-      "enabled": true,
-      "formats": [
-        "hls",
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/logo_1_transparent.png",
-      "contentLanguage": [
-        "tr"
       ],
       "resources": [
         "catalog",
