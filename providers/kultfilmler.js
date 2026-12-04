@@ -301,9 +301,10 @@ function searchSite(query) {
     }
   });
 }
-function pickBest(cards, title) {
+function pickBest(cards, title, allTitles) {
   if (!cards || cards.length === 0) return null;
   var cleanTarget = ultraClean(title);
+  var knownNames = (allTitles && allTitles.length ? allTitles : [title]).map(ultraClean).filter(Boolean);
   for (var i = 0; i < cards.length; i++) {
     if (ultraClean(cards[i].title) === cleanTarget) return cards[i];
   }
@@ -311,8 +312,12 @@ function pickBest(cards, title) {
   // adlardan biri tam tutarsa kabul edilir. İki nokta bölünmez ("Matrix: Diriliş" Matrix değildir).
   for (var k = 0; k < cards.length; k++) {
     var parts = String(cards[k].title || "").split(/\s+[–—-]\s+/);
+    // Her parça yapımın adlarından biri olmalı: "The Father – Baba" (2020), Baba (The Godfather) değildir.
+    var allPartsKnown = parts.every(function(part) {
+      return knownNames.indexOf(ultraClean(part)) !== -1;
+    });
     for (var pi = 0; pi < parts.length; pi++) {
-      if (cleanTarget && ultraClean(parts[pi]) === cleanTarget) return cards[k];
+      if (cleanTarget && allPartsKnown && ultraClean(parts[pi]) === cleanTarget) return cards[k];
     }
   }
   // Sinefil: yalnızca adı aynı olan sonuç kabul edilir. Önceden adın içinde geçmesi ya da ilk
@@ -614,7 +619,7 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
         var filtered = cards.filter(function(c) {
           return wantTv ? c.isTv : !c.isTv;
         });
-        var best = pickBest(filtered, searchTitles[t]);
+        var best = pickBest(filtered, searchTitles[t], searchTitles);
         if (!best) continue;
         if (best.isTv) {
           var showMeta = yield getMeta("kultfilmler:show:" + encodeURIComponent(best.href));

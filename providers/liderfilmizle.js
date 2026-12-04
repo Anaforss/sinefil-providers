@@ -270,6 +270,7 @@ function resolveTmdbInfo(id, mediaType) {
       var numericId = null;
       var title = "";
       var origTitle = "";
+      var year = "";
       if (cleanId.startsWith("tt")) {
         var findRes = yield fetchWithTimeout("https://api.themoviedb.org/3/find/" + cleanId + "?api_key=" + TMDB_API_KEY + "&external_source=imdb_id", {}, 1e4);
         if (findRes.ok) {
@@ -280,6 +281,7 @@ function resolveTmdbInfo(id, mediaType) {
             title = item.name || item.title || "";
             origTitle = item.original_name || item.original_title || "";
             numericId = item.id;
+            year = String(item.first_air_date || item.release_date || "").slice(0, 4);
           }
         }
       } else if (/^\d+$/.test(cleanId)) {
@@ -290,11 +292,12 @@ function resolveTmdbInfo(id, mediaType) {
           var td = yield tRes.json();
           title = td.name || td.title || "";
           origTitle = td.original_name || td.original_title || "";
+          year = String(td.first_air_date || td.release_date || "").slice(0, 4);
         }
       } else {
         title = cleanId;
       }
-      return { title, origTitle, numericId };
+      return { title, origTitle, numericId, year };
     } catch (e) {
       return { title: String(id || ""), origTitle: "", numericId: id };
     }
@@ -511,17 +514,24 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
         var typeFiltered = results.filter(function(r2) {
           return isSeries ? r2.type === "series" : r2.type === "movie";
         });
-        var pool = typeFiltered.length > 0 ? typeFiltered : results;
-        var targetClean = ultraClean(q);
-        for (var j = 0; j < pool.length; j++) {
-          var r = pool[j];
-          if (ultraClean(r.title) === targetClean || ultraClean(r.original_title) === targetClean) {
-            bestMatch = r;
-            break;
-          }
+        // Sinefil: yanlış türe, yılı tutmayan sonuca ve ilk sonuca düşülmez. Önceden Inception için
+        // "Başlangıç" (2020), Baba için "Baba – The Father" (2020) açılıyordu. Özgün adı tutan sonuç öne alınır.
+        var wantedYear = parseInt(tmdb.year) || 0;
+        var pool = typeFiltered.filter(function(r2) {
+          var y = parseInt(r2.year) || 0;
+          return !wantedYear || !y || Math.abs(y - wantedYear) <= 1;
+        });
+        var names = titlesToSearch.map(ultraClean).filter(Boolean);
+        var origClean = ultraClean(tmdb.origTitle);
+        for (var j = 0; j < pool.length && !bestMatch; j++) {
+          if (origClean && ultraClean(pool[j].original_title) === origClean) bestMatch = pool[j];
         }
-        if (!bestMatch && pool[0]) {
-          bestMatch = pool[0];
+        for (var k = 0; k < pool.length && !bestMatch; k++) {
+          var r = pool[k];
+          var titleKnown = names.indexOf(ultraClean(r.title)) !== -1;
+          var origConflicts = origClean && r.original_title && ultraClean(r.original_title) !== origClean &&
+            names.indexOf(ultraClean(r.original_title)) === -1;
+          if (titleKnown && !origConflicts) bestMatch = r;
         }
         if (bestMatch) break;
       }

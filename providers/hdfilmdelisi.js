@@ -300,11 +300,8 @@ function pickBest(results, title) {
   for (var i = 0; i < results.length; i++) {
     if (ultraClean(nameOf(results[i])) === cleanTarget) return results[i];
   }
-  for (var j = 0; j < results.length; j++) {
-    var c = ultraClean(nameOf(results[j]));
-    if (c.includes(cleanTarget) || cleanTarget.includes(c)) return results[j];
-  }
-  return results[0];
+  // Sinefil: adı aynı olmayan ya da ilk sonuca düşülmez (önceden "içinde geçmesi" yetiyordu).
+  return null;
 }
 function vidmodyDecrypt(hex, key) {
   try {
@@ -536,12 +533,17 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
           }
         }
       }
+      // Sinefil: site yalnızca film arşivi; dizi bölümü için site araması yapılmaz (adı benzeyen bir
+      // film eklenebiliyordu: Breaking Bad → El Camino, Dark → Darkland).
+      if (isSeries) return streams;
       var searchTitles = [info.title, info.origTitle].filter(Boolean);
       for (var t = 0; t < searchTitles.length; t++) {
         var results = yield apiSearch(searchTitles[t]);
         if (!results || results.length === 0) continue;
         var best = pickBest(results, searchTitles[t]);
         if (!best || !best.slug) continue;
+        // Aynı adlı başka film (ör. Baba 1972 / Baba 2020): IMDb kimliği biliniyorsa tutmalı.
+        if (best.imdbId && info.imdbId && String(best.imdbId) !== String(info.imdbId)) continue;
         if (best.imdbId && best.imdbId.startsWith("tt") && !seenUrls.has("https://ha.vixolity.com/vs/" + best.imdbId)) {
           var sUrl = "https://ha.vixolity.com/vs/" + best.imdbId;
           var sRes = yield fetchWithTimeout(sUrl, { headers: VIXOLITY_HEADERS }, 8e3);

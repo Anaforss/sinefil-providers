@@ -103,7 +103,7 @@
       "id": "hdfilmizle",
       "name": "HDFilmIzle",
       "description": "HDFilmIzle (Ink/Vip) arşivi üzerinden FastPlay 1080p HLS master akışları ve TR/EN altyazılar.",
-      "version": "1.8.40",
+      "version": "1.8.41",
       "author": "falsisdev",
       "supportedTypes": [
         "movie"

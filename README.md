@@ -1,6 +1,6 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.22.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.23.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
@@ -16,6 +16,20 @@ Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 - Gömülü kimlik bilgileri/istemci anahtarları kaldırıldı; gerekirse çağıran `globalThis.*` ile sağlar (ör. TMDB_API_KEY, YOUTUBE_API_KEY). Anahtarsız kalan sağlayıcılar tam çalışmayabilir.
 - PuhuTV, Anthology Dizi ve CinemaCity içindeki sabit üçüncü taraf anahtar/oturum bilgileri kaldırıldı. Bu bilgileri zorunlu tutan yollar kaynak döndürmeyebilir; canlı oynatma doğrulanmadı.
 - YouTube Dizi & Film 1.8.40: Sunulan HLS/DASH manifesti varsa kalite Auto, yoksa doğrudan sunulan en yüksek sesli MP4 seçilir. Yalnızca 360p sesli akış varsa sonuç 360p kalır. Seçim testleri temsili yanıtlara dayanır; Tosun Paşa'da canlı HD oynatma doğrulanmadı.
+
+## Doğru eşleşme kuralı ve canlı denetim (1.0.23, 2026-12-04)
+Bütün sağlayıcılar aynı kurala bağlandı: bir arama sonucu ancak (1) adı yapımın Türkçe ya da özgün adıyla birebir aynıysa (iki dilli kartlarda her parçası), (2) yılı biliniyorsa ±1 tutuyorsa, (3) türü doğruysa (dizi isterken film değil) kabul edilir. "İçinde geçiyor", "ilk sonucu al", tahmini adrese gitme ve site yönlendirmesini kabul etme yolları kaldırıldı; emin olunamayan durumda kaynak dönmez.
+
+Bu turda düzeltilenler (ilk denetimde gerçekten yanlış açanlar):
+- DiziMom 1.8.40: Inception → "X-Men Başlangıç: Wolverine", Kara Şövalye → "Kara Şövalye Yükseliyor", Baba → "Baba 3". Artık ad + yıl. (Filmlerin bir kısmında sitenin oynatıcısı "Video bulunamadı" diyor; o filmler boş döner.)
+- LiderFilm 1.8.40: Inception → "Başlangıç" (2020), Baba → "Baba – The Father" (2020); ilk sonuca da düşüyordu. Artık yıl ve özgün ad karşılaştırılır.
+- DiziPod 1.8.40: Baba (The Godfather) → "The Godfather Part II"; en yüksek puanlı herhangi bir aday kabul ediliyordu.
+- KültFilmler 1.8.41: Baba → "The Father – Baba" (2020). İki dilli adın her parçası tutmalı.
+- HDFilmİzle 1.8.41: Baba → "Baba" (2020); yılı tutmayan kart elenir.
+- JetFilmizle 1.0.2: site bilinmeyen adresi başka filme yönlendiriyordu (the-matrix → the-matrix-resurrections); yönlendirilen sayfa kabul edilmez.
+- HDFilmDelisi 1.8.40: dizi için film sitesinde arama yapılmaz (Breaking Bad → El Camino eklenebiliyordu); film aramasında ad birebir ve IMDb kimliği tutmalı.
+
+**Canlı denetim:** `TMDB_API_KEY=... node tests/live_match_audit.js [sağlayıcı ...]` her sağlayıcıyı tuzaklı yapımlarla (aynı adlı başka filmler, devam filmleri, adında yaygın kelime geçen diziler, sitede olmayan yapımlar) çağırır ve sağlayıcının açtığı sayfanın adresini yapımın adlarıyla karşılaştırır; yanlış varsa çıkış kodu 1'dir. Ağ ve TMDB anahtarı gerektirdiği için CI'da çalışmaz; bir sağlayıcı değiştirildiğinde elle çalıştırılmalı. 1.0.23 itibarıyla sonuç: 77 doğru, 0 yanlış.
 
 ## Yanlış içerik düzeltmeleri (1.0.22, 2026-12-04)
 Kullanıcı bildirimi: dizi açıp kaynak seçince alakasız diziler açılıyordu. 21 dizi sağlayıcısı 10 diziyle (sitede olan ve olmayan) denendi, açılan sayfanın istenen yapım olup olmadığına bakıldı.

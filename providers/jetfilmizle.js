@@ -90,6 +90,10 @@ function findFilmPage(titleTr, titleEn) {
       fetch(url, { headers: HEADERS })
         .then(function(r) {
           if (!r.ok) throw new Error(r.status + '');
+          // Sinefil: site bilinmeyen adresi başka filme yönlendirebiliyor (the-matrix → the-matrix-resurrections).
+          var finalSlug = String(r.url || url).replace(/\/+$/, '').split('/film/')[1] || '';
+          var askedSlug = url.replace(/\/+$/, '').split('/film/')[1] || '';
+          if (r.url && finalSlug !== askedSlug) throw new Error('yonlendirildi');
           return r.text().then(function(html) {
             if (html.indexOf('div#movie') === -1 && html.indexOf('download-btn') === -1 && html.indexOf('film_id') === -1)
               throw new Error('gecersiz');

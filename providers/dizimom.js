@@ -216,6 +216,7 @@ function resolveTmdbInfo(id, mediaType) {
       let numericId = null;
       let title = "";
       let origTitle = "";
+      let year = "";
       if (cleanId.startsWith("tt")) {
         const findRes = yield fetch(`https://api.themoviedb.org/3/find/${cleanId}?api_key=${TMDB_API_KEY}&external_source=imdb_id`);
         if (findRes.ok) {
@@ -225,6 +226,7 @@ function resolveTmdbInfo(id, mediaType) {
             numericId = item.id;
             title = item.name || item.title || "";
             origTitle = item.original_name || item.original_title || "";
+            year = String(item.first_air_date || item.release_date || "").slice(0, 4);
           }
         }
       } else {
@@ -237,9 +239,10 @@ function resolveTmdbInfo(id, mediaType) {
           const tData = yield tRes.json();
           title = tData.name || tData.title || title;
           origTitle = tData.original_name || tData.original_title || origTitle;
+          year = String(tData.first_air_date || tData.release_date || "").slice(0, 4) || year;
         }
       }
-      return { title, origTitle, numericId };
+      return { title, origTitle, numericId, year };
     } catch (e) {
       return { title: "", origTitle: "", numericId: id };
     }
@@ -365,17 +368,27 @@ function getStreams(tmdbId, mediaType, seasonNum, episodeNum) {
         if (!sRes.ok) continue;
         var sHtml = yield sRes.text();
         var $ = cheerio.load(sHtml);
-        var normQ = normalizeTitle(q);
+        // Sinefil: arama sonuçları "Dizi HD 8.5 Dark 2017" biçiminde. Önceden metnin içinde geçmesi
+        // (ya da boş metinli bir resim bağlantısı) yetiyordu ve alakasız yapımlar açılıyordu
+        // (Dark → "Dark Horse"). Artık önek ve yıl ayıklanıp ad tam karşılaştırılır, yıl da ±1 tutmalı.
+        var wantedNames = queries.map(normalizeTitle).filter(Boolean);
+        var wantedYear = parseInt(info.year) || 0;
         var matchedItems = [];
+        var seenHref = {};
         $("a").each((i, el) => {
           var href = $(el).attr("href") || "";
           var isDiziLink = href.includes("/dizi/") && !href.includes("/sezon-");
           var isFilmLink = href.includes("/film/");
           if (!isMovie && isDiziLink || isMovie && isFilmLink) {
             var rawText = $(el).text().trim().replace(/\s+/g, " ");
-            var normText = normalizeTitle(rawText);
-            if (normText.includes(normQ) || normQ.includes(normText)) {
-              matchedItems.push({ href, title: rawText });
+            var yearMatch = rawText.match(/\s((?:19|20)\d{2})$/);
+            var itemYear = yearMatch ? parseInt(yearMatch[1]) : 0;
+            var label = rawText.replace(/^(?:Dizi|Film)\s+HD\s+(?:\d+(?:\.\d+)?\s+)?/i, "").replace(/\s+(?:19|20)\d{2}$/, "").trim();
+            var normText = normalizeTitle(label);
+            var yearOk = !wantedYear || !itemYear || Math.abs(itemYear - wantedYear) <= 1;
+            if (normText && wantedNames.indexOf(normText) !== -1 && yearOk && !seenHref[href]) {
+              seenHref[href] = true;
+              matchedItems.push({ href, title: label });
             }
           }
         });

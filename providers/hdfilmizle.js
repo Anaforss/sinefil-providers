@@ -401,7 +401,11 @@ function pickBest(cards, title, year) {
     var cNoThe = ultraClean(String(t || "").replace(/^the\s+/i, ""));
     return !!c && (c === cleanTarget || cNoThe === targetNoThe);
   };
+  // Sinefil: yılı bilinen ve istenen yıldan farklı olan kart (ör. "Baba" 2020, The Father) elenir.
   if (year) {
+    cards = cards.filter(function(card) {
+      return !card.year || Math.abs(Number(card.year) - Number(year)) <= 1;
+    });
     for (var y = 0; y < cards.length; y++) {
       if (cards[y].year && cards[y].year === year) {
         var cy = ultraClean(cards[y].title);

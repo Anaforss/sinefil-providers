@@ -368,7 +368,9 @@ function findMediaUrl(tmdbInfo, isTv) {
           headers: HEADERS,
           signal: timeoutSignal(4e3)
         });
-        if (headRes.ok) {
+        // Sinefil: site başka bir sayfaya yönlendirdiyse (ör. devam filmi) kabul edilmez.
+        var finalHeadUrl = headRes.url || directUrl;
+        if (headRes.ok && finalHeadUrl.indexOf("/" + slug + "/") !== -1) {
           return { url: directUrl, slug };
         }
       } catch (e) {
@@ -398,7 +400,12 @@ function findMediaUrl(tmdbInfo, isTv) {
       }
       if (bestScore >= 80) break;
     }
-    if (bestUrl) {
+    // Sinefil: yalnızca adı ya da adresi birebir tutan aday kabul edilir (puan >= 80). Önceden en
+    // yüksek puanlı herhangi bir aday seçiliyordu: The Godfather → "The Godfather Part II".
+    // Adresinde başka bir yıl yazan aday da reddedilir.
+    if (bestUrl && bestScore >= 80) {
+      var urlYear = (bestUrl.match(/-((?:19|20)\d{2})\/?$/) || [])[1];
+      if (urlYear && tmdbInfo.year && Math.abs(Number(urlYear) - Number(tmdbInfo.year)) > 1) return null;
       return { url: bestUrl, slug: bestSlug };
     }
     return null;
