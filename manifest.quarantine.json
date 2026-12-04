@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Repository (karantina)",
-  "version": "1.0.18",
+  "version": "1.0.19",
   "description": "Kararsız / kısmi / doğrulanmamış sağlayıcılar. Varsayılan içe aktarma için DEĞİL.",
   "author": "Sinefil (kaynak: falsisdev/anthology, fmustafayaman/turkish-nuvio, Wekmed/nuvio ve mooncrown04/nuviotr [kullanıcı bildirimli izin])",
   "scrapers": [
@@ -1092,7 +1092,7 @@
     },
     {
       "author": "falsisdev",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "enabled": false,
       "supportsExternalPlayer": true,
       "id": "anthology_diziler",
@@ -1126,7 +1126,7 @@
     },
     {
       "author": "falsisdev",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "enabled": false,
       "supportsExternalPlayer": true,
       "id": "puhutv",
@@ -1377,7 +1377,7 @@
       "id": "cinemacity-mooncrown",
       "name": "CinemaCity (mooncrown)",
       "description": "Multi Language Provider",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Nuvio Team",
       "supportedTypes": [
         "movie",

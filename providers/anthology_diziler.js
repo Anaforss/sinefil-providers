@@ -783,7 +783,7 @@ function starResolve(rid) {
   return __async(this, null, function* () {
     try {
       var reference = "StarTv_" + rid;
-      var url = "https://dygvideo.dygdigital.com/api/video_info?akamai=true&PublisherId=1&ReferenceId=" + encodeURIComponent(reference) + "&SecretKey=NtvApiSecret2014*";
+      var url = "https://dygvideo.dygdigital.com/api/video_info?akamai=true&PublisherId=1&ReferenceId=" + encodeURIComponent(reference) + "";
       var j = yield fetchJson(url, {}, 2e4);
       if (!j || !j.data || !j.data.flavors || !j.data.flavors.hls) return null;
       var streams = [];

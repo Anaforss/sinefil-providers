@@ -689,7 +689,7 @@ function findEpisode(detail, season, episode) {
 }
 function dygVideo(videoId) {
   return __async(this, null, function* () {
-    var url = DYG_API + "?akamai=true&PublisherId=29&ReferenceId=" + encodeURIComponent(videoId) + "&SecretKey=NtvApiSecret2014*";
+    var url = DYG_API + "?akamai=true&PublisherId=29&ReferenceId=" + encodeURIComponent(videoId) + "";
     var data = yield fetchJson(url, {}, 2e4);
     if (!data || !data.data || !data.data.flavors) return null;
     var fl = data.data.flavors;

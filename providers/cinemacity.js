@@ -34,7 +34,7 @@ var __async = (__this, __arguments, generator) => {
 const MAIN_URL = "https://cinemacity.cc";
 const HEADERS = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0 Safari/537.36",
-  "Cookie": "dle_user_id=32729; dle_password=;",
+
   "Referer": "https://cinemacity.cc/"
 };
 const TMDB_API_KEY = (typeof globalThis !== "undefined" && globalThis.TMDB_API_KEY ? String(globalThis.TMDB_API_KEY) : "");

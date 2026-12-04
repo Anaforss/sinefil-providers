@@ -1,7 +1,7 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.18",
-  "description": "Sinefil tam kaynak kataloğu (48 benzersiz kaynak, hepsi enabled: true). Ana manifest.json seçili kaynakları içerir. Erişilebilirlik/oynatma garantisi değildir.",
+  "version": "1.0.19",
+  "description": "Sinefil tam kaynak kataloğu (48 benzersiz kaynak, hepsi enabled: true); ana manifestle aynı sağlayıcıları içerir.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
     {
@@ -1228,7 +1228,7 @@
     },
     {
       "author": "falsisdev",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "enabled": true,
       "supportsExternalPlayer": true,
       "id": "anthology_diziler",
@@ -1262,7 +1262,7 @@
     },
     {
       "author": "falsisdev",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "enabled": true,
       "supportsExternalPlayer": true,
       "id": "puhutv",
@@ -1537,7 +1537,7 @@
       "id": "cinemacity-mooncrown",
       "name": "CinemaCity",
       "description": "Multi Language Provider",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Nuvio Team",
       "supportedTypes": [
         "movie",

@@ -54,21 +54,21 @@ class T(unittest.TestCase):
         for x in J("manifest.verified.json")["scrapers"]: self.assertIn(x["id"], ids)
     def test_no_variant_suffix_in_names(self):
         for x in self.s: self.assertNotRegex(x["name"].lower(), r"\((wekmed|mooncrown|anthology)\)|turkish-nuvio\)") if x["id"] in {g["keptId"] for g in self.c["groups"]} else None
-    def test_main_manifest_lists_each_selected_provider_once(self):
-        self.assertEqual([x["id"] for x in self.main], [
-            "cizgimax-wekmed", "dizibal", "jetfilmizle-wekmed", "cizgivedizi-wekmed",
-            "liderfilmizle", "dizibak", "dizipod", "sinemacx",
-            "dizimom", "setfilmizle", "vidmody",
-            "altiyuzaltmisaltifilm-mooncrown",
-        ])
+    def test_main_manifest_lists_every_canonical_provider_once(self):
         self.assertTrue(all(x["enabled"] is True for x in self.main))
         full = {x["id"]: x for x in self.s}
         self.assertEqual(len(full), 48)
-        self.assertEqual(self.main[0]["version"], "1.0.8")
+        self.assertEqual(len(self.main), len(full))
+        self.assertEqual({x["id"] for x in self.main}, full.keys())
+        self.assertEqual(full["cizgimax-wekmed"]["version"], "1.0.8")
         for x in self.main: self.assertEqual(x, full[x["id"]])
         self.assertEqual(J("manifest.json")["version"], J("manifest.all-sources.json")["version"])
         for x in self.main:
             self.assertEqual(hashlib.sha256(_rb(os.path.join(R, x["filename"]))).hexdigest(), self.src[x["filename"]]["vendoredSha256"])
+    def test_promoted_sources_do_not_ship_third_party_credentials(self):
+        for filename in ("puhutv.js", "anthology_diziler.js"):
+            self.assertFalse(b"&SecretKey=" in _rb(Path(R, "providers", filename)), filename)
+        self.assertFalse(b"dle_password=" in _rb(Path(R, "providers", "cinemacity.js")), "cinemacity.js")
     def test_anime_only_providers_are_not_importable(self):
         retired = {"animecix", "animecix-turkish-nuvio", "anizm", "animom", "animeprax",
                    "anizium", "asyaanimeleri", "sonanime", "seicode"}

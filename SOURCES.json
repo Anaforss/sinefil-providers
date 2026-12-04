@@ -661,11 +661,12 @@
     "origin_id": "anthology_diziler",
     "origin_version": "1.8.39",
     "originalSha256": "1b98906ea001c482413b6cc6b346665f73d8ef116cf1403796ce1fa6a016bc43",
-    "vendoredSha256": "6df639f10e256d8c0aee18690a5b30584322c5e7ffe489d6a80df635b40cf172",
+    "vendoredSha256": "27c01f902d7b69cc454e9011f553691141519716dd7323acbb33b8ddfbf4c927",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
-      "client-key-removed"
+      "client-key-removed",
+      "embedded-dyg-key-removed"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
@@ -680,11 +681,12 @@
     "origin_id": "puhutv",
     "origin_version": "1.8.39",
     "originalSha256": "7b57a4d1f297ff5a7d2cd0a7891cd780acec006ff9708a6e2df9a41b9d5ae0f8",
-    "vendoredSha256": "bc0057b8fb076bc6028fa93cb87230c662d432c115a1a82229a386c8a9db0613",
+    "vendoredSha256": "759b4f2174aebd7444d98ad2a0aa0821f3c547eb9bdaf5f2657a7608f9c5a8b4",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
-      "puhutv-homepage-fallback"
+      "puhutv-homepage-fallback",
+      "embedded-dyg-key-removed"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
@@ -861,11 +863,12 @@
     "origin_id": "cinemacity",
     "origin_version": "1.0.0",
     "originalSha256": "084eb0e02311cd143474c0b8516e5db7fedce441294d8a80ae0df047123d93c9",
-    "vendoredSha256": "2287ce212dde71fc34aff96bf6d30980d0f91bc54da22328782408e8f23c21c1",
+    "vendoredSha256": "dd861d1bd497fbedcd6aec844c4843acbdecd7d47882417cfffe4328d439c2f5",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
-      "third-party-session-cookie-removed"
+      "third-party-session-cookie-removed",
+      "static-session-cookie-header-removed"
     ],
     "spdx": "NONE-FOUND",
     "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
