@@ -1,6 +1,6 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.24.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.25.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
@@ -8,10 +8,10 @@ Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 `https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/manifest.json`
 
 ## Dürüst durum
-- Varsayılan `manifest.json` 37 sağlayıcı içerir. FilmMakinesi, CinemaCity, FullHDFilmizlesene, SezonlukDizi, ÇizgiVeDizi, PuhuTV, SineWix, RecTV, NetMirror ve YouTube Dizi & Film geçici olarak ana listeden çıkarıldı; kodları ve tam katalog kayıtları korunur. Animeye özel kaynaklar geri eklenmedi. Lanettirr servisi gerekmez. Dizibal ve TMDB ile eşleştirme yapan diğer sağlayıcılar için TMDB API anahtarı gerekir.
-- `manifest.all-sources.json` 47 benzersiz kaynağı `enabled: true` ile listeler. Her biri doğrudan `providers/` altında tek JS dosyasıdır; kaynak depolarına göre alt klasör yoktur. Aynı oynatıcıyı kullanıp farklı katalog sunan kaynaklar ayrı kaldı. Eşlemeler ve kaldırılan dosyaların geçmişteki konumu `CANONICAL.json` içinde kayıtlıdır. `manifest.alternates.json` artık yayımlanmıyor. Bu değişiklik canlı oynatma doğrulaması değildir.
-- Tam liste çalışıyor anlamına gelmez; yalnızca 5 aday doğrulama sürecinden geçmiştir, diğerlerinin durumu bilinmiyor/doğrulanmadı.
-- `manifest.verified.json`: önceki testte akış URL'si üreten 5 sağlayıcı. `manifest.quarantine.json`: 42 kısmi veya doğrulanmamış sağlayıcı.
+- Varsayılan `manifest.json` 36 sağlayıcı içerir. FilmMakinesi, CinemaCity, FullHDFilmizlesene, SezonlukDizi, ÇizgiVeDizi, PuhuTV, SineWix, RecTV, NetMirror ve YouTube Dizi & Film geçici olarak ana listeden çıkarıldı; kodları ve tam katalog kayıtları korunur. Animeye özel kaynaklar geri eklenmedi. Lanettirr servisi gerekmez. Dizibal ve TMDB ile eşleştirme yapan diğer sağlayıcılar için TMDB API anahtarı gerekir.
+- `manifest.all-sources.json` 46 benzersiz kaynağı `enabled: true` ile listeler. Her biri doğrudan `providers/` altında tek JS dosyasıdır; kaynak depolarına göre alt klasör yoktur. Aynı oynatıcıyı kullanıp farklı katalog sunan kaynaklar ayrı kaldı. Eşlemeler ve kaldırılan dosyaların geçmişteki konumu `CANONICAL.json` içinde kayıtlıdır. `manifest.alternates.json` artık yayımlanmıyor. Bu değişiklik canlı oynatma doğrulaması değildir.
+- Tam liste çalışıyor anlamına gelmez; yalnızca 4 aday doğrulama sürecinden geçmiştir, diğerlerinin durumu bilinmiyor/doğrulanmadı.
+- `manifest.verified.json`: önceki testte akış URL'si üreten 4 sağlayıcı. `manifest.quarantine.json`: 42 kısmi veya doğrulanmamış sağlayıcı.
 - Bazı sağlayıcılar çalışma anında üçüncü taraf ham GitHub dosyalarını/yapılandırmasını çeker; paket tamamen bağımsız değildir.
 - Gömülü kimlik bilgileri/istemci anahtarları kaldırıldı; gerekirse çağıran `globalThis.*` ile sağlar (ör. TMDB_API_KEY, YOUTUBE_API_KEY). Anahtarsız kalan sağlayıcılar tam çalışmayabilir.
 - PuhuTV, Anthology Dizi ve CinemaCity içindeki sabit üçüncü taraf anahtar/oturum bilgileri kaldırıldı. Bu bilgileri zorunlu tutan yollar kaynak döndürmeyebilir; canlı oynatma doğrulanmadı.

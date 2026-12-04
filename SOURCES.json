@@ -255,24 +255,6 @@
     "permissionDate": null
   },
   {
-    "file": "providers/vidlink.js",
-    "origin_repo": "falsisdev/anthology",
-    "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",
-    "origin_path": "providers/vidlink.js",
-    "origin_id": "vidlink",
-    "origin_version": "1.8.39",
-    "originalSha256": "a8d4d7e0499e8f21809aecc07f1bb1ba4e6a81e1e8d7c07290c3cffcd8bcbd02",
-    "vendoredSha256": "27beae1a4b141360d27407d8dc0e72c012f2e49f674242b98199bcb886d1f2bc",
-    "modified": true,
-    "modifications": [
-      "tmdb-key-removed"
-    ],
-    "spdx": "GPL-3.0",
-    "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
-    "permissionBasis": "published-licence",
-    "permissionDate": null
-  },
-  {
     "file": "providers/dizibak.js",
     "origin_repo": "falsisdev/anthology",
     "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",

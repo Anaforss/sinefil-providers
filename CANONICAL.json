@@ -1,8 +1,8 @@
 {
-  "manifestVersion": "1.0.24",
-  "before": 62,
-  "after": 47,
-  "removed": 15,
+  "manifestVersion": "1.0.25",
+  "before": 60,
+  "after": 46,
+  "removed": 14,
   "groups": [
     {
       "group": "jetfilmizle",
@@ -110,22 +110,6 @@
         "diziyou": "providers/diziyou.js",
         "diziyou-wekmed": "providers/wekmed/diziyou.js",
         "diziyou-mooncrown": "providers/mooncrown/diziyou.js"
-      }
-    },
-    {
-      "group": "vidlink",
-      "keptId": "vidlink",
-      "removedIds": [
-        "vidlink-mooncrown"
-      ],
-      "reason": "Anthology 4 mp4 doğrulandı (manifest.verified); Moon istek göndermedi",
-      "keptNameBefore": "Vidlink",
-      "removedNames": [
-        "Vidlink (mooncrown)"
-      ],
-      "files": {
-        "vidlink": "providers/vidlink.js",
-        "vidlink-mooncrown": "providers/mooncrown/vidlink.js"
       }
     },
     {
@@ -640,24 +624,6 @@
       "origin_version": "1.0.0",
       "originalSha256": "1b7d931eb11ab98db50b6c07271555817fd37cebcfceeb6c1bb1152be4f63cb9",
       "vendoredSha256": "f4dfde1204d5ac5dd8c232664a26ea2f4378a161f14eb8bb47508356357e9af6",
-      "modified": true,
-      "modifications": [
-        "tmdb-key-removed"
-      ],
-      "spdx": "NONE-FOUND",
-      "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
-      "permissionBasis": "user-reported-permission",
-      "permissionDate": "2026-11-15"
-    },
-    {
-      "file": "providers/mooncrown/vidlink.js",
-      "origin_repo": "mooncrown04/nuviotr",
-      "origin_sha": "8337e4636079d32c97c60b65dd5a09878e60cd31",
-      "origin_path": "providers/vidlink.js",
-      "origin_id": "vidlink",
-      "origin_version": "1.0.0",
-      "originalSha256": "931d0f342ef8090b3bc4e56ccec5f79fba95137dd8a723b714aee60b57674fa5",
-      "vendoredSha256": "0afb957db78054d67c28d61ec9a1d34aafc347dffc9f5a1a28c7846f5721c472",
       "modified": true,
       "modifications": [
         "tmdb-key-removed"

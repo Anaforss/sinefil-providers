@@ -1,7 +1,7 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.24",
-  "description": "Sinefil kaynak paketi: 37 aktif sağlayıcı. Geçici olarak çıkarılan 10 sağlayıcı tam katalogda saklanıyor.",
+  "version": "1.0.25",
+  "description": "Sinefil kaynak paketi: 36 aktif sağlayıcı. Geçici olarak çıkarılan 10 sağlayıcı tam katalogda saklanıyor.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
     {
@@ -190,29 +190,6 @@
         "catalog",
         "meta",
         "stream"
-      ],
-      "supportsExternalPlayer": true
-    },
-    {
-      "id": "vidlink",
-      "name": "Vidlink",
-      "description": "TMDB entegrasyonlu global film ve dizi akış sağlayıcısı (4K/1080p direct MP4).",
-      "version": "1.8.39",
-      "author": "falsisdev",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/vidlink.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://vidlink.pro/favicon.ico",
-      "contentLanguage": [
-        "en",
-        "tr"
       ],
       "supportsExternalPlayer": true
     },

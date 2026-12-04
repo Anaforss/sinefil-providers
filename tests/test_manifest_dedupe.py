@@ -57,12 +57,12 @@ class T(unittest.TestCase):
     def test_main_manifest_lists_every_provider_except_temporarily_held_sources(self):
         self.assertTrue(all(x["enabled"] is True for x in self.main))
         full = {x["id"]: x for x in self.s}
-        self.assertEqual(len(full), 47)
+        self.assertEqual(len(full), 46)
         held = {"filmmakinesi-wekmed", "cinemacity-mooncrown", "fullhdfilm",
                 "sezonlukdizi-wekmed", "cizgivedizi-wekmed", "puhutv", "sinewix",
                 "rec-mooncrown", "netmirror-mooncrown", "youtube_dizifilm"}
         self.assertTrue(held <= full.keys())
-        self.assertEqual(len(self.main), 37)
+        self.assertEqual(len(self.main), 36)
         self.assertEqual({x["id"] for x in self.main}, full.keys() - held)
         self.assertEqual(full["cizgimax-wekmed"]["version"], "1.0.8")
         for x in self.main: self.assertEqual(x, full[x["id"]])

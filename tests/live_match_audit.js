@@ -10,7 +10,7 @@
  * kelimeler (izle, hd, sezon, bölüm, yıl, sıra numarası…) atıldıktan sonra kalan her kelime,
  * yapımın Türkçe veya özgün adında geçmeli. "x-men-baslangic-wolverine" (Inception için) ya da
  * "baba-3" (Baba için) bu yüzden YANLIŞ sayılır. Sayfa açmadan doğrudan kimlikle çalışan
- * sağlayıcılar (Vidlink, Vidmody…) "kimlikle" olarak işaretlenir.
+ * sağlayıcılar (Vidmody…) "kimlikle" olarak işaretlenir.
  *
  * Çıkış kodu: herhangi bir YANLIŞ varsa 1.
  */
@@ -52,7 +52,7 @@ function sameSite(a, b) {
     return base(a) === base(b);
   } catch { return false; }
 }
-const IGNORE_HOSTS = /themoviedb|githubusercontent|youtube\.com|googlevideo|vixolity|enc-dec|vidlink|vidmody|player|embed|vidmoly|ok\.ru|sibnet|pilavyer|vidpapi|vidrame|vidmoxy|fastplay|setplay|filmizle\.in|eksenload|ksdpictures|pixeldrain|dzen|rapidplay|okcdn|cdn/i;
+const IGNORE_HOSTS = /themoviedb|githubusercontent|youtube\.com|googlevideo|vixolity|enc-dec|vidmody|player|embed|vidmoly|ok\.ru|sibnet|pilavyer|vidpapi|vidrame|vidmoxy|fastplay|setplay|filmizle\.in|eksenload|ksdpictures|pixeldrain|dzen|rapidplay|okcdn|cdn/i;
 
 const norm = t => String(t || '').toLocaleLowerCase('tr-TR')
   .replace(/[ıi̇]/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c')
