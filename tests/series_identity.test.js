@@ -168,3 +168,37 @@ for (const provider of ['ddizi', 'tvdiziler', 'trdiziizle']) {
     assert.equal(context.matchesYouTubeEpisode('Dark 2. Sezon 3. Bölüm Fragman', 'Dark', 2, 3), false);
   });
 }
+
+test('TrDiziİzle searches the canonical root after its old /tr2 address redirects', async () => {
+  const visited = [];
+  const context = load('trdiziizle', async input => {
+    const url = new URL(input);
+    visited.push(url.pathname + url.search);
+    const target = url.pathname === '/tr2/' ? 'https://www.trdiziizle.tv/' : url.href;
+    return { ok: true, status: 200, url: target, text: async () =>
+      '<article><a href="/haysiyet/">Haysiyet</a></article>' +
+      '<article><a href="/sahsiyet/">Şahsiyet Dizi İzle</a></article>' };
+  });
+  assert.equal(await context.siteReachable(), true);
+  const results = await context.wpSearch('Şahsiyet');
+  assert.deepEqual(visited, ['/tr2/', '/?s=%C5%9Eahsiyet']);
+  assert.equal(context.bestWPMatch(results, ['Şahsiyet']).url, 'https://www.trdiziizle.tv/sahsiyet/');
+  assert.equal(context.bestWPMatch(results.slice(0, 1), ['Şahsiyet']), null);
+});
+
+test('TrDiziİzle refuses neighbouring shows and episodes with unverified seasons', async () => {
+  const context = load('trdiziizle', async () => new Response('', { status: 404 }));
+  const show = 'https://www.trdiziizle.tv/sahsiyet/';
+  const unrelated = '<a href="/haysiyet-2-sezon-1-bolum/">1. Bölüm</a>' +
+    '<a href="/sahsiyet-1-bolum-izle/">1. Bölüm</a>';
+  assert.equal(context.findWpEpisode(unrelated, show, 2, 1, false), null);
+  const exact = '<a href="/sahsiyet-2-sezon-1-bolum-izle/">1. Bölüm</a>';
+  assert.equal(context.findWpEpisode(unrelated + exact, show, 2, 1, false), 'https://www.trdiziizle.tv/sahsiyet-2-sezon-1-bolum-izle/');
+  assert.equal(context.matchesYouTubeEpisode('Haysiyet 1. Bölüm  |  Full Bölüm', 'Şahsiyet', 1, 1), false);
+  assert.equal(context.matchesYouTubeEpisode('Şahsiyet - 1. Bölüm | Tam Bölüm', 'Şahsiyet', 1, 1), true);
+  assert.equal(context.findWpEpisodeResult([
+    { title: 'Haysiyet 1. Bölüm', url: 'https://www.trdiziizle.tv/haysiyet-1-bolum/' },
+    { title: 'Şahsiyet 1. Bölüm', url: '//www.trdiziizle.tv/sahsiyet-2-bolum/' },
+    { title: 'Şahsiyet 1. Bölüm', url: '//www.trdiziizle.tv/sahsiyet-1-bolum/' },
+  ], ['Şahsiyet'], 1, 1), 'https://www.trdiziizle.tv/sahsiyet-1-bolum/');
+});

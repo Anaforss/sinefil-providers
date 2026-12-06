@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.27",
+  "version": "1.0.28",
   "description": "Sinefil tam kaynak kataloğu: 46 sağlayıcı; ana listeden geçici olarak çıkarılan 7 kaynak burada korunur.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
@@ -1241,7 +1241,7 @@
     },
     {
       "author": "falsisdev",
-      "version": "1.8.41",
+      "version": "1.8.42",
       "enabled": true,
       "supportsExternalPlayer": true,
       "id": "trdiziizle",
