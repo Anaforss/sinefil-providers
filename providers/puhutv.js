@@ -526,10 +526,10 @@ function fetchJson(url, opts, ms) {
   });
 }
 function pagePropsFrom(html) {
-  var m = String(html || "").match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/i);
+  var m = String(html || "").match(/<script\b[^>]*\sid=(['"])__NEXT_DATA__\1[^>]*>([\s\S]*?)<\/script>/i);
   if (!m) return null;
   try {
-    var nd = JSON.parse(m[1]);
+    var nd = JSON.parse(m[2]);
     return nd && nd.props && nd.props.pageProps || null;
   } catch (e) {
     return null;
@@ -642,11 +642,14 @@ function fetchDetail(detaySlug) {
             name: decodeHtmlEntities(e.display_name || e.name || ""),
             slug: e.slug || "",
             videoId: e.video_id || "",
-            position: e.meta && e.meta.position || i + 1,
+            position: Number(e.meta && e.meta.position) || i + 1,
             image: e.image || ""
           });
         }
-        detail.seasons.push({ name: sObj.name || "", episodes: eps });
+        var name = sObj.name || "";
+        var seasonNumber = Number((String(name).match(/\d+/) || [])[0]);
+        var requestedSeason = Number((String(url).match(/-(\d+)-sezon-bolumleri\/?$/) || [])[1]);
+        detail.seasons.push({ name, number: seasonNumber || requestedSeason || detail.seasons.length + 1, episodes: eps });
       };
       var addSeason = addSeason2;
       var url = candidates[ci].indexOf("http") === 0 ? candidates[ci] : BASE_URL + "/" + candidates[ci];
@@ -674,18 +677,8 @@ function fetchDetail(detaySlug) {
   });
 }
 function findEpisode(detail, season, episode) {
-  if (!detail || !detail.seasons || !detail.seasons.length) return null;
-  var fallback = null;
-  for (var s = 0; s < detail.seasons.length; s++) {
-    var eps = detail.seasons[s].episodes;
-    for (var e = 0; e < eps.length; e++) {
-      if (eps[e].position === episode) {
-        if (!fallback) fallback = eps[e];
-        if (detail.seasons.length === 1 || s + 1 === season) return eps[e];
-      }
-    }
-  }
-  return fallback;
+  var selected = detail && detail.seasons.find(function(s) { return s.number === season; });
+  return selected && selected.episodes.find(function(e) { return e.position === episode; }) || null;
 }
 function dygVideo(videoId) {
   return __async(this, null, function* () {
@@ -800,7 +793,7 @@ function getMeta(id) {
       var videos = [];
       for (var s = 0; s < detail.seasons.length; s++) {
         var seasonName = detail.seasons[s].name || "";
-        var sNum = parseInt((String(seasonName).match(/(\d+)/) || [])[1], 10) || s + 1;
+        var sNum = detail.seasons[s].number;
         for (var e = 0; e < detail.seasons[s].episodes.length; e++) {
           var ep = detail.seasons[s].episodes[e];
           videos.push({
@@ -843,12 +836,15 @@ function getStreams(_0) {
       if (!seasonNum && idNorm.season > 0) seasonNum = idNorm.season;
       if (!episodeNum && idNorm.episode > 0) episodeNum = idNorm.episode;
       if (raw.indexOf("puhutv:") === 0) {
-        var parts = raw.split(":");
-        var detaySlug = parts[parts.length - 1];
-        var sNum = parseInt(parts[parts.length - 2], 10) || 1;
-        var eNum = parseInt(parts[parts.length - 1], 10) || 1;
-        var detail = yield fetchDetail(detaySlug);
-        if (detail && detail.videoId) return yield buildStreams(detail.name, detail.videoId);
+        var movie = /^puhutv:movie:([a-z0-9-]+)(?::video)?$/i.exec(raw);
+        var directEpisode = /^puhutv:ep:([a-z0-9-]+):([1-9]\d*):([1-9]\d*)$/i.exec(raw);
+        var show = /^puhutv:show:([a-z0-9-]+)$/i.exec(raw);
+        var match = movie || directEpisode || show;
+        if (!match) return [];
+        var sNum = directEpisode ? Number(directEpisode[2]) : Number(seasonNum) || 1;
+        var eNum = directEpisode ? Number(directEpisode[3]) : Number(episodeNum) || 1;
+        var detail = yield fetchDetail(match[1]);
+        if (movie) return detail && detail.videoId ? yield buildStreams(detail.name, detail.videoId) : [];
         var ep = findEpisode(detail, sNum, eNum);
         if (!ep || !ep.videoId) return [];
         return yield buildStreams((detail.name || "") + " S" + sNum + "E" + String(eNum).padStart(2, "0"), ep.videoId);

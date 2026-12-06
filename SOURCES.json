@@ -149,10 +149,11 @@
     "origin_id": "cizgivedizi",
     "origin_version": "1.1.0",
     "originalSha256": "9e089c14faa4408e724fc79e4388d2dfc37191721177b8cab76b424e2679956b",
-    "vendoredSha256": "dae0fb6ffc7f02509d5f753a28ddee66207685bf778e63f028fd12fe92185a77",
+    "vendoredSha256": "10ef6c2484ae08cbf611431e3a55b3afe97b5fcc744a64e3a0cc9727afeff07c",
     "modified": true,
     "modifications": [
-      "tmdb-key-removed"
+      "tmdb-key-removed",
+      "canonical-host-and-episode-id"
     ],
     "spdx": "NONE-FOUND",
     "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
@@ -666,12 +667,13 @@
     "origin_id": "puhutv",
     "origin_version": "1.8.39",
     "originalSha256": "7b57a4d1f297ff5a7d2cd0a7891cd780acec006ff9708a6e2df9a41b9d5ae0f8",
-    "vendoredSha256": "759b4f2174aebd7444d98ad2a0aa0821f3c547eb9bdaf5f2657a7608f9c5a8b4",
+    "vendoredSha256": "6ccb356a54b0b9a3e72b6a4a860d8de0dee894ff1afc89893266a3b2a4eff335",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
       "puhutv-homepage-fallback",
-      "embedded-dyg-key-removed"
+      "embedded-dyg-key-removed",
+      "catalog-video-id-and-season-routing"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
@@ -706,10 +708,11 @@
     "origin_id": "fullhdfilm",
     "origin_version": "1.4.1",
     "originalSha256": "f0e8c905cc0adca372b2f41e07019a3f9fb3468e90ed046bf057d74cc261d9fc",
-    "vendoredSha256": "f3d7bde71bf37a4bf56889a33b7634ee26b9c1e63ad1c620e79b6d7affb3d117",
+    "vendoredSha256": "6dfb4d4c7e04d9dc78132df828ef71024f30f7dead854814677a4feed480fcea",
     "modified": true,
     "modifications": [
-      "tmdb-key-removed"
+      "tmdb-key-removed",
+      "exact-title-year-and-public-iframe"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE GPL-3.0, Copyright (C) 2026 Mustafa Yaman.",

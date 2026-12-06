@@ -330,28 +330,6 @@ function asciiFold(value) {
 function normalizeTitle(value) {
   return asciiFold(value).toLowerCase().replace(/[^a-z0-9]/g, "");
 }
-function tokenizeTitle(value) {
-  return asciiFold(value).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
-}
-function tokenSubsetMatch(candidateTokens, targetTokens) {
-  if (targetTokens.length < 2)
-    return false;
-  const set = new Set(candidateTokens);
-  return targetTokens.every((t) => set.has(t));
-}
-function titlesMatch(candidate, targets) {
-  const c = normalizeTitle(candidate);
-  if (!c)
-    return false;
-  const candidateTokens = tokenizeTitle(candidate);
-  return targets.some((t) => {
-    const n = normalizeTitle(t);
-    if (n.length > 2 && (n === c || c.includes(n) || n.includes(c))) {
-      return true;
-    }
-    return tokenSubsetMatch(candidateTokens, tokenizeTitle(t));
-  });
-}
 function absoluteUrl(href, base) {
   if (!href)
     return null;
@@ -917,14 +895,10 @@ function langLabel(key, subKey) {
 function parseScx(html) {
   var _a, _b;
   const match = /scx\s*=\s*(\{[\s\S]*?\});/.exec(html);
-  if (!match)
-    return [];
-  let scx;
+  let scx = {};
   try {
-    scx = JSON.parse(match[1]);
-  } catch (e) {
-    return [];
-  }
+    if (match) scx = JSON.parse(match[1]);
+  } catch (e) {}
   const entries = [];
   const keys = SCX_KEYS.slice();
   for (const k of Object.keys(scx || {})) {
@@ -952,7 +926,7 @@ function parseScx(html) {
     }
   }
   if (!entries.length) {
-    const re = /(?:data-src|src)\s*=\s*["'](https?:\/\/[^"']+)["']/gi;
+    const re = /<iframe\b[^>]*\s(?:data-src|src)\s*=\s*["'](https?:\/\/[^"']+)["']/gi;
     let m;
     const seen = /* @__PURE__ */ new Set();
     while ((m = re.exec(html)) !== null) {
@@ -982,45 +956,34 @@ function debugStream(msg) {
     type: "m3u8"
   }];
 }
-function searchOnDomain(domain, targets) {
+function searchOnDomain(domain, targets, year) {
   return __async(this, null, function* () {
     const candidates = [];
     const seenUrls = /* @__PURE__ */ new Set();
     let totalResults = 0;
     let fetchErr = "";
     const origin = domain.replace(/\/+$/, "");
+    const normalizedTitles = new Set(targets.map(normalizeTitle).filter(Boolean));
+    function addCandidates(html) {
+      const parsed = parseSearchResults(html, origin);
+      totalResults += parsed.length;
+      for (const r of parsed) {
+        if (seenUrls.has(r.url) || (year && r.year && r.year !== year)) continue;
+        if (!normalizedTitles.has(normalizeTitle(r.title)) && !normalizedTitles.has(normalizeTitle(r.original))) continue;
+        seenUrls.add(r.url);
+        r.score = year && r.year === year ? 2 : 1;
+        candidates.push(r);
+      }
+    }
     for (const query of targets) {
       try {
-        const html = yield fetchText(`${origin}/arama/${encodeURIComponent(query)}`);
-        const parsed = parseSearchResults(html, origin);
-        totalResults += parsed.length;
-        for (const r of parsed) {
-          if (seenUrls.has(r.url))
-            continue;
-          if (!titlesMatch(r.title, targets) && !titlesMatch(r.original, targets))
-            continue;
-          seenUrls.add(r.url);
-          const exact = targets.map(normalizeTitle).includes(normalizeTitle(r.title)) || targets.map(normalizeTitle).includes(normalizeTitle(r.original));
-          r.score = exact ? 2 : 1;
-          candidates.push(r);
-        }
+        addCandidates(yield fetchText(`${origin}/arama/${encodeURIComponent(query)}`));
       } catch (e) {
         fetchErr = `get:${e.message}`;
       }
       if (!candidates.length) {
         try {
-          const html = yield fetchText(`${origin}/arama/?s=${encodeURIComponent(query)}`);
-          const parsed = parseSearchResults(html, origin);
-          totalResults += parsed.length;
-          for (const r of parsed) {
-            if (seenUrls.has(r.url))
-              continue;
-            if (!titlesMatch(r.title, targets) && !titlesMatch(r.original, targets))
-              continue;
-            seenUrls.add(r.url);
-            r.score = 1;
-            candidates.push(r);
-          }
+          addCandidates(yield fetchText(`${origin}/arama/?s=${encodeURIComponent(query)}`));
         } catch (e) {
           fetchErr = fetchErr || `qs:${e.message}`;
         }
@@ -1042,23 +1005,15 @@ function getStreams(tmdbId, mediaType = "movie", season = 1, episode = 1) {
       if (!targets.length) {
         return DEBUG ? debugStream(`TMDB bo\u015F | ${steps.join(" | ")}`) : [];
       }
-      const normTargets = targets.map(normalizeTitle).filter(Boolean);
       let baseUrl = null;
       let candidates = [];
       let fetchErr = "";
       let totalResults = 0;
       for (const domain of DOMAIN_CANDIDATES) {
-        const found = yield searchOnDomain(domain, targets);
+        const found = yield searchOnDomain(domain, targets, year);
         totalResults += found.totalResults;
         if (found.fetchErr)
           fetchErr = found.fetchErr;
-        for (const r of found.candidates) {
-          if (year && r.year === String(year))
-            r.score = (r.score || 0) + 1;
-          if (normTargets.includes(normalizeTitle(r.title)) || normTargets.includes(normalizeTitle(r.original))) {
-            r.score = Math.max(r.score || 0, 2);
-          }
-        }
         if (found.candidates.length) {
           baseUrl = domain.replace(/\/+$/, "");
           candidates = found.candidates;

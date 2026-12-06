@@ -1,7 +1,7 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.25",
-  "description": "Sinefil kaynak paketi: 36 aktif sağlayıcı. Geçici olarak çıkarılan 10 sağlayıcı tam katalogda saklanıyor.",
+  "version": "1.0.26",
+  "description": "Sinefil kaynak paketi: 39 aktif sağlayıcı. Geçici olarak çıkarılan 7 sağlayıcı tam katalogda saklanıyor.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
     {
@@ -91,6 +91,25 @@
       "filename": "providers/cizgimax.js",
       "enabled": true,
       "logo": "https://www.google.com/s2/favicons?domain=cizgimax.online&sz=64",
+      "contentLanguage": [
+        "tr"
+      ],
+      "limited": false,
+      "disabledPlatforms": []
+    },
+    {
+      "id": "cizgivedizi-wekmed",
+      "name": "ÇizgiVeDizi",
+      "description": "Çizgi ve Dizi kataloğu; oynatma kaynağın oynatıcısına bağlı.",
+      "version": "1.1.1",
+      "author": "Wekmed",
+      "supportedTypes": [
+        "tv",
+        "movie"
+      ],
+      "filename": "providers/cizgivedizi.js",
+      "enabled": true,
+      "logo": "https://www.google.com/s2/favicons?domain=cizgivedizi.net&sz=64",
       "contentLanguage": [
         "tr"
       ],
@@ -1043,6 +1062,40 @@
     },
     {
       "author": "falsisdev",
+      "version": "1.8.41",
+      "enabled": true,
+      "supportsExternalPlayer": true,
+      "id": "puhutv",
+      "name": "PuhuTV",
+      "description": "puhutv.com arşivi; oynatma için yayıncı erişimi gerekir.",
+      "supportedTypes": [
+        "tv",
+        "movie"
+      ],
+      "filename": "providers/puhutv.js",
+      "formats": [
+        "hls",
+        "m3u8"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=puhutv.com&sz=128",
+      "catalogs": [
+        {
+          "id": "anthology_puhutv",
+          "name": "PuhuTV Yerli Diziler & Filmler",
+          "type": "series"
+        }
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "author": "falsisdev",
       "version": "1.8.40",
       "enabled": true,
       "supportsExternalPlayer": true,
@@ -1074,6 +1127,29 @@
       "contentLanguage": [
         "tr"
       ]
+    },
+    {
+      "id": "fullhdfilm",
+      "name": "FullHDFilmizlesene",
+      "description": "Türkçe dublaj/altyazılı film kaynağı — fullhdfilmizlesene.now",
+      "version": "1.4.2",
+      "author": "turkish-nuvio",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/fullhdfilm.js",
+      "enabled": true,
+      "logo": "https://www.fullhdfilmizlesene.now/favicon.ico",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true,
+      "hasSettings": true
     },
     {
       "id": "dizifilm",

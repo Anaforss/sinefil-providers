@@ -1,9 +1,9 @@
 /**
  * CizgiVeDizi — Nuvio Provider  (v24)
- * cizgivedizi.com üzerinden çizgi film, dizi ve film stream sağlar.
+ * cizgivedizi.net üzerinden çizgi film, dizi ve film arar.
  */
 
-var BASE_URL    = 'https://www.cizgivedizi.com';
+var BASE_URL    = 'https://cizgivedizi.net';
 var TMDB_KEY    = (typeof globalThis !== "undefined" && globalThis.TMDB_API_KEY ? String(globalThis.TMDB_API_KEY) : "");
 var SIBNET_HOST = 'https://video.sibnet.ru';
 var LOG_TAG     = '[CizgiVeDizi]';
@@ -532,20 +532,14 @@ function fetchEpUrl(item, epGlobalNo) {
   return fetch(jsonUrl, { headers: HEADERS })
     .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(j) {
-      if (j && j.all) {
-        var ep = j.all[epGlobalNo - 1];
+      if (j && Array.isArray(j.all)) {
+        var ep = j.all.find(function(item) {
+          return item && String(item.display_id) === String(epGlobalNo);
+        });
         if (ep && ep.link) {
           var found = BASE_URL + ep.link;
           log('epUrl: ' + found);
           return found;
-        }
-        // display_id ile eşleştir (sıra garantili değilse)
-        for (var i = 0; i < j.all.length; i++) {
-          if (j.all[i].display_id === epGlobalNo) {
-            var found2 = BASE_URL + j.all[i].link;
-            log('epUrl JSON display_id ile: ' + found2);
-            return found2;
-          }
         }
       }
       log('epUrl JSON dan bulunamadi, fallback');

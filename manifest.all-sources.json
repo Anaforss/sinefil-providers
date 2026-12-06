@@ -1,7 +1,7 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.25",
-  "description": "Sinefil tam kaynak kataloğu: 46 sağlayıcı; ana listeden geçici olarak çıkarılan 10 kaynak burada korunur.",
+  "version": "1.0.26",
+  "description": "Sinefil tam kaynak kataloğu: 46 sağlayıcı; ana listeden geçici olarak çıkarılan 7 kaynak burada korunur.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
     {
@@ -141,8 +141,8 @@
     {
       "id": "cizgivedizi-wekmed",
       "name": "ÇizgiVeDizi",
-      "description": "Türkçe çizgi film, animasyon dizi ve filmler. cizgivedizi.com üzerinden Sibnet/MailRu/MP4Upload stream sağlar.",
-      "version": "1.1.0",
+      "description": "Çizgi ve Dizi kataloğu; oynatma kaynağın oynatıcısına bağlı.",
+      "version": "1.1.1",
       "author": "Wekmed",
       "supportedTypes": [
         "tv",
@@ -150,7 +150,7 @@
       ],
       "filename": "providers/cizgivedizi.js",
       "enabled": true,
-      "logo": "https://www.google.com/s2/favicons?domain=cizgivedizi.com&sz=64",
+      "logo": "https://www.google.com/s2/favicons?domain=cizgivedizi.net&sz=64",
       "contentLanguage": [
         "tr"
       ],
@@ -1207,12 +1207,12 @@
     },
     {
       "author": "falsisdev",
-      "version": "1.8.40",
+      "version": "1.8.41",
       "enabled": true,
       "supportsExternalPlayer": true,
       "id": "puhutv",
       "name": "PuhuTV",
-      "description": "puhutv.com arşivi — DYG video_info üzerinden mncdn 1080p HLS ve Türkçe altyazı.",
+      "description": "puhutv.com arşivi; oynatma için yayıncı erişimi gerekir.",
       "supportedTypes": [
         "tv",
         "movie"
@@ -1277,7 +1277,7 @@
       "id": "fullhdfilm",
       "name": "FullHDFilmizlesene",
       "description": "Türkçe dublaj/altyazılı film kaynağı — fullhdfilmizlesene.now",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "author": "turkish-nuvio",
       "supportedTypes": [
         "movie"
