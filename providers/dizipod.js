@@ -411,14 +411,18 @@ function findMediaUrl(tmdbInfo, isTv) {
     return null;
   });
 }
+function diziPodEpisodePath(value) {
+  return String(value || "").replace(/^https?:\/\/[^/]+/i, "").split(/[?#]/, 1)[0].replace(/\/+$/, "");
+}
 function findEpisodePostId(mediaInfo, season, episode) {
   return __async(this, null, function* () {
     var slug = mediaInfo.slug;
-    if (!slug) return null;
+    if (!/^[a-z0-9-]+$/i.test(slug || "")) return null;
+    var episodeLeaf = slug + "-" + season + "-sezon-" + episode + "-bolum";
     var directEpUrl = BASE_URL + "/" + slug + "-" + season + "-sezon-" + episode + "-bolum/";
     try {
       var epRes = yield fetch(directEpUrl, { headers: HEADERS, signal: timeoutSignal(6e3) });
-      if (epRes.ok) {
+      if (epRes.ok && diziPodEpisodePath(epRes.url || directEpUrl) === diziPodEpisodePath(directEpUrl)) {
         var epHtml = yield epRes.text();
         var m = epHtml.match(/data-post-id="(\d+)"/);
         if (m && m[1]) return m[1];
@@ -434,12 +438,14 @@ function findEpisodePostId(mediaInfo, season, episode) {
         if (mainRes.ok) sHtml = yield mainRes.text();
       }
       if (sHtml) {
-        var epRegex = new RegExp('href="([^"]+-' + season + "-sezon-" + episode + '-bolum\\/?)"', "i");
-        var epMatch = sHtml.match(epRegex);
-        if (epMatch && epMatch[1]) {
-          var matchedUrl = epMatch[1].startsWith("http") ? epMatch[1] : BASE_URL + epMatch[1];
+        var epRegex = /href=["']([^"']+)["']/gi;
+        var epMatch;
+        while ((epMatch = epRegex.exec(sHtml)) !== null) {
+          var matchedPath = diziPodEpisodePath(epMatch[1]);
+          if (!matchedPath.startsWith("/") || matchedPath.split("/").pop() !== episodeLeaf) continue;
+          var matchedUrl = BASE_URL + matchedPath + "/";
           var targetRes = yield fetch(matchedUrl, { headers: HEADERS, signal: timeoutSignal(6e3) });
-          if (targetRes.ok) {
+          if (targetRes.ok && diziPodEpisodePath(targetRes.url || matchedUrl) === matchedPath) {
             var targetHtml = yield targetRes.text();
             var postM = targetHtml.match(/data-post-id="(\d+)"/);
             if (postM && postM[1]) return postM[1];

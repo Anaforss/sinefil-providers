@@ -82,10 +82,11 @@
     "origin_id": "webteizle",
     "origin_version": "1.0.0",
     "originalSha256": "49ddf042e188d7e7577c4707a5b6973de5b3022d3dc614c3770f41507a15debd",
-    "vendoredSha256": "955b58adb0f8e007d9532d638d680f50dc7208cba235b1a5ad6573f2d3684c12",
+    "vendoredSha256": "4d8fbfd52358cac4b28a3216e650da856e97bd32dfbde9fdc86fb5dde800a052",
     "modified": true,
     "modifications": [
-      "tmdb-key-removed"
+      "tmdb-key-removed",
+      "strict-series-and-episode-matching"
     ],
     "spdx": "NONE-FOUND",
     "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
@@ -149,11 +150,12 @@
     "origin_id": "cizgivedizi",
     "origin_version": "1.1.0",
     "originalSha256": "9e089c14faa4408e724fc79e4388d2dfc37191721177b8cab76b424e2679956b",
-    "vendoredSha256": "10ef6c2484ae08cbf611431e3a55b3afe97b5fcc744a64e3a0cc9727afeff07c",
+    "vendoredSha256": "8ca3525a28bfb8b5e39d566ff20493bc6add04665e16028b5d12a11f8ad73816",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
-      "canonical-host-and-episode-id"
+      "canonical-host-and-episode-id",
+      "strict-series-and-episode-matching"
     ],
     "spdx": "NONE-FOUND",
     "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
@@ -298,11 +300,12 @@
     "origin_id": "diziyou",
     "origin_version": "1.8.39",
     "originalSha256": "4290d83a70108dfe93698388310417f4f0e1a766a7c94b07dec700c072564849",
-    "vendoredSha256": "f5dd499164c0af1e288d0166b14d5ea9547e8b85db941c5d71b780967e7d13fd",
+    "vendoredSha256": "a593de2be4562fbfc27d1646f29c1324d32b552639e4e60eb0475390d2484fbb",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
-      "diziyou-card-search-and-dzembed-player"
+      "diziyou-card-search-and-dzembed-player",
+      "strict-series-and-episode-matching"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
@@ -317,11 +320,12 @@
     "origin_id": "dizipod",
     "origin_version": "1.8.39",
     "originalSha256": "c57b28a3fbcadfacc2681dafeff3d5d9e3701037c34fa7042910dd34604b0019",
-    "vendoredSha256": "bd0ccef61f96d5d3c2d3b4b0c0d9c90b26dd2187901cfe6922c16d0f12c136af",
+    "vendoredSha256": "b40fa07df674fe8def01837a06aecb5b368d3cc68f9b78f6f0a5597b2378e2c6",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
-      "exact-title-match-no-redirect-or-year-conflict"
+      "exact-title-match-no-redirect-or-year-conflict",
+      "strict-series-and-episode-matching"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
@@ -424,12 +428,13 @@
     "origin_id": "ddizi",
     "origin_version": "1.8.39",
     "originalSha256": "9c2d8596144094954a9c523caedc93ff452055e4904cbdb305ad899c3633e472",
-    "vendoredSha256": "f0831b85422ae552618cfb14d2597446d7a16d73f448ff0da847413c3ec7192b",
+    "vendoredSha256": "59ddd3d250f961213bca1f72dce253e260fe21380b7db862893546ce137e25ba",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
       "client-key-removed",
-      "turkish-productions-only-guard"
+      "turkish-productions-only-guard",
+      "strict-series-and-episode-matching"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
@@ -481,11 +486,12 @@
     "origin_id": "yabancidizi",
     "origin_version": "1.8.39",
     "originalSha256": "e6966a0f80234193a7da6979fa8bc105ce37915a2e3c0e2a8270bbd6de2da110",
-    "vendoredSha256": "b1c69b26116cff84648506df788a9470486e77ec929d63c7d90fd1797bbb9782",
+    "vendoredSha256": "9241e1c3c456f0a3ee6204c0698fc01380afc9f0648694f627fdf2a1083e4b4a",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
-      "yabancidizi-skip-movies-for-episodes"
+      "yabancidizi-skip-movies-for-episodes",
+      "strict-series-and-episode-matching"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
@@ -500,12 +506,13 @@
     "origin_id": "tvdiziler",
     "origin_version": "1.8.39",
     "originalSha256": "a71faf7f1c2f6c31d82691ad94bb94f21d88bd76c9e7cae4d291540fef9d4120",
-    "vendoredSha256": "0120aa2b181fbca0a66e3ce79616f872b57d185dedf4e46bd29a6e22d8a0e358",
+    "vendoredSha256": "4cef751165198f99aedaa40a7003db30877eca39e08aa8cef6d070759c5a11b6",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
       "client-key-removed",
-      "turkish-productions-only-guard"
+      "turkish-productions-only-guard",
+      "strict-series-and-episode-matching"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
@@ -646,13 +653,14 @@
     "origin_id": "anthology_diziler",
     "origin_version": "1.8.39",
     "originalSha256": "1b98906ea001c482413b6cc6b346665f73d8ef116cf1403796ce1fa6a016bc43",
-    "vendoredSha256": "8c291c1cfb31826353e4454ad5142fe15e2daa62b456718d0a25efa039146139",
+    "vendoredSha256": "5cfa44a3021d2a48dcc6a4cf14b64fb8aaccc4dde404dd51f3496a0efe3c6fda",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
       "client-key-removed",
       "embedded-dyg-key-removed",
-      "turkish-productions-only-guard"
+      "turkish-productions-only-guard",
+      "strict-series-and-episode-matching"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
@@ -667,13 +675,14 @@
     "origin_id": "puhutv",
     "origin_version": "1.8.39",
     "originalSha256": "7b57a4d1f297ff5a7d2cd0a7891cd780acec006ff9708a6e2df9a41b9d5ae0f8",
-    "vendoredSha256": "6ccb356a54b0b9a3e72b6a4a860d8de0dee894ff1afc89893266a3b2a4eff335",
+    "vendoredSha256": "46e12cb218c0ff9c48f52c848044de2318bf936a358d245a4c55ecc97ba1d12b",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
       "puhutv-homepage-fallback",
       "embedded-dyg-key-removed",
-      "catalog-video-id-and-season-routing"
+      "catalog-video-id-and-season-routing",
+      "strict-series-and-episode-matching"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
@@ -688,12 +697,13 @@
     "origin_id": "trdiziizle",
     "origin_version": "1.8.39",
     "originalSha256": "6c2f57b05119d03469c52cb7c9ff1b716267adb301cfb81534e1a2f93d81f7da",
-    "vendoredSha256": "667a65966571ffe6d815025825197a2675fec43ea19394cb138b070069c89928",
+    "vendoredSha256": "0c7b08a6b003b39291a081c4d3ac20452fcd5f228d3c503a50a373a028d688a9",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
       "client-key-removed",
-      "turkish-productions-only-guard"
+      "turkish-productions-only-guard",
+      "strict-series-and-episode-matching"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",

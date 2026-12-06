@@ -262,31 +262,15 @@ function searchSite(query, mediaType) {
 /**
  * Skorlama:
  * - name içinde yıl varsa (ducktales (2017)): TMDB yılı ile karşılaştır → net seçim
- * - Yıl yoksa: isim benzerliği (tam, kapsama, kısmi)
+ * - Yıl yoksa: yalnızca adın birebir eşleşmesi
  */
 function scoreItem(item, titleEn, titleTr, year) {
   var raw = item.name || '';
-  var n   = norm(raw);
-  var ne  = norm(titleEn);
-  var nt  = norm(titleTr);
-
-  var nyM = raw.match(/\b(19[89]\d|20[0-3]\d)\b/);
-  var ny  = nyM ? nyM[1] : null;
-
-  var nc  = n.replace(/\d{4}/g,'').replace(/[^a-z0-9]/g,'');
-  var nec = ne.replace(/\d{4}/g,'').replace(/[^a-z0-9]/g,'');
-  var ntc = nt.replace(/\d{4}/g,'').replace(/[^a-z0-9]/g,'');
-
-  var s = 0;
-  if (nc === nec || nc === ntc)                         s = 80;
-  else if (nec.length > 2 && nec.indexOf(nc) !== -1)   s = 80; // EN ⊃ name
-  else if (ntc.length > 2 && ntc.indexOf(nc) !== -1)   s = 75; // TR ⊃ name
-  else if (nc.length > 4  && nc.indexOf(nec) !== -1)   s = 70;
-  else if (nc.length > 4  && nc.indexOf(ntc) !== -1)   s = 70;
-
-  if (s === 0) return 0;
-  if (ny && year) return ny === year ? s + 20 : 5; // yıl varsa kesin ayırt
-  return s;
+  var suffix = raw.match(/\s*\(((?:19|20)\d{2})\)\s*$/);
+  var candidate = norm(suffix ? raw.slice(0, suffix.index) : raw);
+  var matches = candidate && (candidate === norm(titleEn) || candidate === norm(titleTr));
+  if (!matches || (suffix && year && suffix[1] !== String(year))) return 0;
+  return suffix && year ? 100 : 80;
 }
 
 /**
@@ -352,13 +336,8 @@ function findContent(info, mediaType) {
             });
           })
         ).then(function(withYears) {
-          var exact = withYears.find(function(c) { return c.year === info.year; });
-          if (exact) {
-            log('Yıl eşleşti: ' + exact.item.id);
-            return exact.item;
-          }
-          log('Yıl eşleşmedi, ilk aday: ' + withYears[0].item.id);
-          return withYears[0].item;
+          var exact = withYears.filter(function(c) { return c.year && c.year === String(info.year); });
+          return exact.length === 1 ? exact[0].item : null;
         });
       });
     });

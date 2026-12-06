@@ -263,6 +263,7 @@ function resolveTmdbInfo(id, mediaType) {
       let numericId = null;
       let title = "";
       let origTitle = "";
+      let year = "";
       if (cleanId.startsWith("tt")) {
         const findRes = yield fetch(`https://api.themoviedb.org/3/find/${cleanId}?api_key=${TMDB_API_KEY}&external_source=imdb_id`);
         if (findRes.ok) {
@@ -272,6 +273,7 @@ function resolveTmdbInfo(id, mediaType) {
             numericId = item.id;
             title = item.name || "";
             origTitle = item.original_name || "";
+            year = (item.first_air_date || "").slice(0, 4);
           }
         }
       } else {
@@ -283,87 +285,55 @@ function resolveTmdbInfo(id, mediaType) {
           const tData = yield tRes.json();
           title = tData.name || title;
           origTitle = tData.original_name || origTitle;
+          year = (tData.first_air_date || "").slice(0, 4) || year;
         }
       }
-      return { title, origTitle, numericId };
+      return { title, origTitle, year, numericId };
     } catch (e) {
       return { title: "", origTitle: "", numericId: id };
     }
   });
 }
+function diziYouTitleKey(value) {
+  return String(value || "").toLowerCase().replace(/ı/g, "i").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/\s+(?:dizi\s+)?izle\s*$/, "")
+    .replace(/\s*\((?:19|20)\d{2}\)\s*$/, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+function diziYouPath(value) {
+  return String(value || "").replace(/^(?:https?:)?\/\/[^/]+/i, "").split(/[?#]/, 1)[0].replace(/\/+$/, "");
+}
 function getStreams(tmdbId, mediaType, seasonNum, episodeNum) {
   return __async(this, null, function* () {
     try {
+      if (mediaType && mediaType !== "tv" && mediaType !== "series") return [];
+      const season = Number(seasonNum ?? 1);
+      const episode = Number(episodeNum ?? 1);
+      if (!Number.isInteger(season) || season < 0 || !Number.isInteger(episode) || episode < 1) return [];
       const info = yield resolveTmdbInfo(tmdbId, mediaType);
-      const trTitle = (info.title || "").trim();
-      const orgTitle = (info.origTitle || "").trim();
-      const displayTitle = trTitle || orgTitle || "Dizi";
-      const searchCandidates = [trTitle];
-      if (orgTitle && orgTitle !== trTitle) searchCandidates.push(orgTitle);
-      let foundLink = null;
-      let matchedQuery = displayTitle;
-      for (const q of searchCandidates) {
-        if (!q) continue;
-        const searchUrl = `${BASE_URL}/?s=` + encodeURIComponent(q);
-        const res = yield fetch(searchUrl, { headers: WORKING_HEADERS });
+      const searchTitles = [...new Set([info.title, info.origTitle].map(title => (title || "").trim()).filter(Boolean))];
+      const displayTitle = searchTitles[0] || "Dizi";
+      const targetTitles = new Set(searchTitles.map(diziYouTitleKey).filter(Boolean));
+      const matches = new Map();
+      for (const query of searchTitles) {
+        const res = yield fetch(BASE_URL + "/?s=" + encodeURIComponent(query), { headers: WORKING_HEADERS });
         if (!res.ok) continue;
-        const html = yield res.text();
-        const $2 = cheerio.load(html);
-        const searchTitleLower = q.toLowerCase().trim();
-        const orgTitleLower = (orgTitle || "").toLowerCase().trim();
-        const results = $2("#list-series a, .list-series a, .cat-img a, .post-title a, #categorytitle a, .entry-title a, article.card a[href*='/dizi/']");
-        results.each(function() {
-          const textTitle = ($2(this).text().trim() || $2(this).attr("title") || "").toLowerCase().replace("izle", "").trim();
-          const currentHref = $2(this).attr("href");
-          if (!currentHref || currentHref.includes("/kategori/")) return;
-          const hrefTitle = currentHref.split("/").filter(Boolean).pop().replace(/\d+$/, "").replace(/-/g, " ").trim().toLowerCase();
-          const currentTitle = textTitle || hrefTitle;
-          const isExact = currentTitle === searchTitleLower || currentTitle === orgTitleLower || hrefTitle === searchTitleLower || hrefTitle === orgTitleLower;
-          const isBrackets = currentTitle.includes(searchTitleLower + " (") || currentTitle.includes(orgTitleLower + " (");
-          const isDiziSuffix = currentTitle.includes(searchTitleLower + " dizi") || currentTitle.includes(orgTitleLower + " dizi");
-          if (isExact || isBrackets || isDiziSuffix) {
-            foundLink = currentHref;
-            matchedQuery = q;
-            return false;
-          }
+        const $ = cheerio.load(yield res.text());
+        $("#list-series a, .list-series a, .cat-img a, .post-title a, #categorytitle a, .entry-title a, article.card a[href*='/dizi/']").each(function() {
+          const slug = (/^\/(?:dizi\/)?([a-z0-9][a-z0-9-]*)$/i.exec(diziYouPath($(this).attr("href"))) || [])[1];
+          if (!slug) return;
+          const text = $(this).text().trim() || $(this).attr("title") || "";
+          if (!targetTitles.has(diziYouTitleKey(text || slug))) return;
+          const year = (text.match(/\(((?:19|20)\d{2})\)/) || slug.match(/-((?:19|20)\d{2})$/) || [])[1];
+          if (year && info.year && year !== info.year) return;
+          matches.set(slug, year || matches.get(slug));
         });
-        if (foundLink) break;
-        if (!foundLink && results.length > 0 && results.length < 5) {
-          foundLink = results.first().attr("href");
-          matchedQuery = q;
-          break;
-        }
       }
-      if (!foundLink) return [];
-      const slug = foundLink.split("/").filter(Boolean).pop();
-      let epUrl = `${BASE_URL}/${slug}-${seasonNum}-sezon-${episodeNum}-bolum/`;
-      let epRes = yield fetch(epUrl, { headers: WORKING_HEADERS });
-      if (!epRes.ok) {
-        const baseSlug = slug.replace(/\d+$/, "");
-        if (baseSlug && baseSlug !== slug) {
-          const altUrl = `${BASE_URL}/${baseSlug}-${seasonNum}-sezon-${episodeNum}-bolum/`;
-          const altRes = yield fetch(altUrl, { headers: WORKING_HEADERS });
-          if (altRes.ok) {
-            epUrl = altUrl;
-            epRes = altRes;
-          }
-        }
-      }
-      if (!epRes.ok) {
-        try {
-          const showRes = yield fetch(foundLink, { headers: WORKING_HEADERS });
-          if (showRes.ok) {
-            const showHtml = yield showRes.text();
-            const epMatch = showHtml.match(new RegExp('href="([^"]*?' + seasonNum + "-sezon-" + episodeNum + '-bolum[^"]*)"', "i"));
-            if (epMatch) {
-              epUrl = epMatch[1];
-              epRes = yield fetch(epUrl, { headers: WORKING_HEADERS });
-            }
-          }
-        } catch (e) {
-        }
-      }
-      if (!epRes.ok) return [];
+      const dated = [...matches].filter(([, year]) => year && year === info.year);
+      const candidateSlugs = dated.length ? dated.map(([slug]) => slug) : [...matches.keys()];
+      if (candidateSlugs.length !== 1) return [];
+      const epUrl = BASE_URL + "/" + candidateSlugs[0] + "-" + season + "-sezon-" + episode + "-bolum/";
+      const epRes = yield fetch(epUrl, { headers: WORKING_HEADERS });
+      if (!epRes.ok || diziYouPath(epRes.url || epUrl) !== diziYouPath(epUrl)) return [];
       const epHtml = yield epRes.text();
       const $ = cheerio.load(epHtml);
       const playerSrc = $("#diziyouPlayer").attr("src");

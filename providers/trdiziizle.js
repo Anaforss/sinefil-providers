@@ -33,6 +33,9 @@ var __async = (__this, __arguments, generator) => {
 };
 
 // src/shared/quality.js
+function suppliedVideoHeight(format) {
+  return Number(format.height) || Number((String(format.qualityLabel || "").match(/^(\d+)p/) || [])[1]) || 0;
+}
 var require_quality = __commonJS({
   "src/shared/quality.js"(exports2, module2) {
     function getQualityScore(s) {
@@ -349,19 +352,11 @@ var require_turkish_series = __commonJS({
         } else {
           var sd = yield tmdbJson(TMDB_API_BASE + "/search/tv?query=" + encodeURIComponent(norm.id) + "&api_key=" + key + "&language=tr-TR&page=1");
           var results = sd && sd.results || [];
-          var best = null;
-          var bestScore = -1;
           var target = cleanTitle2(norm.id);
-          for (var i = 0; i < results.length; i++) {
-            var r = results[i];
-            var score = tokensMatch(r.name, norm.id);
-            if (cleanTitle2(r.name) === target) score = 1;
-            if (score > bestScore) {
-              bestScore = score;
-              best = r;
-            }
-          }
-          if (!best && results.length > 0) best = results[0];
+          var matching = results.filter(function(item) {
+            return target && (cleanTitle2(item.name) === target || cleanTitle2(item.original_name) === target);
+          });
+          var best = matching.length === 1 ? matching[0] : null;
           if (best) {
             numericId = String(best.id);
             name = best.name || "";
@@ -574,6 +569,16 @@ function siteReachable() {
     }
   });
 }
+function matchesYouTubeEpisode(videoTitle, showTitle, season, episode, cumulativeEpisode) {
+  var clean = function(value) {
+    return String(value || "").toLowerCase().replace(/ı/g, "i").normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  };
+  var parts = /^(.+?)\s+(?:(\d+)\s+sezon\s+)?(\d+)\s+bolum(?:\s+(.*))?$/.exec(clean(videoTitle));
+  if (!parts || parts[1] !== clean(showTitle) || /\b(?:fragman|tanitim|ozet|sahne|klip|part|kisim|tepkiler)\b/.test(parts[4] || "")) return false;
+  if (parts[2]) return Number(parts[2]) === Number(season) && Number(parts[3]) === Number(episode);
+  return Number(parts[3]) === (Number(season) === 1 ? Number(episode) : Number(cumulativeEpisode || 0));
+}
 function resolveOfficialYouTubeFallback(title, season, episode) {
   return __async(this, null, function* () {
     try {
@@ -582,7 +587,6 @@ function resolveOfficialYouTubeFallback(title, season, episode) {
         queries.push(title + " " + season + ". Sezon " + episode + ". B\xF6l\xFCm");
       }
       queries.push(title + " " + episode + ". B\xF6l\xFCm");
-      queries.push(title + " 1. B\xF6l\xFCm");
       var key = (typeof globalThis !== "undefined" && globalThis.YOUTUBE_API_KEY ? String(globalThis.YOUTUBE_API_KEY) : "");
       for (var qIdx = 0; qIdx < queries.length; qIdx++) {
         var query = queries[qIdx];
@@ -617,7 +621,7 @@ function resolveOfficialYouTubeFallback(title, season, episode) {
               var data = yield pRes.json();
               var duration = parseInt(data.videoDetails && data.videoDetails.lengthSeconds || "0", 10);
               var vTitle = data.videoDetails && data.videoDetails.title || "";
-              if (duration >= 900) {
+              if (duration >= 900 && matchesYouTubeEpisode(vTitle, title, season, episode)) {
                 var streams = [];
                 if (data.streamingData && data.streamingData.hlsManifestUrl) {
                   streams.push({
@@ -636,13 +640,13 @@ function resolveOfficialYouTubeFallback(title, season, episode) {
                 if (data.streamingData && data.streamingData.formats) {
                   var formats = data.streamingData.formats.filter(function(f) {
                     return f.url && (f.mimeType || "").indexOf("mp4") !== -1;
-                  });
+                  }).sort(function(a, b) { return suppliedVideoHeight(b) - suppliedVideoHeight(a); });
                   if (formats.length > 0) {
                     streams.push({
                       name: "TrDizi\u0130zle",
-                      title: "\u231C TrDizi\u0130zle \u231F | Resmi YouTube MP4 (" + (formats[0].qualityLabel || "720p") + ")",
+                      title: "\u231C TrDizi\u0130zle \u231F | Resmi YouTube MP4 (" + (formats[0].qualityLabel || (suppliedVideoHeight(formats[0]) ? suppliedVideoHeight(formats[0]) + "p" : "Auto")) + ")",
                       url: formats[0].url,
-                      quality: formats[0].qualityLabel || "720p",
+                      quality: formats[0].qualityLabel || (suppliedVideoHeight(formats[0]) ? suppliedVideoHeight(formats[0]) + "p" : "Auto"),
                       provider: "trdiziizle",
                       format: "mp4",
                       isHls: false,

@@ -33,6 +33,9 @@ var __async = (__this, __arguments, generator) => {
 };
 
 // src/shared/quality.js
+function suppliedVideoHeight(format) {
+  return Number(format.height) || Number((String(format.qualityLabel || "").match(/^(\d+)p/) || [])[1]) || 0;
+}
 var require_quality = __commonJS({
   "src/shared/quality.js"(exports2, module2) {
     function getQualityScore(s) {
@@ -349,19 +352,11 @@ var require_turkish_series = __commonJS({
         } else {
           var sd = yield tmdbJson(TMDB_API_BASE + "/search/tv?query=" + encodeURIComponent(norm.id) + "&api_key=" + key + "&language=tr-TR&page=1");
           var results = sd && sd.results || [];
-          var best = null;
-          var bestScore = -1;
           var target = cleanTitle2(norm.id);
-          for (var i = 0; i < results.length; i++) {
-            var r = results[i];
-            var score = tokensMatch(r.name, norm.id);
-            if (cleanTitle2(r.name) === target) score = 1;
-            if (score > bestScore) {
-              bestScore = score;
-              best = r;
-            }
-          }
-          if (!best && results.length > 0) best = results[0];
+          var matching = results.filter(function(item) {
+            return target && (cleanTitle2(item.name) === target || cleanTitle2(item.original_name) === target);
+          });
+          var best = matching.length === 1 ? matching[0] : null;
           if (best) {
             numericId = String(best.id);
             name = best.name || "";
@@ -474,6 +469,7 @@ var require_ytmp4 = __commonJS({
           var channelId = details.channelId || null;
           var videoTitle = details.title || null;
           var viewCount = details.viewCount || null;
+          var duration = Number(details.lengthSeconds) || 0;
           if (data.streamingData.hlsManifestUrl) {
             return {
               url: data.streamingData.hlsManifestUrl,
@@ -483,6 +479,7 @@ var require_ytmp4 = __commonJS({
               author,
               channelId,
               videoTitle,
+              duration,
               viewCount,
               headers: { "User-Agent": "com.google.android.youtube/20.10.38 (Linux; U; Android 11) gzip" }
             };
@@ -490,16 +487,17 @@ var require_ytmp4 = __commonJS({
           if (data.streamingData.formats) {
             var formats = data.streamingData.formats.filter(function(f) {
               return f.url && (f.mimeType || "").indexOf("mp4") !== -1;
-            });
+            }).sort(function(a, b) { return suppliedVideoHeight(b) - suppliedVideoHeight(a); });
             if (formats.length > 0) {
               return {
                 url: formats[0].url,
-                quality: formats[0].qualityLabel || "360p",
+                quality: formats[0].qualityLabel || (suppliedVideoHeight(formats[0]) ? suppliedVideoHeight(formats[0]) + "p" : "Auto"),
                 isHls: false,
                 format: "mp4",
                 author,
                 channelId,
                 videoTitle,
+                duration,
                 viewCount,
                 headers: { "User-Agent": "com.google.android.youtube/20.10.38 (Linux; U; Android 11) gzip" }
               };
@@ -881,10 +879,20 @@ function tv2Episode(showSlug, episodeNum, seasonNum) {
     return null;
   });
 }
-function trt1Episode(title, episodeNum) {
+function matchesYouTubeEpisode(videoTitle, showTitle, season, episode, cumulativeEpisode) {
+  var clean = function(value) {
+    return String(value || "").toLowerCase().replace(/ı/g, "i").normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  };
+  var parts = /^(.+?)\s+(?:(\d+)\s+sezon\s+)?(\d+)\s+bolum(?:\s+(.*))?$/.exec(clean(videoTitle));
+  if (!parts || parts[1] !== clean(showTitle) || /\b(?:fragman|tanitim|ozet|sahne|klip|part|kisim|tepkiler)\b/.test(parts[4] || "")) return false;
+  if (parts[2]) return Number(parts[2]) === Number(season) && Number(parts[3]) === Number(episode);
+  return Number(parts[3]) === (Number(season) === 1 ? Number(episode) : Number(cumulativeEpisode || 0));
+}
+function trt1Episode(title, season, episodeNum) {
   return __async(this, null, function* () {
     try {
-      var query = title + " " + episodeNum + ". B\xF6l\xFCm";
+      var query = title + (season > 1 ? " " + season + ". Sezon" : "") + " " + episodeNum + ". B\xF6l\xFCm";
       var html = yield fetchText("https://www.youtube.com/results?search_query=" + encodeURIComponent(query), { "User-Agent": HEADERS["User-Agent"] }, 1e4);
       if (!html) return null;
       var ids = [];
@@ -896,7 +904,7 @@ function trt1Episode(title, episodeNum) {
         if (seen[ids[i]]) continue;
         seen[ids[i]] = true;
         var st = yield resolveYouTubeMp4(ids[i]);
-        if (st) return [mkStream(st.url, "TRT1 | " + title + " EP" + episodeNum + " (YouTube)", st.format, st.isHls, st.quality || "1080p", st.headers)];
+        if (st && st.duration >= 900 && matchesYouTubeEpisode(st.videoTitle, title, season, episodeNum)) return [mkStream(st.url, "TRT1 | " + title + " EP" + episodeNum + " (YouTube)", st.format, st.isHls, st.quality || "1080p", st.headers)];
       }
     } catch (e) {
     }
@@ -1101,34 +1109,39 @@ function getStreams(_0) {
       var keywords = info ? seriesSearchTitles(info) : [title];
       var slugs = slug ? [slug] : yield resolveNetworks(title, keywords);
       var all = [];
-      var nowLabel = info ? title : slug.replace(/-/g, " ");
       var showSlug = slugs[0];
-      if (!canal || canal === "now") {
-        var one = yield nowEpisodePage(showSlug, episode);
-        if (one) all.push(one);
-        if (!one && season > 0) {
-          var alt = yield nowEpisodePage(showSlug, episode + (season - 1) * 30);
-          if (alt) all.push(alt);
+      var globalEpisode = episode;
+      for (var previousSeason = 1; previousSeason < season; previousSeason++) {
+        var previous = (info && info.seasons || []).find(function(item) { return item.season_number === previousSeason; });
+        var count = Number(previous && previous.episode_count);
+        if (!Number.isInteger(count) || count < 1) {
+          globalEpisode = null;
+          break;
         }
+        globalEpisode += count;
       }
-      if (!canal || canal === "show") {
+      if (showSlug && globalEpisode != null && (!canal || canal === "now")) {
+        var one = yield nowEpisodePage(showSlug, globalEpisode);
+        if (one) all.push(one);
+      }
+      if (showSlug && (!canal || canal === "show")) {
         var so = yield showEpisodePage(showSlug, season, episode);
         if (so) all.push(so);
       }
-      if (!canal || canal === "kanald") {
-        var ka = yield kanaldEpisode(showSlug, episode);
+      if (showSlug && globalEpisode != null && (!canal || canal === "kanald")) {
+        var ka = yield kanaldEpisode(showSlug, globalEpisode);
         if (ka) all.push(ka);
       }
-      if (!canal || canal === "star") {
-        var st = yield starEpisode(showSlug, episode);
+      if (showSlug && globalEpisode != null && (!canal || canal === "star")) {
+        var st = yield starEpisode(showSlug, globalEpisode);
         if (st) for (var x = 0; x < st.length; x++) all.push(st[x]);
       }
-      if (!canal || canal === "atv") {
-        var at = yield atvEpisode(showSlug, episode);
+      if (showSlug && globalEpisode != null && (!canal || canal === "atv")) {
+        var at = yield atvEpisode(showSlug, globalEpisode);
         if (at) all.push(at);
       }
       if (canal === "trt1" || !canal && all.length === 0) {
-        var tr = yield trt1Episode(title, episode);
+        var tr = yield trt1Episode(title, season, episode);
         if (tr) for (var y = 0; y < tr.length; y++) {
           if (!canal && tr[y] && tr[y].title) {
             tr[y].title = tr[y].title.replace("TRT1 |", "YouTube Resm\xEE |");
@@ -1136,8 +1149,8 @@ function getStreams(_0) {
           all.push(tr[y]);
         }
       }
-      if (!canal || canal === "tv2") {
-        var t2 = yield tv2Episode(showSlug, episode);
+      if (showSlug && (!canal || canal === "tv2")) {
+        var t2 = yield tv2Episode(showSlug, episode, season);
         if (t2) all.push(t2);
       }
       return all;

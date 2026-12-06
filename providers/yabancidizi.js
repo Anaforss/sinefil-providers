@@ -260,6 +260,9 @@ function ultraClean(str) {
   if (!str) return "";
   return str.toString().toLowerCase().replace(/[ıİ]/g, "i").replace(/[üÜ]/g, "u").replace(/[öÖ]/g, "o").replace(/[şŞ]/g, "s").replace(/[ğĞ]/g, "g").replace(/[çÇ]/g, "c").replace(/[^a-z0-9]/g, "").trim();
 }
+function episodePath(value) {
+  return String(value || "").replace(/^https?:\/\/[^/]+/i, "").split(/[?#]/, 1)[0].replace(/\/+$/, "");
+}
 function resolveTmdbInfo(id, mediaType) {
   return __async(this, null, function* () {
     try {
@@ -268,6 +271,7 @@ function resolveTmdbInfo(id, mediaType) {
       var numericId = null;
       var title = "";
       var origTitle = "";
+      var year = "";
       if (cleanId.startsWith("tt")) {
         var findRes = yield safeFetch("https://api.themoviedb.org/3/find/" + cleanId + "?api_key=" + TMDB_API_KEY + "&external_source=imdb_id");
         if (findRes.ok) {
@@ -277,6 +281,7 @@ function resolveTmdbInfo(id, mediaType) {
             numericId = item.id;
             title = item.name || item.title || "";
             origTitle = item.original_name || item.original_title || "";
+            year = (item.first_air_date || item.release_date || "").slice(0, 4);
           }
         }
       } else {
@@ -289,9 +294,10 @@ function resolveTmdbInfo(id, mediaType) {
           var tData = yield tRes.json();
           title = tData.name || tData.title || title;
           origTitle = tData.original_name || tData.original_title || origTitle;
+          year = (tData.first_air_date || tData.release_date || "").slice(0, 4) || year;
         }
       }
-      return { title, origTitle, numericId };
+      return { title, origTitle, year, numericId };
     } catch (e) {
       return { title: "", origTitle: "", numericId: id };
     }
@@ -432,7 +438,7 @@ function extractStreamsFromEpisodePage(epUrl) {
           "Referer": BASE_URL + "/"
         }
       });
-      if (!epRes.ok) return [];
+      if (!epRes.ok || episodePath(epRes.url || epUrl) !== episodePath(epUrl)) return [];
       var html = yield epRes.text();
       var dlRegex = /<a[^>]+href=["'](https?:\/\/vidmoly\.[a-z0-9]+\/dl\/([a-zA-Z0-9_-]+))["'][^>]*>([\s\S]*?)<\/a>/gi;
       var vmRegex = /vidmoly\.[a-z0-9]+\/(?:dl\/|embed-)([a-zA-Z0-9_-]+)/gi;
@@ -538,19 +544,17 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
       if (typeof tmdbIdOrArgs === "object" && tmdbIdOrArgs && tmdbIdOrArgs.id) {
         return getStreams(tmdbIdOrArgs.id, mediaType || tmdbIdOrArgs.type, seasonNum || tmdbIdOrArgs.season, episodeNum || tmdbIdOrArgs.episode);
       }
+      if (mediaType && mediaType !== "tv" && mediaType !== "series") return [];
       if (typeof tmdbIdOrArgs === "string" && tmdbIdOrArgs.startsWith("yabancidizi:ep:")) {
-        var parts = tmdbIdOrArgs.replace("yabancidizi:ep:", "").split(":");
-        var sSlug = parts[0];
-        var s = parts[1] || "1";
-        var e = parts[2] || "1";
-        var epUrl = BASE_URL + "/dizi/" + sSlug + "/sezon-" + s + "/bolum-" + e;
+        var parts = /^yabancidizi:ep:([a-z0-9-]+):(\d+):([1-9]\d*)$/i.exec(tmdbIdOrArgs);
+        if (!parts) return [];
+        var epUrl = BASE_URL + "/dizi/" + parts[1] + "/sezon-" + parts[2] + "/bolum-" + parts[3];
         return yield extractStreamsFromEpisodePage(epUrl);
       }
       if (typeof tmdbIdOrArgs === "string" && tmdbIdOrArgs.startsWith("yabancidizi:show:")) {
-        var showMeta = yield getMeta(tmdbIdOrArgs);
-        if (showMeta && showMeta.meta && Array.isArray(showMeta.meta.videos) && showMeta.meta.videos.length > 0) {
-          return yield getStreams(showMeta.meta.videos[0].id);
-        }
+        var slug = tmdbIdOrArgs.slice("yabancidizi:show:".length);
+        if (!/^[a-z0-9-]+$/i.test(slug)) return [];
+        return yield getStreams("yabancidizi:ep:" + slug + ":" + (seasonNum ?? 1) + ":" + (episodeNum ?? 1));
       }
       var season = parseInt(seasonNum) || 1;
       var episode = parseInt(episodeNum) || 1;
@@ -565,39 +569,32 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
             results = cat.metas.map(function(m) {
               return {
                 s_name: m.name,
-                s_link: m.id.replace("yabancidizi:show:", "")
+                s_link: m.id.replace("yabancidizi:show:", ""),
+                s_type: m.type === "movie" ? "1" : "0"
               };
             });
           }
         }
         // s_type "1" = film. Dizi bölümü isterken filmi (ör. "El Camino: A Breaking Bad Movie") seçme.
         results = results.filter(function(r) {
-          return r.s_type !== "1";
+          return String(r.s_type) !== "1";
         });
         if (results.length === 0) continue;
         var cleanTarget = ultraClean(title);
-        var matchedShow = null;
+        if (!cleanTarget) continue;
+        var matches = new Map();
         for (var r of results) {
-          var rTitle = ultraClean(r.s_name);
-          if (rTitle === cleanTarget) {
-            matchedShow = r;
-            break;
+          var label = String(r.s_name || "");
+          var year = (label.match(/\s*\(((?:19|20)\d{2})\)\s*$/) || [])[1];
+          if (!/^[a-z0-9-]+$/i.test(r.s_link || "") || (year && info.year && year !== info.year)) continue;
+          if (ultraClean(label.replace(/\s*\((?:19|20)\d{2}\)\s*$/, "")) === cleanTarget) {
+            matches.set(r.s_link, year);
           }
         }
-        if (!matchedShow) {
-          for (var r of results) {
-            var rTitle = ultraClean(r.s_name);
-            if (rTitle.includes(cleanTarget) || cleanTarget.includes(rTitle)) {
-              matchedShow = r;
-              break;
-            }
-          }
-        }
-        if (!matchedShow && results.length > 0) {
-          matchedShow = results[0];
-        }
-        if (!matchedShow || !matchedShow.s_link) continue;
-        var targetEpUrl = BASE_URL + "/dizi/" + matchedShow.s_link + "/sezon-" + season + "/bolum-" + episode;
+        var dated = [...matches].filter(([, year]) => year && year === info.year);
+        var slugs = dated.length ? dated.map(([slug]) => slug) : [...matches.keys()];
+        if (slugs.length !== 1) continue;
+        var targetEpUrl = BASE_URL + "/dizi/" + slugs[0] + "/sezon-" + season + "/bolum-" + episode;
         var streams = yield extractStreamsFromEpisodePage(targetEpUrl);
         if (streams.length > 0) return streams;
       }

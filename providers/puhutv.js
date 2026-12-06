@@ -349,19 +349,11 @@ var require_turkish_series = __commonJS({
         } else {
           var sd = yield tmdbJson(TMDB_API_BASE + "/search/tv?query=" + encodeURIComponent(norm.id) + "&api_key=" + key + "&language=tr-TR&page=1");
           var results = sd && sd.results || [];
-          var best = null;
-          var bestScore = -1;
           var target = cleanTitle2(norm.id);
-          for (var i = 0; i < results.length; i++) {
-            var r = results[i];
-            var score = tokensMatch(r.name, norm.id);
-            if (cleanTitle2(r.name) === target) score = 1;
-            if (score > bestScore) {
-              bestScore = score;
-              best = r;
-            }
-          }
-          if (!best && results.length > 0) best = results[0];
+          var matching = results.filter(function(item) {
+            return target && (cleanTitle2(item.name) === target || cleanTitle2(item.original_name) === target);
+          });
+          var best = matching.length === 1 ? matching[0] : null;
           if (best) {
             numericId = String(best.id);
             name = best.name || "";
@@ -593,35 +585,13 @@ function fetchCatalogPage(pageSlug) {
   });
 }
 function bestCatalogMatch(items, keywords) {
-  if (!items.length) return null;
-  var best = null;
-  var bestScore = -1;
-  for (var i = 0; i < items.length; i++) {
-    var name = cleanTitle(items[i].name);
-    for (var k = 0; k < keywords.length; k++) {
-      var kw = cleanTitle(keywords[k]);
-      if (!kw) continue;
-      var score = 0;
-      if (name === kw) score = 100;
-      else if (name.indexOf(kw) !== -1 || kw.indexOf(name) !== -1) score = 60 + Math.min(name.length, kw.length) / Math.max(name.length, kw.length) * 30;
-      else {
-        var tA = name.split(" ");
-        var tB = kw.split(" ");
-        var hits = 0;
-        for (var a = 0; a < tA.length; a++) for (var b = 0; b < tB.length; b++) if (tA[a].length > 1 && tA[a] === tB[b]) {
-          hits++;
-          break;
-        }
-        score = hits / Math.max(tA.length, tB.length);
-      }
-      if (score > bestScore) {
-        bestScore = score;
-        best = items[i];
-      }
-    }
+  var names = new Set(keywords.map(cleanTitle).filter(Boolean));
+  var matches = new Map();
+  for (var item of items) {
+    var slug = item.detaySlug || item.watchSlug;
+    if (slug && names.has(cleanTitle(item.name))) matches.set(slug, item);
   }
-  if (bestScore >= 0.5) return best;
-  return null;
+  return matches.size === 1 ? matches.values().next().value : null;
 }
 function fetchDetail(detaySlug) {
   return __async(this, null, function* () {

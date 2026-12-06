@@ -52,6 +52,9 @@ var __async = (__this, __arguments, generator) => {
 };
 
 // src/shared/quality.js
+function suppliedVideoHeight(format) {
+  return Number(format.height) || Number((String(format.qualityLabel || "").match(/^(\d+)p/) || [])[1]) || 0;
+}
 var require_quality = __commonJS({
   "src/shared/quality.js"(exports2, module2) {
     function getQualityScore(s) {
@@ -368,19 +371,11 @@ var require_turkish_series = __commonJS({
         } else {
           var sd = yield tmdbJson(TMDB_API_BASE + "/search/tv?query=" + encodeURIComponent(norm.id) + "&api_key=" + key + "&language=tr-TR&page=1");
           var results = sd && sd.results || [];
-          var best = null;
-          var bestScore = -1;
-          var target = cleanTitle(norm.id);
-          for (var i = 0; i < results.length; i++) {
-            var r = results[i];
-            var score = tokensMatch(r.name, norm.id);
-            if (cleanTitle(r.name) === target) score = 1;
-            if (score > bestScore) {
-              bestScore = score;
-              best = r;
-            }
-          }
-          if (!best && results.length > 0) best = results[0];
+          var target = cleanTitle2(norm.id);
+          var matching = results.filter(function(item) {
+            return target && (cleanTitle2(item.name) === target || cleanTitle2(item.original_name) === target);
+          });
+          var best = matching.length === 1 ? matching[0] : null;
           if (best) {
             numericId = String(best.id);
             name = best.name || "";
@@ -524,11 +519,11 @@ function resolveYouTubeMp4(ytId) {
             };
           }
           if (data.streamingData.formats) {
-            const formats = data.streamingData.formats.filter((f) => f.url && (f.mimeType || "").includes("mp4"));
+            const formats = data.streamingData.formats.filter((f) => f.url && (f.mimeType || "").includes("mp4")).sort(function(a, b) { return suppliedVideoHeight(b) - suppliedVideoHeight(a); });
             if (formats.length > 0) {
               return {
                 url: formats[0].url,
-                quality: formats[0].qualityLabel || "360p",
+                quality: formats[0].qualityLabel || (suppliedVideoHeight(formats[0]) ? suppliedVideoHeight(formats[0]) + "p" : "Auto"),
                 isHls: false,
                 format: "mp4",
                 headers: {
@@ -549,6 +544,16 @@ function getValidTmdbKey() {
     return TMDB_API_KEY;
   }
   return (typeof globalThis !== "undefined" && globalThis.TMDB_API_KEY ? String(globalThis.TMDB_API_KEY) : "");
+}
+function matchesYouTubeEpisode(videoTitle, showTitle, season, episode, cumulativeEpisode) {
+  var clean = function(value) {
+    return String(value || "").toLowerCase().replace(/ı/g, "i").normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  };
+  var parts = /^(.+?)\s+(?:(\d+)\s+sezon\s+)?(\d+)\s+bolum(?:\s+(.*))?$/.exec(clean(videoTitle));
+  if (!parts || parts[1] !== clean(showTitle) || /\b(?:fragman|tanitim|ozet|sahne|klip|part|kisim|tepkiler)\b/.test(parts[4] || "")) return false;
+  if (parts[2]) return Number(parts[2]) === Number(season) && Number(parts[3]) === Number(episode);
+  return Number(parts[3]) === (Number(season) === 1 ? Number(episode) : Number(cumulativeEpisode || 0));
 }
 function resolveOfficialYouTubeFallback(title, season, episode, cumEpisode) {
   return __async(this, null, function* () {
@@ -592,7 +597,7 @@ function resolveOfficialYouTubeFallback(title, season, episode, cumEpisode) {
               const data = yield pRes.json();
               const duration = parseInt(data.videoDetails && data.videoDetails.lengthSeconds || "0");
               const vTitle = data.videoDetails && data.videoDetails.title || "";
-              if (duration >= 900) {
+              if (duration >= 900 && matchesYouTubeEpisode(vTitle, title, season, episode, cumEpisode)) {
                 const streams = [];
                 if (data.streamingData && data.streamingData.hlsManifestUrl) {
                   streams.push({
@@ -609,13 +614,13 @@ function resolveOfficialYouTubeFallback(title, season, episode, cumEpisode) {
                   });
                 }
                 if (data.streamingData && data.streamingData.formats) {
-                  const formats = data.streamingData.formats.filter((f) => f.url && (f.mimeType || "").includes("mp4"));
+                  const formats = data.streamingData.formats.filter((f) => f.url && (f.mimeType || "").includes("mp4")).sort(function(a, b) { return suppliedVideoHeight(b) - suppliedVideoHeight(a); });
                   if (formats.length > 0) {
                     streams.push({
                       name: "DDizi",
-                      title: `\u231C DDizi \u231F | Resmi YouTube MP4 (${formats[0].qualityLabel || "720p"})`,
+                      title: `\u231C DDizi \u231F | Resmi YouTube MP4 (${formats[0].qualityLabel || (suppliedVideoHeight(formats[0]) ? suppliedVideoHeight(formats[0]) + "p" : "Auto")})`,
                       url: formats[0].url,
-                      quality: formats[0].qualityLabel || "720p",
+                      quality: formats[0].qualityLabel || (suppliedVideoHeight(formats[0]) ? suppliedVideoHeight(formats[0]) + "p" : "Auto"),
                       provider: "ddizi",
                       format: "mp4",
                       isHls: false,
@@ -852,11 +857,14 @@ function getMeta(args) {
     }
   });
 }
+function ddiziPath(value) {
+  return String(value || "").replace(/^https?:\/\/[^/]+/i, "").split(/[?#]/, 1)[0].replace(/\/+$/, "");
+}
 function extractStreamsFromEpisodePage(epUrl) {
   return __async(this, null, function* () {
     try {
       const epRes = yield fetch(epUrl, { headers: HEADERS });
-      if (!epRes.ok) return [];
+      if (!epRes.ok || ddiziPath(epRes.url || epUrl) !== ddiziPath(epUrl)) return [];
       const epHtml = yield epRes.text();
       const iframes = [...epHtml.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)];
       const streams = [];
@@ -1104,9 +1112,10 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
       }
       if (typeof tmdbIdOrArgs === "string" && tmdbIdOrArgs.startsWith("ddizi:show:")) {
         const showMeta = yield getMeta(tmdbIdOrArgs);
-        if (showMeta && showMeta.meta && Array.isArray(showMeta.meta.videos) && showMeta.meta.videos.length > 0) {
-          return yield getStreams(showMeta.meta.videos[0].id);
-        }
+        const videos = showMeta && showMeta.meta && showMeta.meta.videos || [];
+        const matches = videos.filter(video => Number(video.season) === Number(seasonNum ?? 1) &&
+          Number(video.episode) === Number(episodeNum ?? 1));
+        return matches.length === 1 ? yield getStreams(matches[0].id) : [];
       }
       if (typeof tmdbIdOrArgs === "string" && tmdbIdOrArgs.startsWith("ddizi:ep:")) {
         const slug = tmdbIdOrArgs.replace("ddizi:ep:", "");
@@ -1134,19 +1143,16 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
       if (nrm.kind === "title" && searchTitles.length === 0) searchTitles.push(String(id || "").trim());
       if (searchTitles.length === 0) return [];
       let cumEpisode = episode;
-      if (season > 1 && Array.isArray(info.seasons) && info.seasons.length > 0) {
-        let sum = 0;
-        for (let s = 1; s < season; s++) {
-          const sObj = info.seasons.find((x) => x.season_number === s);
-          if (sObj && sObj.episode_count) {
-            sum += sObj.episode_count;
-          }
+      for (let s = 1; s < season; s++) {
+        const previous = (Array.isArray(info.seasons) ? info.seasons : []).find(item =>
+          item.season_number === s && Number(item.episode_count) > 0
+        );
+        if (!previous) {
+          cumEpisode = null;
+          break;
         }
-        if (sum > 0) {
-          cumEpisode = sum + episode;
-        }
+        cumEpisode += Number(previous.episode_count);
       }
-      const candidateNums = cumEpisode !== episode ? [cumEpisode, episode] : [episode];
       for (const title of searchTitles) {
         const form = new URLSearchParams();
         form.append("arama", title);
@@ -1162,38 +1168,22 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
         const seriesMatches = [...contentToSearch.matchAll(/<a href="([^"]*\/diziler\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)];
         if (seriesMatches.length === 0) continue;
         const cleanTarget = ultraClean(title);
-        let matchedShowHref = null;
+        if (!cleanTarget) continue;
+        const pairings = new Map();
         for (const sm of seriesMatches) {
-          const sName = (sm[3] || "").replace(/<[^>]+>/g, "").trim();
-          if (ultraClean(sName) === cleanTarget) {
-            matchedShowHref = sm[1];
-            break;
+          const path = ddiziPath(sm[1]);
+          const slug = (/^\/diziler\/([a-z0-9-]+)$/i.exec(path) || [])[1];
+          const label = (sm[2] || "").replace(/<[^>]+>/g, "").trim();
+          if (slug && (ultraClean(slug) === cleanTarget || ultraClean(label) === cleanTarget)) {
+            pairings.set(path, slug);
           }
         }
-        if (!matchedShowHref) {
-          for (const sm of seriesMatches) {
-            const slugOnly = (sm[2] || "").split("/").pop().replace(/-\d+-son-bolum.*$/i, "").replace(/-izle.*$/i, "");
-            if (ultraClean(slugOnly) === cleanTarget) {
-              matchedShowHref = sm[1];
-              break;
-            }
-          }
-        }
-        if (!matchedShowHref) {
-          for (const sm of seriesMatches) {
-            const sName = (sm[3] || "").replace(/<[^>]+>/g, "").trim();
-            const sClean = ultraClean(sName);
-            if (sClean.startsWith(cleanTarget) || cleanTarget.startsWith(sClean) || sClean.includes(cleanTarget)) {
-              matchedShowHref = sm[1];
-              break;
-            }
-          }
-        }
-        if (!matchedShowHref) continue;
-        if (!matchedShowHref.startsWith("http")) matchedShowHref = `${BASE_URL}${matchedShowHref.startsWith("/") ? "" : "/"}${matchedShowHref}`;
+        if (pairings.size !== 1) continue;
+        const [showPath, showSlug] = pairings.entries().next().value;
+        const matchedShowHref = BASE_URL + showPath + "/";
         const pagesToCheck = [matchedShowHref];
         const showRes = yield fetch(matchedShowHref, { headers: HEADERS });
-        if (!showRes.ok) continue;
+        if (!showRes.ok || ddiziPath(showRes.url || matchedShowHref) !== showPath) continue;
         const showHtml = yield showRes.text();
         const pageLinks = [...showHtml.matchAll(/href="([^"]*sayfa-(\d+)[^"]*)"/g)];
         const sortedPages = pageLinks.map((p) => {
@@ -1212,34 +1202,23 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
           const pageContent = leftEpMatch ? leftEpMatch[1] : pHtml.split(/class=["']right_sidebar["']/i)[0] || pHtml;
           const epMatches = [...pageContent.matchAll(/<a href="([^"]*\/izle\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)];
           if (epMatches.length === 0) continue;
-          let targetEpUrl = null;
-          for (const num of candidateNums) {
-            const epRegex = new RegExp(`(?:^|\\s|\\.|-)${num}\\.?\\s*b\xF6l\xFCm`, "i");
-            const epSlugRegex = new RegExp(`-${num}-bolum`, "i");
-            for (const ep of epMatches) {
-              const epText = ep[2].replace(/<[^>]+>/g, "").toLowerCase().replace(/\s+/g, " ");
-              const epLink = ep[1].toLowerCase();
-              if (epRegex.test(epText) || epSlugRegex.test(epLink)) {
-                targetEpUrl = ep[1];
-                break;
-              }
-            }
-            if (targetEpUrl) break;
-          }
-          if (!targetEpUrl && season > 1) {
-            const seasonRegex = new RegExp(`${season}\\.?\\s*sezon\\s*${episode}\\.?\\s*b\xF6l\xFCm`, "i");
-            const seasonSlugRegex = new RegExp(`(?:sezon-${season}-bolum-${episode}|${season}-sezon-${episode}-bolum)`, "i");
-            for (const ep of epMatches) {
-              const epText = ep[2].replace(/<[^>]+>/g, "").toLowerCase().replace(/\s+/g, " ");
-              const epLink = ep[1].toLowerCase();
-              if (seasonRegex.test(epText) || seasonSlugRegex.test(epLink)) {
-                targetEpUrl = ep[1];
-                break;
-              }
-            }
-          }
-          if (targetEpUrl) {
-            if (!targetEpUrl.startsWith("http")) targetEpUrl = `${BASE_URL}${targetEpUrl.startsWith("/") ? "" : "/"}${targetEpUrl}`;
+          const related = epMatches.filter(ep => {
+            const slug = ddiziPath(ep[1]).split("/").pop();
+            const suffix = slug && slug.startsWith(showSlug + "-") ? slug.slice(showSlug.length + 1) : "";
+            return /^(?:\d+-bolum|\d+-sezon-\d+-bolum|sezon-\d+-bolum-\d+)(?:-|$)/i.test(suffix);
+          });
+          const explicit = related.filter(ep => {
+            const link = ddiziPath(ep[1]);
+            return new RegExp("(?:sezon-" + season + "-bolum-" + episode + "|" +
+              season + "-sezon-" + episode + "-bolum)(?:-|$)", "i").test(link);
+          });
+          const cumulative = cumEpisode == null ? [] : related.filter(ep => {
+            const link = ddiziPath(ep[1]);
+            return !/-sezon-/.test(link) && new RegExp("-" + cumEpisode + "-bolum(?:-|$)", "i").test(link);
+          });
+          const paths = [...new Set((explicit.length ? explicit : cumulative).map(ep => ddiziPath(ep[1])))];
+          if (paths.length === 1) {
+            const targetEpUrl = BASE_URL + paths[0] + "/";
             const streams = yield extractStreamsFromEpisodePage(targetEpUrl);
             if (streams.length > 0) return streams;
           }

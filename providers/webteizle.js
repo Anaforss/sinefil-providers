@@ -479,6 +479,10 @@ function titleToSlug(t) {
     .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 }
 
+function webteIzlePath(value) {
+  return String(value || '').replace(/^https?:\/\/[^/]+/i, '').split(/[?#]/, 1)[0].replace(/\/+$/, '');
+}
+
 function findFilmPage(titleTr, titleEn, mediaType, season, episode) {
   var slugTr = titleToSlug(titleTr);
   var slugEn = titleToSlug(titleEn);
@@ -511,7 +515,7 @@ function findFilmPage(titleTr, titleEn, mediaType, season, episode) {
     if (i >= candidates.length) return searchFallback(titleTr, titleEn, mediaType, season, episode);
     return fetch(candidates[i], { headers: HEADERS })
       .then(function(r) {
-        if (!r.ok) return tryNext(i + 1);
+        if (!r.ok || webteIzlePath(r.url || candidates[i]) !== webteIzlePath(candidates[i])) return tryNext(i + 1);
         return r.text().then(function(html) {
           if (html.indexOf('data-id') === -1) return tryNext(i + 1);
           // Dizi sayfasında data-s= olmalı
@@ -536,14 +540,23 @@ function searchFallback(titleTr, titleEn, mediaType, season, episode) {
   .then(function(data) {
     var filmler = (data.results && data.results.filmler && data.results.filmler.results) || [];
     var diziler = (data.results && data.results.diziler && data.results.diziler.results) || [];
-    var items = (mediaType === 'tv') ? diziler.concat(filmler) : filmler.concat(diziler);
-    if (!items.length) throw new Error('Icerik bulunamadi');
-    var pageUrl = items[0].url.startsWith('http') ? items[0].url : BASE_URL + items[0].url;
+    var items = mediaType === 'tv' ? diziler : filmler;
+    var titles = [titleToSlug(titleTr), titleToSlug(titleEn)].filter(Boolean);
+    var matches = new Set(items.map(function(item) { return webteIzlePath(item.url); }).filter(function(path) {
+      return path.startsWith('/') && titles.includes(path.split('/').pop());
+    }));
+    if (matches.size !== 1) throw new Error('Icerik bulunamadi');
+    var pageUrl = BASE_URL + matches.values().next().value;
     if (mediaType === 'tv' && season && episode) {
       pageUrl = pageUrl.replace(/\/?$/, '') + '/' + season + '-sezon-' + episode + '-bolum';
     }
-    return fetch(pageUrl, { headers: HEADERS })
-      .then(function(r) { return r.text().then(function(html) { return { url: pageUrl, html: html }; }); });
+    return fetch(pageUrl, { headers: HEADERS }).then(function(r) {
+      if (!r.ok || webteIzlePath(r.url || pageUrl) !== webteIzlePath(pageUrl)) throw new Error('Icerik bulunamadi');
+      return r.text().then(function(html) {
+        if (!html.includes('data-id') || (mediaType === 'tv' && !html.includes('data-s='))) throw new Error('Icerik bulunamadi');
+        return { url: pageUrl, html: html };
+      });
+    });
   });
 }
 

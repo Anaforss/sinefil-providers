@@ -33,6 +33,9 @@ var __async = (__this, __arguments, generator) => {
 };
 
 // src/shared/quality.js
+function suppliedVideoHeight(format) {
+  return Number(format.height) || Number((String(format.qualityLabel || "").match(/^(\d+)p/) || [])[1]) || 0;
+}
 var require_quality = __commonJS({
   "src/shared/quality.js"(exports2, module2) {
     function getQualityScore(s) {
@@ -349,19 +352,11 @@ var require_turkish_series = __commonJS({
         } else {
           var sd = yield tmdbJson(TMDB_API_BASE + "/search/tv?query=" + encodeURIComponent(norm.id) + "&api_key=" + key + "&language=tr-TR&page=1");
           var results = sd && sd.results || [];
-          var best = null;
-          var bestScore = -1;
-          var target = cleanTitle(norm.id);
-          for (var i = 0; i < results.length; i++) {
-            var r = results[i];
-            var score = tokensMatch(r.name, norm.id);
-            if (cleanTitle(r.name) === target) score = 1;
-            if (score > bestScore) {
-              bestScore = score;
-              best = r;
-            }
-          }
-          if (!best && results.length > 0) best = results[0];
+          var target = cleanTitle2(norm.id);
+          var matching = results.filter(function(item) {
+            return target && (cleanTitle2(item.name) === target || cleanTitle2(item.original_name) === target);
+          });
+          var best = matching.length === 1 ? matching[0] : null;
           if (best) {
             numericId = String(best.id);
             name = best.name || "";
@@ -561,11 +556,11 @@ function resolveYouTubeMp4(ytId) {
           if (data.streamingData.formats) {
             var formats = data.streamingData.formats.filter(function(f) {
               return f.url && (f.mimeType || "").includes("mp4");
-            });
+            }).sort(function(a, b) { return suppliedVideoHeight(b) - suppliedVideoHeight(a); });
             if (formats.length > 0) {
               return {
                 url: formats[0].url,
-                quality: formats[0].qualityLabel || "360p",
+                quality: formats[0].qualityLabel || (suppliedVideoHeight(formats[0]) ? suppliedVideoHeight(formats[0]) + "p" : "Auto"),
                 isHls: false,
                 format: "mp4",
                 headers: {
@@ -590,6 +585,16 @@ function getValidTmdbKey() {
     return TMDB_API_KEY;
   }
   return (typeof globalThis !== "undefined" && globalThis.TMDB_API_KEY ? String(globalThis.TMDB_API_KEY) : "");
+}
+function matchesYouTubeEpisode(videoTitle, showTitle, season, episode, cumulativeEpisode) {
+  var clean = function(value) {
+    return String(value || "").toLowerCase().replace(/ı/g, "i").normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  };
+  var parts = /^(.+?)\s+(?:(\d+)\s+sezon\s+)?(\d+)\s+bolum(?:\s+(.*))?$/.exec(clean(videoTitle));
+  if (!parts || parts[1] !== clean(showTitle) || /\b(?:fragman|tanitim|ozet|sahne|klip|part|kisim|tepkiler)\b/.test(parts[4] || "")) return false;
+  if (parts[2]) return Number(parts[2]) === Number(season) && Number(parts[3]) === Number(episode);
+  return Number(parts[3]) === (Number(season) === 1 ? Number(episode) : Number(cumulativeEpisode || 0));
 }
 function resolveOfficialYouTubeFallback(title, season, episode, cumEpisode) {
   return __async(this, null, function* () {
@@ -635,7 +640,7 @@ function resolveOfficialYouTubeFallback(title, season, episode, cumEpisode) {
               var data = yield pRes.json();
               var duration = parseInt(data.videoDetails && data.videoDetails.lengthSeconds || "0");
               var vTitle = data.videoDetails && data.videoDetails.title || "";
-              if (duration >= 900) {
+              if (duration >= 900 && matchesYouTubeEpisode(vTitle, title, season, episode, cumEpisode)) {
                 var streams = [];
                 if (data.streamingData && data.streamingData.hlsManifestUrl) {
                   streams.push({
@@ -654,13 +659,13 @@ function resolveOfficialYouTubeFallback(title, season, episode, cumEpisode) {
                 if (data.streamingData && data.streamingData.formats) {
                   var formats = data.streamingData.formats.filter(function(f) {
                     return f.url && (f.mimeType || "").includes("mp4");
-                  });
+                  }).sort(function(a, b) { return suppliedVideoHeight(b) - suppliedVideoHeight(a); });
                   if (formats.length > 0) {
                     streams.push({
                       name: "TvDiziler",
-                      title: "\u231C TvDiziler \u231F | Resmi YouTube MP4 (" + (formats[0].qualityLabel || "720p") + ")",
+                      title: "\u231C TvDiziler \u231F | Resmi YouTube MP4 (" + (formats[0].qualityLabel || (suppliedVideoHeight(formats[0]) ? suppliedVideoHeight(formats[0]) + "p" : "Auto")) + ")",
                       url: formats[0].url,
-                      quality: formats[0].qualityLabel || "720p",
+                      quality: formats[0].qualityLabel || (suppliedVideoHeight(formats[0]) ? suppliedVideoHeight(formats[0]) + "p" : "Auto"),
                       provider: "tvdiziler",
                       format: "mp4",
                       isHls: false,
@@ -948,6 +953,9 @@ function getMeta(args) {
     }
   });
 }
+function tvDizilerPath(value) {
+  return String(value || "").replace(/^https?:\/\/[^/]+/i, "").split(/[?#]/, 1)[0].replace(/\/+$/, "");
+}
 function extractStreamsFromEpisodePage(epUrl) {
   return __async(this, null, function* () {
     try {
@@ -957,7 +965,7 @@ function extractStreamsFromEpisodePage(epUrl) {
           "Referer": BASE_URL + "/"
         }
       });
-      if (!epRes.ok) return [];
+      if (!epRes.ok || tvDizilerPath(epRes.url || epUrl) !== tvDizilerPath(epUrl)) return [];
       var html = yield epRes.text();
       var streams = [];
       var seenUrls = /* @__PURE__ */ new Set();
@@ -1137,18 +1145,16 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
       if (nrm.kind === "title" && searchTitles.length === 0) searchTitles.push(String(id || "").trim());
       if (searchTitles.length === 0) return [];
       var cumEpisode = episode;
-      if (season > 1 && Array.isArray(info.seasons) && info.seasons.length > 0) {
-        var sum = 0;
+      if (season > 1) {
         for (var s = 1; s < season; s++) {
-          var sObj = info.seasons.find(function(x) {
-            return x.season_number === s;
+          var previous = (Array.isArray(info.seasons) ? info.seasons : []).find(function(item) {
+            return item.season_number === s && item.episode_count > 0;
           });
-          if (sObj && sObj.episode_count) {
-            sum += sObj.episode_count;
+          if (!previous) {
+            cumEpisode = null;
+            break;
           }
-        }
-        if (sum > 0) {
-          cumEpisode = sum + episode;
+          cumEpisode += Number(previous.episode_count);
         }
       }
       for (var title of searchTitles) {
@@ -1156,30 +1162,17 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
         var results = yield searchTvDiziler(cleanQuery);
         if (results.length === 0) continue;
         var cleanTarget = ultraClean(cleanQuery);
-        var matchedShow = null;
-        for (var r of results) {
-          var rClean = ultraClean(r.title);
-          if (rClean === cleanTarget) {
-            matchedShow = r;
-            break;
-          }
-        }
-        if (!matchedShow) {
-          for (var r of results) {
-            var rClean = ultraClean(r.title);
-            if (rClean.includes(cleanTarget) || cleanTarget.includes(rClean)) {
-              matchedShow = r;
-              break;
-            }
-          }
-        }
-        if (!matchedShow && results.length > 0) {
-          matchedShow = results[0];
-        }
-        if (!matchedShow || !matchedShow.slug) continue;
-        var showUrl = BASE_URL + "/" + matchedShow.slug.replace(/^\/+/, "");
+        if (!cleanTarget) continue;
+        var matchedShows = new Set(results.filter(function(r) {
+          return r.slug && ultraClean(String(r.title || "").replace(/\s*\((?:19|20)\d{2}\)\s*$/, "")) === cleanTarget;
+        }).map(function(r) { return r.slug.replace(/^\/+|\/+$/g, ""); }));
+        if (matchedShows.size !== 1) continue;
+        var showPath = matchedShows.values().next().value;
+        var showSlug = showPath.split("/").pop();
+        if (!/^[a-z0-9_-]+$/i.test(showSlug)) continue;
+        var showUrl = BASE_URL + "/" + showPath;
         var sRes = yield safeFetch(showUrl, { headers: HEADERS });
-        if (!sRes.ok) continue;
+        if (!sRes.ok || tvDizilerPath(sRes.url || showUrl) !== tvDizilerPath(showUrl)) continue;
         var sHtml = yield sRes.text();
         var epRegex = /<a data-navigo class="truncate" href="([^"]+)">Bölüm <data[^>]*>([^<]+)<\/data><\/a>\s*<h6[^>]*>\s*<a[^>]*itemprop="name">([^<]+)<\/a>/gi;
         var episodes = [];
@@ -1208,43 +1201,24 @@ function getStreams(tmdbIdOrArgs, mediaType, seasonNum, episodeNum) {
             });
           }
         }
-        if (episodes.length === 0) continue;
-        var targetEp = null;
-        var seasonEpRegex = new RegExp("(?:^|\\D)" + season + "\\s*\\.?\\s*sezon\\s*" + episode + "\\s*\\.?\\s*b\xF6l\xFCm", "i");
-        for (var ep of episodes) {
-          if (seasonEpRegex.test(ep.title) || seasonEpRegex.test(ep.href)) {
-            targetEp = ep;
-            break;
-          }
-        }
-        if (!targetEp && cumEpisode) {
-          for (var ep of episodes) {
-            if (ep.epNum === cumEpisode) {
-              targetEp = ep;
-              break;
-            }
-            var epCumSlug = new RegExp("-" + cumEpisode + "-bolum", "i");
-            if (epCumSlug.test(ep.href)) {
-              targetEp = ep;
-              break;
-            }
-          }
-        }
-        if (!targetEp) {
-          for (var ep of episodes) {
-            if (ep.epNum === episode) {
-              targetEp = ep;
-              break;
-            }
-            var epSlug = new RegExp("-" + episode + "-bolum", "i");
-            if (epSlug.test(ep.href)) {
-              targetEp = ep;
-              break;
-            }
-          }
-        }
-        if (targetEp) {
-          var epUrl = BASE_URL + "/" + targetEp.href.replace(/^\/+/, "");
+        var candidates = episodes.filter(function(ep) {
+          var path = tvDizilerPath(ep.href).split("/").pop();
+          var suffix = path && path.startsWith(showSlug + "-") ? path.slice(showSlug.length + 1) : "";
+          return /^(?:\d+-bolum|\d+-sezon-\d+-bolum|sezon-\d+-bolum-\d+)(?:-|$)/i.test(suffix) ||
+            tvDizilerPath(ep.href).split("/").includes(showSlug);
+        });
+        var seasonEpRegex = new RegExp("(?:^|[^0-9])" + season + "[ .-]*sezon[ .-]*" + episode + "[ .-]*b[oö]l[uü]m", "i");
+        var explicit = candidates.filter(function(ep) { return seasonEpRegex.test(ep.title) || seasonEpRegex.test(ep.href); });
+        var cumulative = cumEpisode == null ? [] : candidates.filter(function(ep) {
+          if (/\b\d+[ .-]*sezon\b/i.test(ep.title) || /\b\d+[ .-]*sezon\b/i.test(ep.href)) return false;
+          var slugNumber = (ep.href.match(/-(\d+)-bolum(?:[/?#.-]|$)/i) || [])[1];
+          return Number(slugNumber || ep.epNum) === cumEpisode;
+        });
+        var episodeLinks = [...new Set((explicit.length ? explicit : cumulative).map(function(ep) {
+          return tvDizilerPath(ep.href).replace(/^\/+/, "");
+        }))];
+        if (episodeLinks.length === 1) {
+          var epUrl = BASE_URL + "/" + episodeLinks[0];
           var streams = yield extractStreamsFromEpisodePage(epUrl);
           if (streams.length > 0) return streams;
         }
