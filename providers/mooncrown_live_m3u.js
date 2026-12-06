@@ -3,7 +3,7 @@
  * tvg-id, tvg-name veya virgül sonrası (star, tmdb_atv vb.) eşleşme yapar.
  */
 
-var M3U_URL = "https://raw.githubusercontent.com/mooncrown04/nuvio/refs/heads/master/liste/canli.m3u";
+var M3U_URL = "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/playlists/mooncrown-canli.m3u";
 
 var _HEADERS = {
     'User-Agent': 'VLC/3.0.18',

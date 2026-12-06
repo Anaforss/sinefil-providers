@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.29",
+  "version": "1.0.30",
   "description": "Sinefil kaynak paketi: 39 aktif sağlayıcı. Geçici olarak çıkarılan 7 sağlayıcı tam katalogda saklanıyor.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
@@ -29,7 +29,7 @@
       "id": "m3u_provider-wekmed",
       "name": "M3U Birleşik",
       "description": "birlesik.m3u dosyasından TMDB eşleştirmeli stream. Vidmody, m3u8 ve direkt linkler desteklenir.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Wekmed",
       "supportedTypes": [
         "movie"
@@ -140,7 +140,7 @@
       "id": "anthology_m3u",
       "name": "Anthology M3U",
       "description": "Binlerce yerli ve yabancı film ve dizi arşivi doğrudan HD HLS akışları.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -154,7 +154,7 @@
         "m3u8",
         "mp4"
       ],
-      "logo": "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/logo_1_transparent.png",
+      "logo": "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/logo_1_transparent.png",
       "contentLanguage": [
         "tr"
       ],
@@ -164,7 +164,7 @@
       "id": "liderfilmizle",
       "name": "LiderFilm",
       "description": "LiderFilm.vip - Yerli & yabancı film ve dizi arşivi, 1080p doğrudan HLS akışları.",
-      "version": "1.8.40",
+      "version": "1.8.41",
       "author": "metemel",
       "supportedTypes": [
         "movie",
@@ -216,7 +216,7 @@
       "id": "dizibak",
       "name": "DiziBak",
       "description": "Yabancı dizi arşivi, güncel bölümler kataloğu ve doğrudan d1iz-b0ok.xyz 1080p HLS master akışları.",
-      "version": "1.8.40",
+      "version": "1.8.41",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -257,8 +257,8 @@
       "id": "m3u.anthology.addon",
       "name": "Anthology Canlı TV",
       "description": "138 canlı TV kanalı — Ulusal, Spor, Haber, Belgesel & Çocuk, Müzik ve Sinema (7 vitrin kataloğu) + M3U kataloğu.",
-      "logo": "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/logo_1_transparent.png",
-      "version": "1.8.39",
+      "logo": "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/logo_1_transparent.png",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "tv",
@@ -310,7 +310,7 @@
       "id": "diziyou",
       "name": "DiziYou",
       "description": "DiziYou doğrudan depolama akışları ve Türkçe altyazı desteği.",
-      "version": "1.8.41",
+      "version": "1.8.42",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -332,7 +332,7 @@
       "id": "dizipod",
       "name": "DiziPod",
       "description": "Popüler yabancı ve yerli dizi/film arşivi — Doğrudan HLS master akışları ve Türkçe altyazı desteği.",
-      "version": "1.8.41",
+      "version": "1.8.42",
       "author": "falsisdev",
       "supportedTypes": [
         "tv",
@@ -366,7 +366,7 @@
       "id": "sinemacx",
       "name": "SinemaCX",
       "description": "Sinema.gg arşivi üzerinden doğrudan 1080p Filmizle HLS master akışları.",
-      "version": "1.8.40",
+      "version": "1.8.41",
       "author": "falsisdev",
       "supportedTypes": [
         "movie"
@@ -387,7 +387,7 @@
       "id": "diziboxizle",
       "name": "DiziBoxİzle",
       "description": "Güncel yabancı dizi arşivi — VidMoly ve Ok.ru üzerinden 1080p doğrudan HLS ve MP4 akışları.",
-      "version": "1.8.40",
+      "version": "1.8.41",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -428,7 +428,7 @@
       "id": "anthology_spor",
       "name": "Anthology Canlı Spor",
       "description": "B-In Sports 1-5, Es Sport 1-2, TV-Bu Spor, Eksen Spor, Tab11 Spor ve 55 canlı spor kanalı (Çok kaynaklı canlı spor ve maç yayınları altyapısı). Taraftarium24 canlı maç ve spor yayınları motoru dahil.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "tv",
@@ -440,7 +440,7 @@
         "hls",
         "m3u8"
       ],
-      "logo": "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/canli/aspor.png",
+      "logo": "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/canli/aspor.png",
       "contentLanguage": [
         "tr"
       ],
@@ -472,7 +472,7 @@
       "id": "anthology_haber",
       "name": "Anthology Canlı Haber",
       "description": "NTV, Habertürk, TRT Haber, A Haber, CNBC-e, TBMM TV ve 27 canlı haber kanalı.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "tv",
@@ -484,7 +484,7 @@
         "hls",
         "m3u8"
       ],
-      "logo": "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/canli/ntv.png",
+      "logo": "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/canli/ntv.png",
       "contentLanguage": [
         "tr"
       ],
@@ -516,7 +516,7 @@
       "id": "anthology_ulusal",
       "name": "Anthology Ulusal Kanallar",
       "description": "TRT 1, ATV, Kanal D, Show TV, Star TV, NOW TV, TV8, TRT Genç, Euro D, TV4 ve 25 ulusal televizyon kanalı.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "tv",
@@ -528,7 +528,7 @@
         "hls",
         "m3u8"
       ],
-      "logo": "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/canli/trt1.png",
+      "logo": "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/canli/trt1.png",
       "contentLanguage": [
         "tr"
       ],
@@ -560,7 +560,7 @@
       "id": "ddizi",
       "name": "DDizi",
       "description": "Yerli dizi arşivi, güncel bölümler kataloğu ve doğrudan Ciner/Yandex CDN MP4/HLS akışları.",
-      "version": "1.8.41",
+      "version": "1.8.42",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -601,7 +601,7 @@
       "id": "dizimom",
       "name": "DiziMom",
       "description": "Popüler yabancı diziler arşivi, güncel bölümler kataloğu ve doğrudan 1080p Fire HLS master akışları.",
-      "version": "1.8.40",
+      "version": "1.8.41",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -641,7 +641,7 @@
       "id": "vidmody",
       "name": "Vidmody",
       "description": "Doğrudan çoklu dil ve altyazı destekli HLS film ve dizi akış sağlayıcısı (1080p).",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -664,7 +664,7 @@
       "id": "yabancidizi",
       "name": "YabancıDizi",
       "description": "YabancıDizi arşivi üzerinden Türkçe Dublaj ve Altyazılı VidMoly 1080p master HLS akışları.",
-      "version": "1.8.41",
+      "version": "1.8.42",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -687,7 +687,7 @@
       "id": "tvdiziler",
       "name": "TvDiziler",
       "description": "TvDiziler.tv yerli dizi arşivi üzerinden 1080p HLS (Twitter Amplify), doğrudan MP4 (Ciner/CDN) ve YouTube akışları.",
-      "version": "1.8.41",
+      "version": "1.8.42",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -728,7 +728,7 @@
       "id": "setfilmizle",
       "name": "SetFilmIzle",
       "description": "SetFilmIzle arşivi üzerinden FastPlay 1080p HLS master akışları ve TR/EN altyazılar (film + dizi).",
-      "version": "1.8.40",
+      "version": "1.8.41",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -779,7 +779,7 @@
       "id": "kultfilmler",
       "name": "KultFilmler",
       "description": "KultFilmler arşivi üzerinden VidMoly/Vidpapi HLS akışları.",
-      "version": "1.8.41",
+      "version": "1.8.42",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -819,7 +819,7 @@
       "id": "hdfilmdelisi",
       "name": "HDFilmDelisi",
       "description": "HDFilmDelisi JSON API arşivi üzerinden VidMody 1080p HLS akışları.",
-      "version": "1.8.40",
+      "version": "1.8.41",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -859,7 +859,7 @@
       "id": "hdfilmizle",
       "name": "HDFilmIzle",
       "description": "HDFilmIzle (Ink/Vip) arşivi üzerinden FastPlay 1080p HLS master akışları ve TR/EN altyazılar.",
-      "version": "1.8.41",
+      "version": "1.8.42",
       "author": "falsisdev",
       "supportedTypes": [
         "movie"
@@ -898,7 +898,7 @@
       "id": "anthology_belgesel_cocuk",
       "name": "Anthology Belgesel & Çocuk",
       "description": "TRT Belgesel, TRT Çocuk, Minika, TRT Diyanet Çocuk, Çiftçi TV, TLC, DMAX, Travelxp ve 12 canlı belgesel & çocuk kanalı.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "tv",
@@ -910,7 +910,7 @@
         "hls",
         "m3u8"
       ],
-      "logo": "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/canli/trtbelgesel.png",
+      "logo": "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/canli/trtbelgesel.png",
       "contentLanguage": [
         "tr"
       ],
@@ -942,7 +942,7 @@
       "id": "anthology_muzik",
       "name": "Anthology Müzik & Eğlence",
       "description": "Kral Pop, Power, Number 1, Dream Türk, TMB TV, Show Max ve 16 canlı müzik & eğlence kanalı.",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "tv",
@@ -954,7 +954,7 @@
         "hls",
         "m3u8"
       ],
-      "logo": "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/canli/kralpop.png",
+      "logo": "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/canli/kralpop.png",
       "contentLanguage": [
         "tr"
       ],
@@ -986,7 +986,7 @@
       "id": "anthology_sinema",
       "name": "Anthology Sinema Kanalları",
       "description": "Cine 1, FX, TRT Nostalji ve canli.m3u SİNEMA KANALLARI grubundaki tüm canlı sinema yayınları (Türkçe + İngilizce ses).",
-      "version": "1.8.39",
+      "version": "1.8.40",
       "author": "falsisdev",
       "supportedTypes": [
         "tv",
@@ -998,7 +998,7 @@
         "hls",
         "m3u8"
       ],
-      "logo": "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/canli/cine1.png",
+      "logo": "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/canli/cine1.png",
       "contentLanguage": [
         "tr"
       ],
@@ -1028,7 +1028,7 @@
     },
     {
       "author": "falsisdev",
-      "version": "1.8.42",
+      "version": "1.8.43",
       "enabled": true,
       "supportsExternalPlayer": true,
       "id": "anthology_diziler",
@@ -1062,7 +1062,7 @@
     },
     {
       "author": "falsisdev",
-      "version": "1.8.42",
+      "version": "1.8.43",
       "enabled": true,
       "supportsExternalPlayer": true,
       "id": "puhutv",
@@ -1096,7 +1096,7 @@
     },
     {
       "author": "falsisdev",
-      "version": "1.8.43",
+      "version": "1.8.44",
       "enabled": true,
       "supportsExternalPlayer": true,
       "id": "trdiziizle",
@@ -1203,7 +1203,7 @@
       "id": "m3u-mooncrown",
       "name": "M3u",
       "description": "M3u Film, Dizi İzleme ",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "MoOnCrOwN",
       "supportedTypes": [
         "movie",
@@ -1227,7 +1227,7 @@
       "name": "MoOnCrOwN M3U",
       "description": "Otomatik M3U Katalog ve Yayın Eklentisi",
       "logo": "https://play-lh.googleusercontent.com/brwGNmr7IjA_MKk_TTPs0va10hdKE_bD_a1lnKoiMuCayW98EHpRv55edA6aEoJlmwfX=w240-h480",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": "MoOnCrOwN",
       "types": [
         "tv",

@@ -3,7 +3,17 @@
 //  TMDB ID ile m3u dosyasından stream eşleştirme
 // ============================================================
 
-var M3U_URL      = 'https://raw.githubusercontent.com/mooncrown04/m3u/refs/heads/main/birlesik.m3u';
+var M3U_PARTS = [
+  "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/playlists/mooncrown-birlesik-1.m3u",
+  "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/playlists/mooncrown-birlesik-2.m3u",
+  "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/playlists/mooncrown-birlesik-3.m3u",
+  "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/playlists/mooncrown-birlesik-4.m3u",
+  "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/playlists/mooncrown-birlesik-5.m3u",
+  "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/playlists/mooncrown-birlesik-6.m3u",
+  "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/playlists/mooncrown-birlesik-7.m3u",
+  "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/playlists/mooncrown-birlesik-8.m3u",
+  "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/playlists/mooncrown-birlesik-9.m3u"
+];
 var TMDB_API_KEY = (typeof globalThis !== "undefined" && globalThis.TMDB_API_KEY ? String(globalThis.TMDB_API_KEY) : "");
 
 // Cache — her getStreams çağrısında tekrar indirmemek için
@@ -18,12 +28,16 @@ function fetchM3u() {
     return Promise.resolve(_m3uCache);
   }
   console.log('[M3U] Dosya indiriliyor...');
-  return fetch(M3U_URL, {
-    headers: { 'User-Agent': 'Mozilla/5.0', 'Accept': '*/*' }
-  })
-  .then(function(r) {
-    if (!r.ok) throw new Error('M3U indirme hata: ' + r.status);
-    return r.text();
+  return Promise.all(M3U_PARTS.map(function(url) {
+    return fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept': '*/*' } })
+      .then(function(res) {
+        if (!res.ok) return "";
+        return res.text();
+      }).catch(function() { return ""; });
+  })).then(function(parts) {
+    var available = parts.filter(function(part) { return part.startsWith("#EXTM3U"); });
+    if (!available.length) throw new Error("M3U listesi açılamadı");
+    return available.join("\n");
   })
   .then(function(text) {
     var entries = parseM3u(text);

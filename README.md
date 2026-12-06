@@ -1,6 +1,6 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.29.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.30.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
@@ -13,7 +13,7 @@ Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 - `manifest.all-sources.json` 46 benzersiz kaynağı `enabled: true` ile listeler. Her biri doğrudan `providers/` altında tek JS dosyasıdır; kaynak depolarına göre alt klasör yoktur. Aynı oynatıcıyı kullanıp farklı katalog sunan kaynaklar ayrı kaldı. Eşlemeler ve kaldırılan dosyaların geçmişteki konumu `CANONICAL.json` içinde kayıtlıdır. `manifest.alternates.json` artık yayımlanmıyor. Bu değişiklik canlı oynatma doğrulaması değildir.
 - Tam liste çalışıyor anlamına gelmez; yalnızca 4 aday doğrulama sürecinden geçmiştir, diğerlerinin durumu bilinmiyor/doğrulanmadı.
 - `manifest.verified.json`: önceki testte akış URL'si üreten 4 sağlayıcı. `manifest.quarantine.json`: 42 kısmi veya doğrulanmamış sağlayıcı.
-- Bazı sağlayıcılar çalışma anında üçüncü taraf ham GitHub dosyalarını/yapılandırmasını çeker; paket tamamen bağımsız değildir.
+- Sağlayıcıların ortak ayarları ile hazır M3U listeleri Sinefil Sources deposundan okunur. Film, dizi ve kanal oynatma adreslerinin çalışması yayıncı sunucularına bağlıdır.
 - Gömülü kimlik bilgileri/istemci anahtarları kaldırıldı; gerekirse çağıran `globalThis.*` ile sağlar (ör. TMDB_API_KEY, YOUTUBE_API_KEY). Anahtarsız kalan sağlayıcılar tam çalışmayabilir.
 - PuhuTV, Anthology Dizi ve CinemaCity içindeki sabit üçüncü taraf anahtar/oturum bilgileri kaldırıldı. Bu bilgileri zorunlu tutan yollar kaynak döndürmeyebilir; canlı oynatma doğrulanmadı.
 - YouTube Dizi & Film 1.8.40: Sunulan HLS/DASH manifesti varsa kalite Auto, yoksa doğrudan sunulan en yüksek sesli MP4 seçilir. Yalnızca 360p sesli akış varsa sonuç 360p kalır. Seçim testleri temsili yanıtlara dayanır; Tosun Paşa'da canlı HD oynatma doğrulanmadı.
@@ -65,6 +65,12 @@ Tercih edilen Dzen sunucusu (etiket önceliği; asıl tür yönlendirme sonrası
 
 ## Kaynak ve izinler
 Özgün depo/SHA ve vendor SHA-256 değerleri `SOURCES.json` içindedir; lisanslar `LICENSES/`, izin kaydı `PERMISSIONS.md`. Kod ilgili özgün sahiplerine aittir; bu depo genel bir lisans vermez.
+
+## Sağlayıcı ayarları ve M3U kopyaları
+
+- `config.json` ortak site adreslerini içerir. Kimlik bilgileri, API anahtarları ve oturum verileri kopyalanmaz. Site adresi değiştiğinde ayarı bu dosyada güncelleyin.
+- Anthology kanal listesi ve logoları `bundle/` altında, diğer M3U kopyaları `bundle/playlists/` altında tutulur. Büyük listeler, Sinefil'in HTTP yanıt sınırına sığacak boyutlarda ve M3U kayıtlarının bütünlüğü korunarak bölünür. Bunlar katalog ve bağlantı verileridir. Video ve ses dosyaları yayıncı sunucularından gelir.
+- Liste yenilerken her parçanın ilişkili kaynak sürümünü ve SHA-256 değerini `ASSETS.json` içinde güncelleyin. Parça sayısı değişirse ilgili sağlayıcının parça adreslerini de güncelleyin.
 
 ## ÇizgiMax çizgi film kataloğu (1.0.8)
 - Arama artık sitenin tam arama sayfasından yapılır. Hızlı öneri API'si en fazla 5 sonuç ve yalnız Türkçe ad veriyordu; TMDB'nin Türkçe adı sitenin adından farklıysa ("Aslan Koruyucular" / "The Lion Guard") dizi bulunamıyordu. Tam arama sayfasındaki İngilizce/özgün ad ve yıl da karşılaştırılır.

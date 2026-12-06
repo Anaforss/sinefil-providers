@@ -22,7 +22,7 @@
   "origin_repo": "falsisdev/anthology",
   "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",
   "origin_path": "providers/M3U/Liste/canli.m3u",
-  "sha256": "efb235e540cae8580b3eea4c8c026ae3e15b81f8ed039cc697db6d8d77ac41d4",
+  "sha256": "b3dace589f1fb83184b2907700cc0051cb00d9cbb0d306e42c35637132809aea",
   "spdx": "GPL-3.0",
   "kind": "m3u-playlist-data"
  },
@@ -1105,5 +1105,195 @@
   "sha256": "908364b325327c5a78ffee2453095dd3abee1dddcbca52bbaf90c0826fee02c8",
   "spdx": "GPL-3.0",
   "kind": "logo"
+ },
+ {
+  "file": "config.json",
+  "origin_repo": "falsisdev/anthology",
+  "origin_sha": "ebed015a1cdd5118b06783977271f891da91ada1",
+  "origin_path": "config.json",
+  "sha256": "38e42303b5da167cbe2081ec767ebbbb9cb0f46643bd77835752eabe1eca2209",
+  "spdx": "GPL-3.0",
+  "kind": "sanitized-provider-config"
+ },
+ {
+  "file": "bundle/playlists/mooncrown-canli.m3u",
+  "origin_repo": "mooncrown04/nuvio",
+  "origin_sha": "12c3684dbca69b18df0875cbabf2e6695904a934",
+  "origin_path": "liste/canli.m3u",
+  "sha256": "331bc9e63aca3a1b1cfae7d3836a0ea66d3c1a18eaf25a812d3b163f9120697e",
+  "spdx": "Apache-2.0",
+  "kind": "m3u-playlist-data"
+ },
+ {
+  "file": "bundle/playlists/nuviotr-dizi.m3u",
+  "origin_repo": "mooncrown04/nuviotr",
+  "origin_sha": "8337e4636079d32c97c60b65dd5a09878e60cd31",
+  "origin_path": "providers/M3U/Liste/dizi.m3u",
+  "sha256": "a28af714ee3596268bc974e6affbae03245afa356c0c5be70ab268118c3c9a94",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data"
+ },
+ {
+  "file": "bundle/playlists/nuviotr-film.m3u",
+  "origin_repo": "mooncrown04/nuviotr",
+  "origin_sha": "8337e4636079d32c97c60b65dd5a09878e60cd31",
+  "origin_path": "providers/M3U/Liste/film.m3u",
+  "sha256": "c4a2c0f38a77d3a48caa80f7a8fe1404fc2c6b263b7a5470cf0cb023cad60e3e",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data"
+ },
+ {
+  "file": "bundle/playlists/mooncrown-birlesik-1.m3u",
+  "origin_repo": "mooncrown04/m3u",
+  "origin_sha": "1289d37516367ce2fe7997934186ac418e192587",
+  "origin_path": "birlesik.m3u",
+  "sha256": "600ecb1f81429480aed6a89eb730e9c4974149d457a51bb105ebd416112166d0",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data",
+  "permission_status": "user-reported-permission",
+  "permission_date": "2026-12-06"
+ },
+ {
+  "file": "bundle/playlists/mooncrown-birlesik-2.m3u",
+  "origin_repo": "mooncrown04/m3u",
+  "origin_sha": "1289d37516367ce2fe7997934186ac418e192587",
+  "origin_path": "birlesik.m3u",
+  "sha256": "b61ec53bff49ad9a4f87ae1f01a0a4d67c80ac8526d763118666187a4c27fe1e",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data",
+  "permission_status": "user-reported-permission",
+  "permission_date": "2026-12-06"
+ },
+ {
+  "file": "bundle/playlists/mooncrown-birlesik-3.m3u",
+  "origin_repo": "mooncrown04/m3u",
+  "origin_sha": "1289d37516367ce2fe7997934186ac418e192587",
+  "origin_path": "birlesik.m3u",
+  "sha256": "94df6dc9b81bc22520ef7e5f2429e2fc46d65746763c8507258fea9166c47606",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data",
+  "permission_status": "user-reported-permission",
+  "permission_date": "2026-12-06"
+ },
+ {
+  "file": "bundle/playlists/mooncrown-birlesik-4.m3u",
+  "origin_repo": "mooncrown04/m3u",
+  "origin_sha": "1289d37516367ce2fe7997934186ac418e192587",
+  "origin_path": "birlesik.m3u",
+  "sha256": "942c1e22b58c69511164b09061630a91ccbff1c9fdd2d78a25d831376295fd57",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data",
+  "permission_status": "user-reported-permission",
+  "permission_date": "2026-12-06"
+ },
+ {
+  "file": "bundle/playlists/mooncrown-birlesik-5.m3u",
+  "origin_repo": "mooncrown04/m3u",
+  "origin_sha": "1289d37516367ce2fe7997934186ac418e192587",
+  "origin_path": "birlesik.m3u",
+  "sha256": "46945efc8c9bd7e4002052d1ee72006c0ff1ace30cfdcb5472fcac7468ad4666",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data",
+  "permission_status": "user-reported-permission",
+  "permission_date": "2026-12-06"
+ },
+ {
+  "file": "bundle/playlists/mooncrown-birlesik-6.m3u",
+  "origin_repo": "mooncrown04/m3u",
+  "origin_sha": "1289d37516367ce2fe7997934186ac418e192587",
+  "origin_path": "birlesik.m3u",
+  "sha256": "8bcf60f6ab3c1f41e5b6777ffc3f14d8e99aa2ff9169f88ea2e88595cfe8a0a8",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data",
+  "permission_status": "user-reported-permission",
+  "permission_date": "2026-12-06"
+ },
+ {
+  "file": "bundle/playlists/mooncrown-birlesik-7.m3u",
+  "origin_repo": "mooncrown04/m3u",
+  "origin_sha": "1289d37516367ce2fe7997934186ac418e192587",
+  "origin_path": "birlesik.m3u",
+  "sha256": "d213871bc494c1fb030fae615f11b40a9fc4d577e507f3bf944039046c946449",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data",
+  "permission_status": "user-reported-permission",
+  "permission_date": "2026-12-06"
+ },
+ {
+  "file": "bundle/playlists/mooncrown-birlesik-8.m3u",
+  "origin_repo": "mooncrown04/m3u",
+  "origin_sha": "1289d37516367ce2fe7997934186ac418e192587",
+  "origin_path": "birlesik.m3u",
+  "sha256": "347306b5cbd3bc9bd8a39155906c4d717edaf2dd719d9ec106e20b7c7fe3cd70",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data",
+  "permission_status": "user-reported-permission",
+  "permission_date": "2026-12-06"
+ },
+ {
+  "file": "bundle/playlists/mooncrown-birlesik-9.m3u",
+  "origin_repo": "mooncrown04/m3u",
+  "origin_sha": "1289d37516367ce2fe7997934186ac418e192587",
+  "origin_path": "birlesik.m3u",
+  "sha256": "e8e9b4bed7ac41e7b177965de6c9fa7d81257c30a175c839b658759f16bc753d",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data",
+  "permission_status": "user-reported-permission",
+  "permission_date": "2026-12-06"
+ },
+ {
+  "file": "bundle/playlists/anthology-sinema-1.m3u",
+  "origin_repo": "mooncrown04/m3ubirlestir",
+  "origin_sha": "44179154b089f0bd1ab48982f67888c8054d9529",
+  "origin_path": "birlesik_sinema.m3u",
+  "sha256": "ad297ec48e3752a285eb0f7867f88a99cf544a4e145c3b03d2cc7ff92b30afe7",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data",
+  "permission_status": "user-reported-permission",
+  "permission_date": "2026-12-06"
+ },
+ {
+  "file": "bundle/playlists/anthology-sinema-2.m3u",
+  "origin_repo": "mooncrown04/m3ubirlestir",
+  "origin_sha": "44179154b089f0bd1ab48982f67888c8054d9529",
+  "origin_path": "birlesik_sinema.m3u",
+  "sha256": "42485e97af032b0e2b815d412991d20ede9d0d2d9fab814f6dea772610f0f38c",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data",
+  "permission_status": "user-reported-permission",
+  "permission_date": "2026-12-06"
+ },
+ {
+  "file": "bundle/playlists/anthology-sinema-3.m3u",
+  "origin_repo": "mooncrown04/m3ubirlestir",
+  "origin_sha": "44179154b089f0bd1ab48982f67888c8054d9529",
+  "origin_path": "birlesik_sinema.m3u",
+  "sha256": "8e5b69b0541268f202708bb14fee70dd7453e50dec27f6ba30efa35f12d8821e",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data",
+  "permission_status": "user-reported-permission",
+  "permission_date": "2026-12-06"
+ },
+ {
+  "file": "bundle/playlists/anthology-diziler-1.m3u",
+  "origin_repo": "mooncrown04/m3ubirlestir",
+  "origin_sha": "44179154b089f0bd1ab48982f67888c8054d9529",
+  "origin_path": "birlesik_diziler.m3u",
+  "sha256": "7c5c29b85ef121685df900f0a62fe5e6b468cafcfae49f3a2af4665e1dccad16",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data",
+  "permission_status": "user-reported-permission",
+  "permission_date": "2026-12-06"
+ },
+ {
+  "file": "bundle/playlists/anthology-diziler-2.m3u",
+  "origin_repo": "mooncrown04/m3ubirlestir",
+  "origin_sha": "44179154b089f0bd1ab48982f67888c8054d9529",
+  "origin_path": "birlesik_diziler.m3u",
+  "sha256": "a59648917f7d5eecc19e2db805b7d5c0c25f1b6774775da89ba91767ac61375a",
+  "spdx": "NONE-FOUND",
+  "kind": "m3u-playlist-data",
+  "permission_status": "user-reported-permission",
+  "permission_date": "2026-12-06"
  }
 ]

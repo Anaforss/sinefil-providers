@@ -1,0 +1,74 @@
+{
+  "urls": {
+    "live": {
+      "m3u_remote": "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/providers/M3U/Liste/canli.m3u"
+    },
+    "movies": {
+      "hdfilmdelisi": {
+        "base": "https://hdfilmdelisi1.com"
+      },
+      "hdfilmizle": {
+        "bases": [
+          "https://www.hdfilmizle.live",
+          "https://www.hdfilmizle.to",
+          "https://www.hdfilmizle.ink",
+          "https://www.hdfilmizle.vip"
+        ]
+      },
+      "kultfilmler": {
+        "base": "https://kultfilmler.net"
+      },
+      "liderfilmizle": {
+        "base": "https://liderfilmizle.vip",
+        "play_base": "https://play.liderfilm.cc"
+      },
+      "setfilmizle": {
+        "base": "https://www.setfilmizle.ltd"
+      },
+      "sinemacx": {
+        "base": "https://sinemacc.com"
+      },
+      "sinewix": {
+        "api_base": "https://ydfvfdizipanel.ru/public/api",
+        "panel_base": "https://ydfvfdizipanel.ru"
+      },
+      "vidmody": {
+        "base": "https://ha.vixolity.com"
+      }
+    },
+    "series": {
+      "ddizi": {
+        "base": "https://www.ddizi.tel"
+      },
+      "dizibak": {
+        "base": "https://dizibak.net",
+        "player": "https://player.dizibak.net"
+      },
+      "diziboxizle": {
+        "base": "https://diziboxizle.com"
+      },
+      "dizimom": {
+        "base": "https://ddizimom.biz"
+      },
+      "dizipod": {
+        "base": "https://dizipod.com"
+      },
+      "diziyou": {
+        "base": "https://diziyou.net",
+        "storage": "https://storage.diziyou.one"
+      },
+      "puhutv": {
+        "base": "https://puhutv.com"
+      },
+      "trdiziizle": {
+        "base": "https://www.trdiziizle.tv/tr2"
+      },
+      "tvdiziler": {
+        "base": "https://tvdiziler.tv"
+      },
+      "yabancidizi": {
+        "base": "https://yabancidizi.news"
+      }
+    }
+  }
+}

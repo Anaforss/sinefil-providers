@@ -126,7 +126,7 @@ var require_quality = __commonJS({
 // src/shared/config.js
 var require_config = __commonJS({
   "src/shared/config.js"(exports2, module2) {
-    var CONFIG_URL = "https://raw.githubusercontent.com/falsisdev/anthology/main/config.json";
+    var CONFIG_URL = "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/config.json";
     var CONFIG_TTL_MS = 10 * 60 * 1e3;
     var _cfg = null;
     var _cfgTime = 0;
@@ -389,8 +389,8 @@ var require_live_tv_engine = __commonJS({
     var { loadConfig, val, wrapAll } = require_config();
     var { getNowPlayingInfo } = require_epg();
     var { timeoutSignal } = require_http();
-    var DEFAULT_M3U_REMOTE = "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/M3U/Liste/canli.m3u";
-    var DEFAULT_LOGO = "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/canli/default_tv.png";
+    var DEFAULT_M3U_REMOTE = "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/providers/M3U/Liste/canli.m3u";
+    var DEFAULT_LOGO = "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/canli/default_tv.png";
     var _HEADERS = {
       "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML like Gecko) Chrome/120.0.0.0 Safari/537.36",
       "Accept": "*/*"

@@ -1,0 +1,4 @@
+# These files have byte-exact SHA-256 entries in SOURCES.json and ASSETS.json.
+/providers/*.js -text
+/bundle/**/*.m3u -text
+/config.json -text

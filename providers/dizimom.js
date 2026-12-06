@@ -87,7 +87,7 @@ var require_quality = __commonJS({
 // src/shared/config.js
 var require_config = __commonJS({
   "src/shared/config.js"(exports2, module2) {
-    var CONFIG_URL = "https://raw.githubusercontent.com/falsisdev/anthology/main/config.json";
+    var CONFIG_URL = "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/config.json";
     var CONFIG_TTL_MS = 10 * 60 * 1e3;
     var _cfg = null;
     var _cfgTime = 0;
@@ -434,7 +434,7 @@ function getCatalog(args) {
             const rawTitle = $2(el).text().trim().replace(/\s+/g, " ");
             const title = rawTitle.replace(/^Dizi\s+HD\s+(\d+\.\d+\s+)?/i, "").replace(/\s+\d{4}$/, "").trim() || slug;
             const img = $2(el).find("img").attr("src") || $2(el).find("img").attr("data-src") || "";
-            const poster = img.startsWith("http") ? img : "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/logo_1_transparent.png";
+            const poster = img.startsWith("http") ? img : "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/logo_1_transparent.png";
             metas.push({
               id: `dizimom:show:${slug}`,
               type: "tv",
@@ -461,7 +461,7 @@ function getCatalog(args) {
           const rawTitle = $(el).text().trim().replace(/\s+/g, " ");
           const title = rawTitle.replace(/^Dizi\s+HD\s+(\d+\.\d+\s+)?/i, "").replace(/\s+\d{4}$/, "").trim() || slug;
           const img = $(el).find("img").attr("src") || $(el).find("img").attr("data-src") || "";
-          const poster = img.startsWith("http") ? img : "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/logo_1_transparent.png";
+          const poster = img.startsWith("http") ? img : "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/logo_1_transparent.png";
           metas.push({
             id: `dizimom:show:${slug}`,
             type: "tv",
@@ -495,7 +495,7 @@ function getMeta(args) {
         const rawTitle = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, "").trim() : showSlug;
         const title = rawTitle.replace(/\s*izle\s*$/i, "").replace(/^Dizi\s+HD\s+(\d+\.\d+\s+)?/i, "").trim();
         const ogImg = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i);
-        const poster = ogImg ? ogImg[1] : "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/logo_1_transparent.png";
+        const poster = ogImg ? ogImg[1] : "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/logo_1_transparent.png";
         const desc = $('meta[name="description"]').attr("content") || `${title} - DiziMom Ar\u015Fivi`;
         const videos = [];
         const seen = /* @__PURE__ */ new Set();
@@ -540,7 +540,7 @@ function getMeta(args) {
         const titleMatch = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || html.match(/<title>([^<]+)<\/title>/i);
         const title = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, "").trim() : "DiziMom B\xF6l\xFCm";
         const ogImg = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i);
-        const poster = ogImg ? ogImg[1] : "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/logo_1_transparent.png";
+        const poster = ogImg ? ogImg[1] : "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/logo_1_transparent.png";
         const sMatch = epSlug.match(/sezon-(\d+)/i);
         const eMatch = epSlug.match(/bolum-(\d+)/i);
         const sNum = sMatch ? parseInt(sMatch[1]) : 1;

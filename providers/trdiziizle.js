@@ -90,7 +90,7 @@ var require_quality = __commonJS({
 // src/shared/config.js
 var require_config = __commonJS({
   "src/shared/config.js"(exports2, module2) {
-    var CONFIG_URL = "https://raw.githubusercontent.com/falsisdev/anthology/main/config.json";
+    var CONFIG_URL = "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/config.json";
     var CONFIG_TTL_MS = 10 * 60 * 1e3;
     var _cfg = null;
     var _cfgTime = 0;
@@ -840,7 +840,7 @@ function getCatalog(args) {
                 id: "tmdb:" + item.id,
                 type: "series",
                 name: item.name || item.original_name,
-                poster: item.poster_path ? "https://image.tmdb.org/t/p/w500" + item.poster_path : "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/logo_1_transparent.png"
+                poster: item.poster_path ? "https://image.tmdb.org/t/p/w500" + item.poster_path : "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/logo_1_transparent.png"
               });
               if (metas.length >= 24) break;
             }

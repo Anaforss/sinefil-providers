@@ -87,7 +87,7 @@ var require_quality = __commonJS({
 // src/shared/config.js
 var require_config = __commonJS({
   "src/shared/config.js"(exports2, module2) {
-    var CONFIG_URL = "https://raw.githubusercontent.com/falsisdev/anthology/main/config.json";
+    var CONFIG_URL = "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/config.json";
     var CONFIG_TTL_MS = 10 * 60 * 1e3;
     var _cfg = null;
     var _cfgTime = 0;
@@ -364,8 +364,8 @@ function getCatalog(args) {
           id: "yabancidizi:show:" + slug,
           type: "tv",
           name: title,
-          poster: "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/logo_1_transparent.png",
-          background: "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/logo_1_transparent.png",
+          poster: "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/logo_1_transparent.png",
+          background: "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/logo_1_transparent.png",
           genres: ["Yabanc\u0131 Dizi", "Yabanc\u0131Dizi"],
           description: title + " - Yabanc\u0131Dizi Ar\u015Fivi"
         });
@@ -390,7 +390,7 @@ function getMeta(args) {
         var titleMatch = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || html.match(/<title>([^<]+)<\/title>/i);
         var title = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, "").trim() : "Yabanc\u0131Dizi";
         var ogImg = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i);
-        var poster = ogImg ? ogImg[1] : "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/logo_1_transparent.png";
+        var poster = ogImg ? ogImg[1] : "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/logo_1_transparent.png";
         var epMatches = [...html.matchAll(/(?:dizi\/[^"'\s]*\/)?sezon-(\d+)\/bolum-(\d+)/gi)];
         var videos = [];
         var seen = /* @__PURE__ */ new Set();

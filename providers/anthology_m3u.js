@@ -84,108 +84,6 @@ var require_quality = __commonJS({
   }
 });
 
-// src/shared/config.js
-var require_config = __commonJS({
-  "src/shared/config.js"(exports2, module2) {
-    var CONFIG_URL = "https://raw.githubusercontent.com/falsisdev/anthology/main/config.json";
-    var CONFIG_TTL_MS = 10 * 60 * 1e3;
-    var _cfg = null;
-    var _cfgTime = 0;
-    function _cfgLocalRead() {
-      try {
-        if (typeof require === "undefined") return null;
-        var fs = require("fs");
-        var path = require("path");
-        if (!fs || !path || typeof fs.existsSync !== "function") return null;
-        var dir = typeof __dirname !== "undefined" ? __dirname : "";
-        var candidates = [
-          path.resolve(dir, "..", "config.json"),
-          // providers/<name>.js
-          path.resolve(dir, "..", "..", "config.json"),
-          // src/<name>/index.js
-          path.resolve(dir, "config.json")
-        ];
-        for (var i = 0; i < candidates.length; i++) {
-          if (fs.existsSync(candidates[i])) {
-            return JSON.parse(fs.readFileSync(candidates[i], "utf8"));
-          }
-        }
-      } catch (e) {
-        return null;
-      }
-      return null;
-    }
-    function _cfgFetch() {
-      return fetch(CONFIG_URL, {
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-          "Accept": "application/json"
-        }
-      }).then(function(res) {
-        if (!res || !res.ok) throw new Error("config.json " + (res && res.status));
-        if (typeof res.json === "function") return res.json();
-        return res.text().then(function(t) {
-          return JSON.parse(t);
-        });
-      });
-    }
-    function loadConfig2() {
-      var now = Date.now();
-      if (_cfg && now - _cfgTime < CONFIG_TTL_MS) return Promise.resolve(_cfg);
-      var local = _cfgLocalRead();
-      if (local && typeof local === "object") {
-        _cfg = local;
-        _cfgTime = now;
-        return Promise.resolve(_cfg);
-      }
-      return _cfgFetch().then(function(c) {
-        _cfg = c && typeof c === "object" ? c : {};
-        _cfgTime = now;
-        return _cfg;
-      }).catch(function() {
-        _cfg = null;
-        _cfgTime = now;
-        return _cfg;
-      });
-    }
-    function val2(pathStr) {
-      if (!_cfg || !pathStr) return void 0;
-      var parts = String(pathStr).split(".");
-      var cur = _cfg;
-      for (var i = 0; i < parts.length; i++) {
-        if (cur == null || typeof cur !== "object") return void 0;
-        cur = cur[parts[i]];
-      }
-      return cur;
-    }
-    function wrapAll2(obj, pre) {
-      var out = {};
-      for (var k in obj) {
-        if (Object.prototype.hasOwnProperty.call(obj, k)) {
-          if (typeof obj[k] === "function") {
-            (function(name, fn) {
-              out[name] = function() {
-                var self = this;
-                var args = arguments;
-                var chain = pre ? pre() : Promise.resolve();
-                return chain.then(function() {
-                  return fn.apply(self, args);
-                });
-              };
-            })(k, obj[k]);
-          } else {
-            out[k] = obj[k];
-          }
-        }
-      }
-      return out;
-    }
-    if (typeof module2 !== "undefined" && module2.exports) {
-      module2.exports = { loadConfig: loadConfig2, val: val2, wrapAll: wrapAll2 };
-    }
-  }
-});
-
 // src/shared/http.js
 var require_http = __commonJS({
   "src/shared/http.js"(exports2, module2) {
@@ -224,36 +122,19 @@ var require_http = __commonJS({
 
 // src/anthology_m3u/index.js
 var { sortStreamsByQuality } = require_quality();
-var { loadConfig, val, wrapAll } = require_config();
 var { timeoutSignal } = require_http();
-var _cfgReady = null;
-function cfgReady() {
-  if (!_cfgReady) {
-    _cfgReady = loadConfig().then(function() {
-      var v;
-      v = val("urls.m3u.film_base");
-      if (v) FILM_BASE_URL = v;
-      v = val("urls.m3u.dizi_base");
-      if (v) DIZI_BASE_URL = v;
-      v = val("urls.m3u.film_full");
-      if (v) FILM_FULL_URL = v;
-      v = val("urls.m3u.dizi_full");
-      if (v) DIZI_FULL_URL = v;
-    });
-  }
-  return _cfgReady;
-}
 var TMDB_API_KEY = (typeof globalThis !== "undefined" && globalThis.TMDB_API_KEY ? String(globalThis.TMDB_API_KEY) : "");
-var FILM_BASE_URL = "https://raw.githubusercontent.com/mooncrown04/m3ubirlestir/main/nuvio_parcalari/";
-var DIZI_BASE_URL = "https://raw.githubusercontent.com/mooncrown04/m3ubirlestir/main/nuvio_dizi_parcalari/";
-var FILM_FULL_URL = "https://raw.githubusercontent.com/mooncrown04/m3ubirlestir/main/birlesik_sinema.m3u";
-var DIZI_FULL_URL = "https://raw.githubusercontent.com/mooncrown04/m3ubirlestir/main/birlesik_diziler.m3u";
+var FILM_PARTS = [
+  "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/playlists/anthology-sinema-1.m3u",
+  "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/playlists/anthology-sinema-2.m3u",
+  "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/playlists/anthology-sinema-3.m3u"
+];
+var DIZI_PARTS = [
+  "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/playlists/anthology-diziler-1.m3u",
+  "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/playlists/anthology-diziler-2.m3u"
+];
 var cache = {};
 var cacheTime = {};
-function ultraClean(s) {
-  if (!s) return "";
-  return s.toString().toLowerCase().replace(/[ıİ]/g, "i").replace(/[üÜ]/g, "u").replace(/[öÖ]/g, "o").replace(/[şŞ]/g, "s").replace(/[ğĞ]/g, "g").replace(/[çÇ]/g, "c").replace(/[âÂ]/g, "a").replace(/[îÎ]/g, "i").replace(/[ûÛ]/g, "u").replace(/[^a-z0-9]/g, "").trim();
-}
 function cleanTitleTokens(s) {
   if (!s) return [];
   const junk = /* @__PURE__ */ new Set([
@@ -294,22 +175,6 @@ function cleanTitleTokens(s) {
   };
   const folded = String(s).toLowerCase().replace(/[ıİ]/g, "i").replace(/[üÜ]/g, "u").replace(/[öÖ]/g, "o").replace(/[şŞ]/g, "s").replace(/[ğĞ]/g, "g").replace(/[çÇ]/g, "c").replace(/[âÂ]/g, "a").replace(/[îÎ]/g, "i").replace(/[ûÛ]/g, "u");
   return folded.split(/[^a-z0-9]+/).map((t) => t.replace(/[^a-z0-9]/g, "")).filter((t) => t.length > 0 && !junk.has(t)).map((t) => romanMap[t] || t);
-}
-function getLetterGroups(title) {
-  const groups = /* @__PURE__ */ new Set();
-  const clean = ultraClean(title);
-  if (!clean) return ["diger"];
-  const firstChar = clean.charAt(0);
-  if (/[0-9]/.test(firstChar)) groups.add("0_9_rakam");
-  else if (/[a-z]/.test(firstChar)) groups.add(firstChar);
-  else groups.add("diger");
-  const stripped = clean.replace(/^(the|a|an|bir)/, "");
-  if (stripped && stripped.length > 0) {
-    const nextChar = stripped.charAt(0);
-    if (/[0-9]/.test(nextChar)) groups.add("0_9_rakam");
-    else if (/[a-z]/.test(nextChar)) groups.add(nextChar);
-  }
-  return Array.from(groups);
 }
 function matchesMovieTitle(m3uTitle, m3uYear, targetTitle, targetYear) {
   if (!m3uTitle || !targetTitle) return false;
@@ -410,6 +275,7 @@ function fetchM3U(url) {
       const res = yield fetch(url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: timeoutSignal(15e3) });
       if (!res.ok) return null;
       const text = yield res.text();
+      if (!text.startsWith("#EXTM3U")) return null;
       cache[url] = text;
       cacheTime[url] = now;
       return text;
@@ -524,22 +390,11 @@ function searchFilmStreams(tmdbId) {
       if (!d || !d.title && !d.original_title) return [];
       const targetImdb = d.imdb_id || (d.external_ids ? d.external_ids.imdb_id : null);
       const targetYear = (d.release_date || "").slice(0, 4);
-      const targetGroups = /* @__PURE__ */ new Set([
-        ...getLetterGroups(d.title),
-        ...getLetterGroups(d.original_title),
-        "0_9_rakam",
-        "diger"
-      ]);
       const results = [];
       const seenUrls = /* @__PURE__ */ new Set();
-      for (const grp of targetGroups) {
-        const m3uUrl = `${FILM_BASE_URL}nuvio_${grp}.m3u`;
-        const content = yield fetchM3U(m3uUrl);
+      const sections = yield Promise.all(FILM_PARTS.map(fetchM3U));
+      for (const content of sections) {
         scanFilmM3UContent(content, d, targetImdb, targetYear, seenUrls, results);
-      }
-      if (results.length === 0 && FILM_FULL_URL) {
-        const fullContent = yield fetchM3U(FILM_FULL_URL);
-        scanFilmM3UContent(fullContent, d, targetImdb, targetYear, seenUrls, results);
       }
       return results.sort((a, b) => b.score - a.score);
     } catch (e) {
@@ -609,23 +464,11 @@ function searchDiziStreams(rawId, seasonInput, episodeInput) {
       if (!d || !d.name && !d.original_name) return [];
       const sPad = finalSeason.toString().padStart(2, "0");
       const ePad = finalEpisode.toString().padStart(2, "0");
-      const targetGroups = /* @__PURE__ */ new Set([
-        ...getLetterGroups(d.name),
-        ...getLetterGroups(d.original_name),
-        "0_9_rakam",
-        "diger"
-      ]);
       const results = [];
       const seenUrls = /* @__PURE__ */ new Set();
-      for (const grp of targetGroups) {
-        const fileName = `dizi_${grp}_s${finalSeason}.m3u`;
-        const m3uUrl = `${DIZI_BASE_URL}${fileName}`;
-        const content = yield fetchM3U(m3uUrl);
+      const sections = yield Promise.all(DIZI_PARTS.map(fetchM3U));
+      for (const content of sections) {
         scanDiziM3UContent(content, d, finalSeason, finalEpisode, sPad, ePad, seenUrls, results);
-      }
-      if (results.length === 0 && DIZI_FULL_URL) {
-        const fullContent = yield fetchM3U(DIZI_FULL_URL);
-        scanDiziM3UContent(fullContent, d, finalSeason, finalEpisode, sPad, ePad, seenUrls, results);
       }
       return results;
     } catch (err) {
@@ -665,12 +508,12 @@ function getStreams(id, mediaType, season, episode) {
   });
 }
 if (typeof module !== "undefined") {
-  module.exports = wrapAll({
+  module.exports = {
     getStreams,
     searchFilmStreams,
     searchDiziStreams,
     sortStreamsByQuality
-  }, cfgReady);
+  };
 }
 if (typeof globalThis !== "undefined") {
   globalThis.getStreams = getStreams;

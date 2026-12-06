@@ -87,7 +87,7 @@ var require_quality = __commonJS({
 // src/shared/config.js
 var require_config = __commonJS({
   "src/shared/config.js"(exports2, module2) {
-    var CONFIG_URL = "https://raw.githubusercontent.com/falsisdev/anthology/main/config.json";
+    var CONFIG_URL = "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/config.json";
     var CONFIG_TTL_MS = 10 * 60 * 1e3;
     var _cfg = null;
     var _cfgTime = 0;
@@ -1058,7 +1058,7 @@ function cfgReady() {
   }
   return _cfgReady;
 }
-var M3U_URL = "https://raw.githubusercontent.com/falsisdev/anthology/main/providers/M3U/Liste/canli.m3u";
+var M3U_URL = "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/providers/M3U/Liste/canli.m3u";
 var _HEADERS = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML like Gecko) Chrome/120.0.0.0 Safari/537.36",
   "Accept": "*/*"
@@ -1113,7 +1113,7 @@ function getCatalog(args) {
         var channelName = nameMatch ? nameMatch[1].trim() : line.split(",").pop().trim();
         var rawId = tvgIdMatch && tvgIdMatch[1] ? tvgIdMatch[1].trim() : tvgNameMatch ? tvgNameMatch[1].trim() : channelName;
         var channelId = rawId.startsWith("tv:") ? rawId : "tv:" + rawId;
-        var logo = logoMatch ? logoMatch[1] : "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/canli/default_tv.png";
+        var logo = logoMatch ? logoMatch[1] : "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/canli/default_tv.png";
         var genre = groupMatch ? groupMatch[1].replace(/[^\w\sğüşıöçĞÜŞİÖÇ]/gi, "").trim() : "Ulusal";
         metas.push({
           id: channelId,
@@ -1140,7 +1140,7 @@ function getMeta(args) {
   return fetchChannels().then(function(content) {
     var lines = content.split("\n");
     var name = targetId.replace(/^tv:/, "");
-    var logo = "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/canli/default_tv.png";
+    var logo = "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/canli/default_tv.png";
     var searchKey = cleanKey(targetId.replace(/^tv:/, ""));
     var lang = "";
     for (var i = 0; i < lines.length; i++) {
@@ -1184,7 +1184,7 @@ function getMeta(args) {
         id: targetId,
         type: "tv",
         name: "Canl\u0131 Yay\u0131n",
-        poster: "https://raw.githubusercontent.com/falsisdev/anthology/main/assets/canli/default_tv.png",
+        poster: "https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/bundle/assets/canli/default_tv.png",
         videos: [{ id: targetId, title: "Yay\u0131n\u0131 Ba\u015Flat" }]
       }
     };
