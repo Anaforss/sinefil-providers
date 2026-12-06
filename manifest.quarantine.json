@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Repository (karantina)",
-  "version": "1.0.28",
+  "version": "1.0.29",
   "description": "Kararsız / kısmi / doğrulanmamış sağlayıcılar. Varsayılan içe aktarma için DEĞİL.",
   "author": "Sinefil (kaynak: falsisdev/anthology, fmustafayaman/turkish-nuvio, Wekmed/nuvio ve mooncrown04/nuviotr [kullanıcı bildirimli izin])",
   "scrapers": [
@@ -1130,7 +1130,7 @@
     },
     {
       "author": "falsisdev",
-      "version": "1.8.42",
+      "version": "1.8.43",
       "enabled": false,
       "supportsExternalPlayer": true,
       "id": "trdiziizle",

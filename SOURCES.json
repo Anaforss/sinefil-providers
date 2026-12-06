@@ -697,14 +697,13 @@
     "origin_id": "trdiziizle",
     "origin_version": "1.8.39",
     "originalSha256": "6c2f57b05119d03469c52cb7c9ff1b716267adb301cfb81534e1a2f93d81f7da",
-    "vendoredSha256": "3bbd1b7f47c37e3f013d043dbe8858983ad963c7bc39da76a138688f7148799e",
+    "vendoredSha256": "0c7b08a6b003b39291a081c4d3ac20452fcd5f228d3c503a50a373a028d688a9",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
       "client-key-removed",
       "turkish-productions-only-guard",
-      "strict-series-and-episode-matching",
-      "canonical-search-and-exact-episode-routes"
+      "strict-series-and-episode-matching"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",

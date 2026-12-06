@@ -556,22 +556,6 @@ function fetchText(url, opts, ms) {
     return yield r.text();
   });
 }
-function wpSiteUrl(value, base) {
-  try {
-    var input = String(value || "");
-    if (input.startsWith("//")) input = "https:" + input;
-    var url = new URL(input, base || BASE_URL + "/");
-    var expected = new URL(BASE_URL);
-    if ((url.protocol !== "https:" && url.protocol !== "http:") ||
-      url.hostname.replace(/^www\./, "") !== expected.hostname.replace(/^www\./, "")) return null;
-    return url;
-  } catch (_) {
-    return null;
-  }
-}
-function wpPageKey(url) {
-  return url && url.pathname.replace(/\/+$/, "");
-}
 function siteReachable() {
   return __async(this, null, function* () {
     try {
@@ -579,10 +563,6 @@ function siteReachable() {
       if (r.status !== 200) return false;
       var txt = yield r.text();
       if (!txt || txt.indexOf("window.park") !== -1 || txt.indexOf("parked") !== -1) return false;
-      var canonical = wpSiteUrl(r.url || BASE_URL + "/");
-      if (!canonical) return false;
-      BASE_URL = canonical.origin + wpPageKey(canonical);
-      HEADERS.Referer = BASE_URL + "/";
       return true;
     } catch (e) {
       return false;
@@ -648,7 +628,7 @@ function resolveOfficialYouTubeFallback(title, season, episode) {
                     name: "TrDizi\u0130zle",
                     title: "\u231C TrDizi\u0130zle \u231F | Resmi YouTube HLS (" + vTitle.slice(0, 50) + ")",
                     url: data.streamingData.hlsManifestUrl,
-                    quality: "Auto",
+                    quality: "1080p",
                     provider: "trdiziizle",
                     format: "hls",
                     isHls: true,
@@ -691,11 +671,8 @@ function resolveOfficialYouTubeFallback(title, season, episode) {
 }
 function wpSearch(term) {
   return __async(this, null, function* () {
-    var queryUrl = BASE_URL + "/?s=" + encodeURIComponent(term);
-    var response = yield fadeFetch(queryUrl, {});
-    var finalUrl = wpSiteUrl(response.url || queryUrl);
-    if (!response.ok || !finalUrl || finalUrl.searchParams.get("s") !== term) return [];
-    var html = yield response.text();
+    var q = encodeURIComponent(term);
+    var html = yield fetchText(BASE_URL + "/?s=" + q);
     if (!html) return [];
     var results = [];
     var re = /<article[\s\S]*?<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
@@ -715,68 +692,30 @@ function wpSearch(term) {
   });
 }
 function bestWPMatch(results, keywords) {
-  var names = new Set(keywords.map(cleanTitle).filter(Boolean));
-  var matches = new Map();
-  for (var item of results) {
-    var url = wpSiteUrl(item.url);
-    var title = cleanTitle(item.title).replace(/\s+(?:dizi\s+)?izle$/, "");
-    if (wpPageKey(url) && names.has(title)) matches.set(wpPageKey(url), { title: item.title, url: url.href });
-  }
-  return matches.size === 1 ? matches.values().next().value : null;
-}
-function matchingWpLink(html, showPage, linkMatches) {
-  var showUrl = wpSiteUrl(showPage);
-  var showPath = wpPageKey(showUrl);
-  if (!showPath) return null;
-  var showSlug = showPath.split("/").pop();
-  var links = new Map();
-  for (var link of html.matchAll(/<a\b[^>]*\shref=["']([^"']+)["']/gi)) {
-    var url = wpSiteUrl(decodeHtmlEntities(link[1]), showPage);
-    var path = wpPageKey(url);
-    if (!path) continue;
-    var suffix = wpShowSuffix(path, showPath, showSlug);
-    if (suffix && linkMatches(suffix)) links.set(path, url.href);
-  }
-  return links.size === 1 ? links.values().next().value : null;
-}
-function wpShowSuffix(path, showPath, showSlug) {
-  var leaf = path.split("/").pop();
-  return path.startsWith(showPath + "/") ? leaf :
-    leaf.startsWith(showSlug + "-") ? leaf.slice(showSlug.length + 1) : "";
-}
-function wpEpisodeNumbers(suffix, defaultSeason) {
-  suffix = suffix.replace(/-izle$/, "");
-  var explicit = /^(\d+)-sezon-(\d+)-bolum$/.exec(suffix) || /^sezon-(\d+)-bolum-(\d+)$/.exec(suffix);
-  if (explicit) return [Number(explicit[1]), Number(explicit[2])];
-  var episode = /^(\d+)-bolum$/.exec(suffix) || /^bolum-(\d+)$/.exec(suffix);
-  return episode && defaultSeason != null ? [defaultSeason, Number(episode[1])] : null;
-}
-function findWpSeason(html, showPage, season) {
-  return matchingWpLink(html, showPage, function(suffix) {
-    return suffix === season + "-sezon" || suffix === "sezon-" + season;
-  });
-}
-function findWpEpisode(html, showPage, season, episode, confirmedSeason) {
-  return matchingWpLink(html, showPage, function(suffix) {
-    var parts = wpEpisodeNumbers(suffix, confirmedSeason ? season : null);
-    return parts && parts[0] === season && parts[1] === episode;
-  });
-}
-function findWpEpisodeResult(results, titles, season, episode) {
-  var matches = new Map();
-  for (var item of results) {
-    var url = wpSiteUrl(item.url);
-    var path = wpPageKey(url);
-    if (!path) continue;
-    var leaf = path.split("/").pop();
-    for (var title of titles) {
-      var slug = cleanTitle(title).replace(/\s+/g, "-");
-      if (!slug || !leaf.startsWith(slug + "-") || !matchesYouTubeEpisode(item.title, title, season, episode)) continue;
-      var coords = wpEpisodeNumbers(leaf.slice(slug.length + 1), season === 1 ? 1 : null);
-      if (coords && coords[0] === season && coords[1] === episode) matches.set(path, url.href);
+  if (!results.length) return null;
+  var best = null;
+  var bestScore = -1;
+  for (var i = 0; i < results.length; i++) {
+    var name = cleanTitle(results[i].title);
+    for (var k = 0; k < keywords.length; k++) {
+      var kw = cleanTitle(keywords[k]);
+      if (!kw) continue;
+      var score = 0;
+      if (name === kw) score = 100;
+      else if (name.indexOf(kw) !== -1 || kw.indexOf(name) !== -1) score = 60 + Math.min(name.length, kw.length) / Math.max(name.length, kw.length) * 30;
+      else if (name.indexOf("dizi") !== -1) {
+        var cleaned = name.replace(/\bdizi\b/g, " ").replace(/\s+/g, " ").trim();
+        if (cleaned === kw) score = 90;
+        else if (cleaned.indexOf(kw) !== -1 || kw.indexOf(cleaned) !== -1) score = 55;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        best = results[i];
+      }
     }
   }
-  return matches.size === 1 ? matches.values().next().value : null;
+  if (bestScore >= 50) return best;
+  return null;
 }
 function extractIframes(html) {
   var out = [];
@@ -803,7 +742,7 @@ function resolveIframeStream(src) {
           url: "https://www.youtube.com/watch?v=" + ytId,
           name: "TrDizi\u0130zle",
           title: "\u231C TrDizi\u0130zle \u231F | YouTube",
-          quality: "Auto",
+          quality: "1080p",
           format: "mp4",
           isHls: false
         }];
@@ -835,7 +774,7 @@ function resolveIframeStream(src) {
           url: su,
           name: "TrDizi\u0130zle",
           title: "\u231C TrDizi\u0130zle \u231F | " + (sources[s].hls ? "HLS" : "MP4"),
-          quality: "Auto",
+          quality: "1080p",
           format: sources[s].hls ? "hls" : "mp4",
           isHls: sources[s].hls,
           headers: { "Referer": BASE_URL + "/", "User-Agent": HEADERS["User-Agent"] }
@@ -849,11 +788,7 @@ function resolveIframeStream(src) {
 }
 function episodeStreams(epUrl) {
   return __async(this, null, function* () {
-    var expected = wpSiteUrl(epUrl);
-    if (!expected) return [];
-    var response = yield fadeFetch(expected.href, {});
-    if (!response.ok || wpPageKey(wpSiteUrl(response.url || expected.href)) !== wpPageKey(expected)) return [];
-    var html = yield response.text();
+    var html = yield fetchText(epUrl);
     if (!html) return [];
     var iframes = extractIframes(html);
     var streams = [];
@@ -873,7 +808,6 @@ function getCatalog(args) {
       }
       q = String(q || "");
       if (q) {
-        if (!(yield siteReachable())) return { metas: [] };
         var res = yield wpSearch(q);
         var metas = [];
         for (var g = 0; g < res.length; g++) metas.push({ id: "trdiziizle:link:" + encodeURIComponent(res[g].url), type: "series", name: res[g].title });
@@ -925,32 +859,34 @@ function getMeta(id) {
     try {
       var raw = String(id || "");
       var url = "";
-      if (raw.indexOf("trdiziizle:link:") === 0) url = decodeURIComponent(raw.slice("trdiziizle:link:".length));
+      if (raw.indexOf("trdiziizle:link:") === 0) url = raw.slice("trdiziizle:link:".length);
       else if (raw.indexOf("trdiziizle:") === 0) url = decodeURIComponent(raw.slice("trdiziizle:".length));
       else if (raw.indexOf(":") !== -1 && raw.indexOf(":") !== -1) {
         var pr = raw.split(":");
         url = pr[pr.length - 1];
       }
-      var showUrl = wpSiteUrl(url);
-      var showPath = wpPageKey(showUrl);
-      if (!showPath) return { meta: null };
-      var showSlug = showPath.split("/").pop();
-      var response = yield fadeFetch(showUrl.href, {});
-      if (!response.ok || wpPageKey(wpSiteUrl(response.url || showUrl.href)) !== showPath) return { meta: null };
-      var html = yield response.text();
+      if (url.indexOf("http") !== 0) return { meta: null };
+      var html = yield fetchText(url);
+      if (!html) return { meta: null };
       var eps = [];
       var re = /<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
       var m, seen = {};
       while ((m = re.exec(html)) !== null) {
-        var episodeUrl = wpSiteUrl(decodeHtmlEntities(m[1]), showUrl.href);
-        var episodePath = wpPageKey(episodeUrl);
-        if (!episodePath || seen[episodePath]) continue;
-        var coords = wpEpisodeNumbers(wpShowSuffix(episodePath, showPath, showSlug), 1);
-        if (!coords || coords[0] < 1 || coords[1] < 1) continue;
+        var href = m[1];
+        if (!/bolum|episode|izle/i.test(href)) continue;
+        if (seen[href]) continue;
         var t = decodeHtmlEntities(m[2].replace(/<[^>]+>/g, " ")).trim();
         if (!t) continue;
-        seen[episodePath] = true;
-        eps.push({ id: "trdiziizle:link:" + encodeURIComponent(episodeUrl.href), type: "series", season: coords[0], episode: coords[1], name: t, title: t });
+        seen[href] = true;
+        var epsMatch = t.match(/(?:(\d+)\.\s*sezon|sezon\s*(\d+)|S(\d+))[^\d]*?(?:(\d+)\.\s*bolum|bolum\s*(\d+)|[EB](\d+))/i);
+        var season = 1, episode = eps.length + 1;
+        if (epsMatch) {
+          var sN = parseInt(epsMatch[1] || epsMatch[2] || epsMatch[3], 10);
+          if (sN) season = sN;
+          var eN = parseInt(epsMatch[4] || epsMatch[5] || epsMatch[6], 10);
+          if (eN) episode = eN;
+        }
+        eps.push({ id: "trdiziizle:link:" + href, type: "series", season, episode, name: t, title: t });
         if (eps.length >= 80) break;
       }
       if (!eps.length) return { meta: null };
@@ -980,7 +916,7 @@ function getStreams(_0) {
       if (!seasonNum && idNorm.season > 0) seasonNum = idNorm.season;
       if (!episodeNum && idNorm.episode > 0) episodeNum = idNorm.episode;
       if (raw.indexOf("trdiziizle:") === 0) {
-        var link = raw.indexOf("trdiziizle:link:") === 0 ? decodeURIComponent(raw.slice("trdiziizle:link:".length)) : decodeURIComponent(raw.slice("trdiziizle:".length));
+        var link = raw.indexOf("trdiziizle:link:") === 0 ? raw.slice("trdiziizle:link:".length) : decodeURIComponent(raw.slice("trdiziizle:".length));
         return yield episodeStreams(link);
       }
       var info;
@@ -993,42 +929,52 @@ function getStreams(_0) {
           else return [];
         }
       }
-      var season = Number(seasonNum || 1);
-      var episode = Number(episodeNum || 1);
-      if (!Number.isInteger(season) || season < 1 || !Number.isInteger(episode) || episode < 1) return [];
       if (yield siteReachable()) {
         var keywords = seriesSearchTitles(info);
-        var titles = [...new Set([info.title, info.origTitle].filter(Boolean))];
-        for (var title of titles) {
-          var results = yield wpSearch(title);
-          var exactEpisode = findWpEpisodeResult(results, titles, season, episode);
-          if (exactEpisode) {
-            var episodeResults = yield episodeStreams(exactEpisode);
-            if (episodeResults.length > 0) return episodeResults;
-          }
-          var hit = bestWPMatch(results, keywords);
-          if (!hit) continue;
-          var showResponse = yield fadeFetch(hit.url, {});
-          if (!showResponse.ok || wpPageKey(wpSiteUrl(showResponse.url || hit.url)) !== wpPageKey(wpSiteUrl(hit.url))) continue;
-          var showHtml = yield showResponse.text();
-          var target = findWpEpisode(showHtml, hit.url, season, episode, season === 1);
-          if (!target && season > 1) {
-            var seasonUrl = findWpSeason(showHtml, hit.url, season);
-            if (seasonUrl) {
-              var seasonResponse = yield fadeFetch(seasonUrl, {});
-              if (seasonResponse.ok &&
-                wpPageKey(wpSiteUrl(seasonResponse.url || seasonUrl)) === wpPageKey(wpSiteUrl(seasonUrl))) {
-                target = findWpEpisode(yield seasonResponse.text(), hit.url, season, episode, true);
+        var matches = yield wpSearch(keywords[0]);
+        var hit = bestWPMatch(matches, keywords);
+        if (hit) {
+          var list = yield fetchText(hit.url);
+          if (list) {
+            var seasonRe = /<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+            var m, seasonUrls = [];
+            while ((m = seasonRe.exec(list)) !== null) {
+              var lbl = decodeHtmlEntities(m[2].replace(/<[^>]+>/g, " ")).trim();
+              if (/[1-9]\.\s*sezon|sezon\s*[1-9]/i.test(lbl) && /bolum|izle/i.test(m[1])) seasonUrls.push({ url: m[1], label: lbl, season: parseInt((lbl.match(/[1-9]+/) || [1])[0], 10) });
+            }
+            var targetUrl = "";
+            if (seasonNum > 1) {
+              for (var s = 0; s < seasonUrls.length; s++) if (seasonUrls[s].season === parseInt(seasonNum, 10)) {
+                targetUrl = seasonUrls[s].url;
+                break;
+              }
+            }
+            if (!targetUrl) targetUrl = hit.url;
+            var seasonHtml = yield fetchText(targetUrl);
+            if (seasonHtml) {
+              var epRe = /<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+              var em, epUrls = [];
+              while ((em = epRe.exec(seasonHtml)) !== null) {
+                var lbl2 = decodeHtmlEntities(em[2].replace(/<[^>]+>/g, " ")).trim();
+                var epN = parseInt((String(lbl2).match(/(?:bolum|episode|Bölüm|^)[\s:.-]*(\d+)/i) || [])[1], 10);
+                if (isNaN(epN)) epN = parseInt((String(lbl2).match(/(\d+)\s*\.?\s*bolum/i) || [])[1], 10);
+                if (!em[1] || !epN) continue;
+                epUrls.push({ url: em[1], n: epN });
+              }
+              var targetEp = null;
+              for (var e = 0; e < epUrls.length; e++) if (epUrls[e].n === parseInt(episodeNum, 10)) {
+                targetEp = epUrls[e];
+                break;
+              }
+              if (targetEp) {
+                var wpStreams = yield episodeStreams(targetEp.url);
+                if (wpStreams && wpStreams.length > 0) return wpStreams;
               }
             }
           }
-          if (target) {
-            var wpStreams = yield episodeStreams(target);
-            if (wpStreams.length > 0) return wpStreams;
-          }
         }
       }
-      var ytStreams = yield resolveOfficialYouTubeFallback(info.title || info.origTitle, season, episode);
+      var ytStreams = yield resolveOfficialYouTubeFallback(info.title || info.origTitle, seasonNum || 1, episodeNum || 1);
       if (ytStreams && ytStreams.length > 0) return ytStreams;
       return [];
     } catch (e2) {
