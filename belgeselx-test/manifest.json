@@ -1,6 +1,6 @@
 {
   "name": "BelgeselX Sinefil Denemesi",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "BigBullApp BelgeselX sağlayıcısının tek kaynaklı Sinefil denemesi.",
   "author": "BigBullApp",
   "scrapers": [
@@ -8,10 +8,10 @@
       "id": "belgeselx",
       "name": "BelgeselX",
       "description": "Türkçe belgesel dizileri.",
-      "version": "1.0.34",
+      "version": "1.0.35",
       "author": "bigbull",
       "supportedTypes": ["tv"],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/5485c230d828cc8258b9a1d1c9abdcff0d7a1a70/nuvio/providers/belgeselx.js",
+      "filename": "belgeselx.js",
       "enabled": true,
       "formats": ["mp4"],
       "contentLanguage": ["tr"]
