@@ -1,22 +1,21 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.30",
+  "version": "1.0.31",
   "description": "Sinefil tam kaynak kataloğu: 46 sağlayıcı; ana listeden geçici olarak çıkarılan 7 kaynak burada korunur.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
     {
       "id": "filmmakinesi-wekmed",
       "name": "FilmMakinesi",
-      "description": "FilmMakinesi.to uzerinden Turkce dublajli ve altyazili filmler.",
-      "version": "1.0.1",
+      "description": "FilmMakinesi.to üzerinden Türkçe dublajlı ve altyazılı filmler. Site uygulama isteklerini reddedebilir.",
+      "version": "1.0.2",
       "author": "patr0n",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/filmmakinesi.js",
       "enabled": true,
-      "logo": "https://www.google.com/s2/favicons?domain=filmmakinesi.film&sz=%size%",
+      "logo": "https://www.google.com/s2/favicons?domain=filmmakinesi.to&sz=%size%",
       "contentLanguage": [
         "tr"
       ],

@@ -1,6 +1,6 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.30.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.31.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
@@ -12,6 +12,7 @@ Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 - Varsayılan `manifest.json` 39 sağlayıcı içerir. ÇizgiVeDizi, PuhuTV ve FullHDFilmizlesene kod düzeltmelerinin ardından ana kataloğa eklendi. Bu üç kaynağın canlı oynatması henüz doğrulanmadı. FilmMakinesi, CinemaCity, SezonlukDizi, SineWix, RecTV, NetMirror ve YouTube Dizi & Film tam katalogda korunuyor. Animeye özel kaynaklar geri eklenmedi. Lanettirr servisi gerekmez. Dizibal ve TMDB ile eşleştirme yapan diğer sağlayıcılar için TMDB API anahtarı gerekir.
 - `manifest.all-sources.json` 46 benzersiz kaynağı `enabled: true` ile listeler. Her biri doğrudan `providers/` altında tek JS dosyasıdır; kaynak depolarına göre alt klasör yoktur. Aynı oynatıcıyı kullanıp farklı katalog sunan kaynaklar ayrı kaldı. Eşlemeler ve kaldırılan dosyaların geçmişteki konumu `CANONICAL.json` içinde kayıtlıdır. `manifest.alternates.json` artık yayımlanmıyor. Bu değişiklik canlı oynatma doğrulaması değildir.
 - Tam liste çalışıyor anlamına gelmez; yalnızca 4 aday doğrulama sürecinden geçmiştir, diğerlerinin durumu bilinmiyor/doğrulanmadı.
+- FilmMakinesi 1.0.2 yalnızca film kaynağı olarak tam katalogda listelenir. 7 Aralık 2026 denemesinde site, ana sayfa ve arama isteklerine HTTP 403 ile yanıt verdi ve tarayıcıdan giriş istedi. Uygulama içi oynatma doğrulanmadı.
 - `manifest.verified.json`: önceki testte akış URL'si üreten 4 sağlayıcı. `manifest.quarantine.json`: 42 kısmi veya doğrulanmamış sağlayıcı.
 - Sağlayıcıların ortak ayarları ile hazır M3U listeleri Sinefil Sources deposundan okunur. Film, dizi ve kanal oynatma adreslerinin çalışması yayıncı sunucularına bağlıdır.
 - Gömülü kimlik bilgileri/istemci anahtarları kaldırıldı; gerekirse çağıran `globalThis.*` ile sağlar (ör. TMDB_API_KEY, YOUTUBE_API_KEY). Anahtarsız kalan sağlayıcılar tam çalışmayabilir.

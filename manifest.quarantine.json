@@ -1,22 +1,21 @@
 {
   "name": "Sinefil Repository (karantina)",
-  "version": "1.0.30",
+  "version": "1.0.31",
   "description": "Kararsız / kısmi / doğrulanmamış sağlayıcılar. Varsayılan içe aktarma için DEĞİL.",
   "author": "Sinefil (kaynak: falsisdev/anthology, fmustafayaman/turkish-nuvio, Wekmed/nuvio ve mooncrown04/nuviotr [kullanıcı bildirimli izin])",
   "scrapers": [
     {
       "id": "filmmakinesi-wekmed",
       "name": "FilmMakinesi (wekmed)",
-      "description": "FilmMakinesi.to uzerinden Turkce dublajli ve altyazili filmler.",
-      "version": "1.0.1",
+      "description": "FilmMakinesi.to üzerinden Türkçe dublajlı ve altyazılı filmler. Site uygulama isteklerini reddedebilir.",
+      "version": "1.0.2",
       "author": "patr0n",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/filmmakinesi.js",
       "enabled": false,
-      "logo": "https://www.google.com/s2/favicons?domain=filmmakinesi.film&sz=%size%",
+      "logo": "https://www.google.com/s2/favicons?domain=filmmakinesi.to&sz=%size%",
       "contentLanguage": [
         "tr"
       ],

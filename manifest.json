@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.30",
+  "version": "1.0.31",
   "description": "Sinefil kaynak paketi: 39 aktif sağlayıcı. Geçici olarak çıkarılan 7 sağlayıcı tam katalogda saklanıyor.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
