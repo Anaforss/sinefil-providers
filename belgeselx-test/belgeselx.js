@@ -307,15 +307,21 @@ if(!probeIdx.length)return[];var tasks=[];for(var ti=0;ti<probeIdx.length;ti++){
 return Promise.all(tasks).then(function(expanded){var merged=[];for(var ei=0;ei<expanded.length;ei++){var arr=expanded[ei]||[];for(var ej=0;ej<arr.length;ej++)merged.push(arr[ej]);}
 return finalize(merged);});}).catch(function(){return[];});}catch(e){return Promise.resolve([]);}};return typeof __withReqLock===_x(76)?__withReqLock(exec):exec();};
 
-// TMDB groups the 2020 series under Cosmos season two. BelgeselX lists
-// the same episodes separately as season one of Cosmos Yeni Dunyalar.
+// TMDB groups the two Cosmos series under one ID. BelgeselX lists each
+// under its own slug and numbers both series as season one.
 (function () {
+    const cosmosIds = ["58474", "tmdb:58474", "tt2395695"];
     const upstreamGetStreams = module.exports.getStreams;
     module.exports.getStreams = function (id, mediaType, season, episode) {
         const isSeries = mediaType === "tv" || mediaType === "series";
-        const cosmosIds = ["58474", "tmdb:58474", "tt2395695"];
-        if (isSeries && Number(season) === 2 && cosmosIds.includes(String(id))) {
-            return upstreamGetStreams("tt11170862", mediaType, 1, episode);
+        if (isSeries && cosmosIds.includes(String(id))) {
+            if (Number(season) === 1) {
+                const firstSeries = "__alt__:" + encodeURIComponent("Cosmos Bir Uzay Serüveni");
+                return upstreamGetStreams(firstSeries, mediaType, 1, episode);
+            }
+            if (Number(season) === 2) {
+                return upstreamGetStreams("tt11170862", mediaType, 1, episode);
+            }
         }
         return upstreamGetStreams(id, mediaType, season, episode);
     };
