@@ -118,31 +118,7 @@ test('DDizi reads the result title and only opens the matching series and explic
   assert.deepEqual(opened, ['/diziler/dark/', '/izle/dark-2-sezon-1-bolum/']);
 });
 
-test('TvDiziler does not fall back to episode one when season two cannot be verified', async () => {
-  let includeCorrect = false;
-  const opened = [];
-  const context = load('tvdiziler', async input => {
-    const url = new URL(input);
-    if (url.hostname === 'raw.githubusercontent.com') return new Response('', { status: 404 });
-    return new Response('<a href="dark-1-bolum">1. Bölüm</a>' +
-      '<a href="dark-matter-2-sezon-1-bolum">2. Sezon 1. Bölüm</a>' +
-      (includeCorrect ? '<a href="dark-2-sezon-1-bolum">2. Sezon 1. Bölüm</a>' : ''));
-  });
-  context.resolveTmdbInfo = async () => ({ title: 'Dark', origTitle: 'Dark', seasons: [] });
-  context.searchTvDiziler = async () => [{ slug: 'dark', title: 'Dark' }];
-  context.resolveOfficialYouTubeFallback = async () => [];
-  context.extractStreamsFromEpisodePage = async url => {
-    opened.push(new URL(url).pathname);
-    return [{ url: 'https://media.example/correct.mp4' }];
-  };
-  assert.equal((await context.module.exports.getStreams('70523', 'tv', 2, 1)).length, 0);
-  assert.deepEqual(opened, []);
-  includeCorrect = true;
-  assert.equal((await context.module.exports.getStreams('70523', 'tv', 2, 1)).length, 1);
-  assert.deepEqual(opened, ['/dark-2-sezon-1-bolum']);
-});
-
-for (const provider of ['ddizi', 'tvdiziler', 'trdiziizle']) {
+for (const provider of ['ddizi', 'trdiziizle']) {
   test(`${provider} requires the right YouTube episode and selects the highest supplied muxed MP4`, async () => {
     const opened = [];
     const context = load(provider, async (input, options) => {

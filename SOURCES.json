@@ -537,28 +537,6 @@
     "permissionDate": null
   },
   {
-    "file": "providers/tvdiziler.js",
-    "origin_repo": "falsisdev/anthology",
-    "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",
-    "origin_path": "providers/tvdiziler.js",
-    "origin_id": "tvdiziler",
-    "origin_version": "1.8.39",
-    "originalSha256": "a71faf7f1c2f6c31d82691ad94bb94f21d88bd76c9e7cae4d291540fef9d4120",
-    "vendoredSha256": "d782215adb0ef72225007cfc132b1e3d5b0fcc10718bcf39b5ef1ee180ecbd6b",
-    "modified": true,
-    "modifications": [
-      "tmdb-key-removed",
-      "client-key-removed",
-      "turkish-productions-only-guard",
-      "strict-series-and-episode-matching",
-      "sinefil-hosted-runtime-assets"
-    ],
-    "spdx": "GPL-3.0",
-    "license_note": "LICENSE file is GPL-3.0 (unfilled template); package.json and README badge say MIT. Treated as GPL-3.0 (stricter, compatible with Sinefil GPL).",
-    "permissionBasis": "published-licence",
-    "permissionDate": null
-  },
-  {
     "file": "providers/setfilmizle.js",
     "origin_repo": "falsisdev/anthology",
     "origin_sha": "7cefd7a0605921144e0d3819adec1d41b283491a",

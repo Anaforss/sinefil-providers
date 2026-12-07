@@ -1111,7 +1111,7 @@
   "origin_repo": "falsisdev/anthology",
   "origin_sha": "ebed015a1cdd5118b06783977271f891da91ada1",
   "origin_path": "config.json",
-  "sha256": "38e42303b5da167cbe2081ec767ebbbb9cb0f46643bd77835752eabe1eca2209",
+  "sha256": "fc9aeeffe169335b81a324332deb7ab49ea2b25144393f9f7f540a59a0dcfab1",
   "spdx": "GPL-3.0",
   "kind": "sanitized-provider-config"
  },

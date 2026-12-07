@@ -1,9 +1,10 @@
 {
   "manifestVersion": "1.0.25",
   "before": 60,
-  "after": 47,
+  "after": 46,
   "removed": 14,
   "addedAfterDeduplication": ["hdfilmcehennemi2"],
+  "removedAfterDeduplication": ["tvdiziler"],
   "groups": [
     {
       "group": "jetfilmizle",

@@ -27,9 +27,11 @@ class T(unittest.TestCase):
             self.assertIn(g["keptId"], ids)
             for r in g["removedIds"]: self.assertNotIn(r, ids)
         added = set(self.c.get("addedAfterDeduplication", []))
+        retired = set(self.c.get("removedAfterDeduplication", []))
         self.assertTrue(added <= ids)
+        self.assertFalse(retired & ids)
         self.assertEqual(self.c["after"], len(self.s))
-        self.assertEqual(self.c["before"] + len(added) - self.c["after"], sum(len(g["removedIds"]) for g in self.c["groups"]))
+        self.assertEqual(self.c["before"] + len(added) - len(retired) - self.c["after"], sum(len(g["removedIds"]) for g in self.c["groups"]))
     def test_provider_tree_contains_only_flat_canonical_scripts(self):
         provider_dir = Path(R) / "providers"
         actual = {f.relative_to(R).as_posix() for f in provider_dir.iterdir()}
@@ -59,12 +61,12 @@ class T(unittest.TestCase):
     def test_main_manifest_lists_every_provider_except_temporarily_held_sources(self):
         self.assertTrue(all(x["enabled"] is True for x in self.main))
         full = {x["id"]: x for x in self.s}
-        self.assertEqual(len(full), 47)
+        self.assertEqual(len(full), 46)
         held = {"filmmakinesi-wekmed", "cinemacity-mooncrown",
                 "sezonlukdizi-wekmed", "sinewix",
                 "rec-mooncrown", "netmirror-mooncrown", "youtube_dizifilm"}
         self.assertTrue(held <= full.keys())
-        self.assertEqual(len(self.main), 40)
+        self.assertEqual(len(self.main), 39)
         self.assertEqual({x["id"] for x in self.main}, full.keys() - held)
         self.assertEqual(full["cizgimax-wekmed"]["version"], "1.0.8")
         for x in self.main: self.assertEqual(x, full[x["id"]])
