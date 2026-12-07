@@ -1,9 +1,29 @@
 {
   "name": "Sinefil Repository",
-  "version": "1.0.18",
+  "version": "1.0.19",
   "description": "Yalnızca gerçek uygulama QuickJS çalışma zamanında sayısal TMDB girdisiyle hls/mp4 URL döndüren sağlayıcılar (URL biçimi doğrulaması; oynatma tam doğrulanmadı).",
-  "author": "Sinefil (kaynak: falsisdev/anthology, fmustafayaman/turkish-nuvio, Wekmed/nuvio ve mooncrown04/nuviotr [kullanıcı bildirimli izin])",
+  "author": "Sinefil (kaynak: falsisdev/anthology, fmustafayaman/turkish-nuvio, Wekmed/nuvio ve mooncrown04/nuviotr [kullanıcı bildirimli izin], BigBullApp [MIT])",
   "scrapers": [
+    {
+      "id": "hdfilmcehennemi2",
+      "name": "HDFilmCehennemi2",
+      "description": "HDFilmCehennemi2.biz üzerinden Türkçe dublajlı ve altyazılı film ve diziler.",
+      "version": "1.0.28",
+      "author": "bigbull",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/hdfilmcehennemi2.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/icons/hdfilmcehennemi2.png",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
     {
       "id": "sinemacx",
       "name": "SinemaCX",

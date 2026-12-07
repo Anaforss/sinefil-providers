@@ -1,5 +1,22 @@
 [
   {
+    "file": "providers/hdfilmcehennemi2.js",
+    "origin_repo": "F0Rextasy/bigbullapp-cs",
+    "origin_sha": "5485c230d828cc8258b9a1d1c9abdcff0d7a1a70",
+    "origin_path": "nuvio/providers/hdfilmcehennemi2.js",
+    "origin_id": "hdfilmcehennemi2",
+    "origin_version": "1.0.27",
+    "originalSha256": "43a88cd24e9fda9a3df6082c7312c6fed889368d4b69899c1e1e54ea7a573393",
+    "vendoredSha256": "75ab9bb08189a143d4b8bf5151926d3403c118b7caa3d37688ddcdb6345d4441",
+    "modified": true,
+    "modifications": [
+      "follow exact episode links published by the matched series page",
+      "use the current source name in the generic title filter"
+    ],
+    "spdx": "MIT",
+    "license_note": "See LICENSES/bigbullapp-cs.LICENSE"
+  },
+  {
     "file": "providers/filmmakinesi.js",
     "origin_repo": "Wekmed/nuvio",
     "origin_sha": "c48881cb0b6ce191af3eba4163f2f8016ae3531d",

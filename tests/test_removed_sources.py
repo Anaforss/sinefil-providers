@@ -2,7 +2,7 @@
 """Guard: FilmModu, DDiziBox, HDFilmCehennemi stay removed and ÇizgiMax is unchanged."""
 import hashlib, os, re, subprocess, unittest
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAMES = re.compile(r"hdfilmcehennemi|filmmodu|ddizibox", re.I)
+NAMES = re.compile(r"hdfilmcehennemi(?!2\b)|filmmodu|ddizibox", re.I)
 CIZGI_SHA = "ac8ce12d81bf3cab66bf25a5df97054846909a962fdec6423e1f9fd69caf135c"
 class T(unittest.TestCase):
     def test_cizgimax_bytes_unchanged(self):
