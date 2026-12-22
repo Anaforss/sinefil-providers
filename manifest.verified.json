@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Repository",
-  "version": "1.0.34",
+  "version": "1.0.35",
   "description": "QuickJS çalışma zamanı denetimlerinde akış üreten veya akış erişimi doğrulanan 12 sağlayıcı. Tam oynatma ayrıca doğrulanmadı.",
   "author": "Sinefil (kaynak: falsisdev/anthology, fmustafayaman/turkish-nuvio, Wekmed/nuvio ve mooncrown04/nuviotr [kullanıcı bildirimli izin], BigBullApp [MIT])",
   "scrapers": [
@@ -226,7 +226,7 @@
       "id": "tv2",
       "name": "TV2",
       "description": "TV2 dizi ve film arşivi.",
-      "version": "1.0.26",
+      "version": "1.0.27",
       "author": "bigbull",
       "supportedTypes": [
         "tv",

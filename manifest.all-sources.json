@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.34",
+  "version": "1.0.35",
   "description": "Sinefil tam kaynak kataloğu: 52 sağlayıcı; ana listede olmayan 43 kaynak burada korunur.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
@@ -1525,7 +1525,7 @@
       "id": "tv2",
       "name": "TV2",
       "description": "TV2 dizi ve film arşivi.",
-      "version": "1.0.26",
+      "version": "1.0.27",
       "author": "bigbull",
       "supportedTypes": [
         "tv",

@@ -1,13 +1,17 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.34.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.35.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 
 `https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/manifest.json`
 
-## Güncel ana liste (1.0.34)
+## TV2 bölüm araması (1.0.35)
+
+TV2 1.0.27, aramada doğrudan dizi kartı çıkmadığında aynı adlı bölüm kartından dizi arşivine ulaşır. Bölüm listesi tarih sırasına göre sayfalanır ve yalnızca istenen bölüm bağlantısı seçilir. İkinci ve sonraki sezonlar toplam bölüm numarasıyla eşleştirilir. Sihirli Annem, Yalan Dünya, Arka Sokaklar ve Yaprak Dökümü için sekiz canlı kaynak erişimi senaryosu doğrulandı.
+
+## Güncel ana liste (1.0.35)
 
 Ana manifest 9 sağlayıcı içerir: Vidmody, DiziLife, Dizibal, ATV, TV2, SelcukFlix, StarTV, HDFilmCehennemi2 ve TurkceCizgi. Animeye özel sağlayıcılar seçilmedi. ATV, TV2 ve StarTV kanalın dizi arşivlerini arar. TurkceCizgi Türkçe çizgi film arşividir.
 

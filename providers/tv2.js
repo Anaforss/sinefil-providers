@@ -7,7 +7,7 @@ function fold(v){return String(v||_x(8))
 .replace(/[\u00e7\u00c7]/g,_x(12)).replace(/[\u00f6\u00d6]/g,_x(13)).replace(/[\u00fc\u00dc]/g,_x(14))
 .toLowerCase().replace(/[^a-z0-9]+/g,_x(7)).trim();}
 function sameTitle(have,want){if(typeof __yearConflict===_x(15)&&__yearConflict(have,want))return false;var h=fold(have),w=fold(want);return!!w&&(h===w||__tailOk(h,w));}
-function titleOf(id,mediaType){if(/^__alt__:/.test(String(id)))return Promise.resolve(decodeURIComponent(String(id).slice(8)));var kind=mediaType===_x(16)?_x(17):_x(18);return text(_x(19)+kind+_x(20)+id+_x(21))
+function titleOf(id,mediaType){if(/^__alt__:/.test(String(id)))return Promise.resolve(decodeURIComponent(String(id).slice(8).split("|")[0]));var kind=mediaType===_x(16)?_x(17):_x(18);return text(_x(19)+kind+_x(20)+id+_x(21))
 .then(function(body){return String(((JSON.parse(body)||{}).meta||{}).name||_x(8)).trim();})
 .catch(function(){return _x(8);});}
 function abs(base,href){if(!href)return null;if(/^https?:/i.test(href))return href;var origin=/^(https?:\/\/[^/]+)/.exec(base);if(href.charAt(0)===_x(20))return origin?origin[1]+href:href;return base.replace(/[^/]*$/,_x(8))+href;}
@@ -19,15 +19,138 @@ var bestByQ={};for(var j=0;j<raw.length;j++){var v=raw[j],qk=v.quality||_x(29);i
 var out=[],ks=Object.keys(bestByQ);for(var k=0;k<ks.length;k++)out.push(bestByQ[ks[k]]);out.sort(function(a,b){return((parseInt(b.quality,10)||0)-(parseInt(a.quality,10)||0))||((b.bandwidth||0)-(a.bandwidth||0));});return out;}
 function findCardUrl(pages,wantTitle,wantMovie){var progRe=/<div[^>]*class="[^"]*program-card[^"]*"[^>]*>[\s\S]*?<a[^>]*href="([^"]+)"[^>]*>[\s\S]*?<div[^>]*class="detail-title"[^>]*>([^<]+)<\/div>/gi;var thumbRe=/<a\b([^>]+)>([\s\S]*?)<\/a>/gi;var pathRe=wantMovie?new RegExp(_x(32)):new RegExp(_x(33));var m,u,t;for(var i=0;i<pages.length;i++){var html=pages[i]||_x(8);progRe.lastIndex=0;while((m=progRe.exec(html))!==null){u=abs(BASE+_x(20),m[1]);if(u&&pathRe.test(u)&&sameTitle(m[2],wantTitle))return u;}
 thumbRe.lastIndex=0;while((m=thumbRe.exec(html))!==null){if(!/class="[^"]*thumbnail/i.test(m[1]))continue;u=abs(BASE+_x(20),first(/href="([^"]+)"/,m[1]));t=first(/alt="([^"]+)"/,m[2])||first(/class="title"[^>]*>([^<]+)</,m[2])||_x(8);if(u&&pathRe.test(u)&&sameTitle(t,wantTitle))return u;}}
-return _x(8);}
-function matchEpInHtml(html,wantEp){var re=/<a\b([^>]+)>([\s\S]*?)<\/a>/gi,m;while((m=re.exec(html))!==null){if(!/class="[^"]*thumbnail/i.test(m[1]))continue;var href=abs(BASE+_x(20),first(/href="([^"]+)"/,m[1]));if(!href)continue;var alt=first(/alt="([^"]+)"/,m[2])||_x(8);var num=parseInt(first(/-(\d+)-bolum/,href)||first(/(\d+)\.\s*B\u00f6l\u00fcm/i,alt),10);if(num===wantEp)return href;}
-return _x(8);}
+return wantMovie ? _x(8) : tv2FindSeriesFromEpisodes(pages, wantTitle);}
+// TV2 search can return episode cards without the parent series card.
+function tv2FindSeriesFromEpisodes(pages, wantTitle) {
+    for (var html of pages) {
+        var cards = tv2EpisodeCards(html);
+        for (var card of cards) {
+            if (fold(card.title) === fold(wantTitle)) return card.listUrl;
+        }
+    }
+    return '';
+}
+
+function tv2EpisodeCards(html, listUrl) {
+    var cards = [];
+    var seen = {};
+    var re = /<a\b([^>]+)>([\s\S]*?)<\/a>/gi;
+    var match;
+    while ((match = re.exec(String(html || ''))) !== null) {
+        if (!/class="[^"]*thumbnail/i.test(match[1])) continue;
+        var href = abs(BASE + '/', first(/href="([^"]+)"/, match[1]));
+        if (!href || seen[href]) continue;
+        var path = /^(https:\/\/www\.tv2\.com\.tr\/diziler\/(?:guncel|arsiv)\/[^/]+\/bolumler)\/[^/?#]+-(\d+)-bolum\/?(?:[?#].*)?$/i.exec(href);
+        if (!path || (listUrl && path[1] !== listUrl)) continue;
+        var label = first(/alt="([^"]+)"/, match[2]) || first(/class="title"[^>]*>([^<]+)</, match[2]) || '';
+        var title = label.replace(/\s+\d+\.\s*Bölüm\s*$/i, '').replace(/&amp;/g, '&');
+        if ((!title || title === label) && !listUrl) continue;
+        seen[href] = true;
+        cards.push({ url: href, listUrl: path[1], number: Number(path[2]), title: title });
+    }
+    return cards;
+}
+
+function matchEpInHtml(html, wantEp, listUrl) {
+    var cards = tv2EpisodeCards(html, listUrl);
+    var hit = cards.find(function(card) { return card.number === wantEp; });
+    return hit ? hit.url : '';
+}
+
+function tv2FindEpisode(cardUrl, wantEp) {
+    return text(cardUrl, BASE + '/').then(async function(cardHtml) {
+        var listUrl = /\/bolumler$/.test(cardUrl) ? cardUrl : abs(BASE + '/', first(/href="([^"]*\/bolumler)"/, cardHtml));
+        var cardPath = /^(https:\/\/www\.tv2\.com\.tr\/diziler\/(?:guncel|arsiv)\/)([^/]+)(?:\/bolumler)?$/.exec(cardUrl);
+        var listPath = /^(https:\/\/www\.tv2\.com\.tr\/diziler\/(?:guncel|arsiv)\/)([^/]+)\/bolumler$/.exec(listUrl || '');
+        if (!cardPath || !listPath || cardPath[2] !== listPath[2]) return '';
+
+        var hit = matchEpInHtml(cardHtml, wantEp, listUrl);
+        if (hit) return hit;
+
+        // The default archive order can be random. The site's ascending date option is stable.
+        var ascending = listUrl + '?orderby=StartDate%20asc&page=';
+        var firstPage = await text(ascending + '1', cardUrl).catch(function() { return ''; });
+        var cards = tv2EpisodeCards(firstPage, listUrl);
+        hit = matchEpInHtml(firstPage, wantEp, listUrl);
+        if (hit) return hit;
+        if (!cards.length) return '';
+
+        var pages = Array.from(firstPage.matchAll(/[?&]page=(\d+)/g), function(m) { return Number(m[1]); });
+        var last = pages.length ? Math.max.apply(null, pages) : 1;
+        var low = 2, high = last;
+        var estimated = Math.ceil(wantEp / cards.length);
+        var page = Math.max(low, Math.min(high, estimated));
+
+        while (low <= high && page >= 2) {
+            var html = await text(ascending + page, listUrl).catch(function() { return ''; });
+            cards = tv2EpisodeCards(html, listUrl);
+            hit = matchEpInHtml(html, wantEp, listUrl);
+            if (hit) return hit;
+            if (!cards.length) return '';
+            var numbers = cards.map(function(card) { return card.number; });
+            if (wantEp < Math.min.apply(null, numbers)) high = page - 1;
+            else if (wantEp > Math.max.apply(null, numbers)) low = page + 1;
+            else return ''; // The page contains a gap; never substitute another episode.
+            page = Math.floor((low + high) / 2);
+        }
+        return '';
+    });
+}
+
+async function tv2AbsoluteEpisode(season, episode) {
+    var wantedSeason = Number(season) || 1;
+    var wantedEpisode = Number(episode) || 1;
+    if (wantedSeason === 1) return wantedEpisode;
+    if (__wantAbsEp > 0) return __wantAbsEp;
+
+    var tmdb = String(__tmdbId || '');
+    var key = typeof TMDB_API_KEY === 'string' ? TMDB_API_KEY : '';
+    if (/^\d+$/.test(tmdb) && key) {
+        var show = await fetch('https://api.themoviedb.org/3/tv/' + tmdb + '?api_key=' + encodeURIComponent(key))
+            .then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; });
+        var seasons = show && Array.isArray(show.seasons) ? show.seasons : [];
+        var total = wantedEpisode;
+        for (var i = 1; i < wantedSeason; i++) {
+            var prior = seasons.find(function(s) { return s.season_number === i; });
+            if (!prior || !(prior.episode_count > 0)) { total = 0; break; }
+            total += prior.episode_count;
+        }
+        var current = seasons.find(function(s) { return s.season_number === wantedSeason; });
+        if (total && current && current.episode_count >= wantedEpisode) return total;
+    }
+
+    // Cinemeta's episode data is also public. Require a complete contiguous prefix.
+    var imdb = String(__wantImdb || '');
+    if (!/^tt\d+$/.test(imdb)) return 0;
+    var metadata = await fetch('https://v3-cinemeta.strem.io/meta/series/' + imdb + '.json')
+        .then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; });
+    var videos = metadata && metadata.meta && Array.isArray(metadata.meta.videos) ? metadata.meta.videos : [];
+    var total = wantedEpisode;
+    for (var i = 1; i <= wantedSeason; i++) {
+        var numbers = Array.from(new Set(videos.filter(function(v) { return Number(v.season) === i; })
+            .map(function(v) { return Number(v.episode); }).filter(function(n) { return n > 0; })))
+            .sort(function(a,b) { return a-b; });
+        var limit = i < wantedSeason ? numbers.length : wantedEpisode;
+        if (!limit || numbers.length < limit || numbers.slice(0, limit).some(function(n, index) { return n !== index + 1; })) return 0;
+        if (i < wantedSeason) total += limit;
+    }
+    return total;
+}
+
 function getStreams(id,mediaType,season,episode){var wantMovie=mediaType===_x(18);var wantEp=parseInt(episode,10)||1;var pageUrl=_x(8);return titleOf(id,mediaType)
 .then(function(title){if(!title)return _x(8);var urls=wantMovie
 ?[BASE+_x(34),BASE+_x(35),BASE+_x(36)+encodeURIComponent(title)]
 :[BASE+_x(37),BASE+_x(36)+encodeURIComponent(title)];return Promise.all(urls.map(function(u){return text(u).catch(function(){return _x(8);});}))
 .then(function(pages){return findCardUrl(pages,title,wantMovie);});})
-.then(function(cardUrl){if(!cardUrl)return _x(8);if(wantMovie)return cardUrl;return text(cardUrl,BASE+_x(20)).then(function(sHtml){var listUrl=abs(BASE+_x(20),first(/href="([^"]*\/bolumler[^"]*)"/,sHtml));if(!listUrl)return _x(8);return text(listUrl,cardUrl).then(function(bHtml){var hit=matchEpInHtml(bHtml,wantEp);if(hit)return hit;var pages=[],re=/[?&]page=(\d+)/g,m;while((m=re.exec(bHtml))!==null)pages.push(parseInt(m[1],10));var lastPage=pages.length?Math.max.apply(null,pages):1;if(lastPage<=1)return _x(8);var tries=wantEp<=24?[lastPage,2]:[2,lastPage];var chain=Promise.resolve(_x(8));tries.slice(0,2).forEach(function(p){if(p<=1||p>lastPage)return;chain=chain.then(function(res){return res||text(listUrl+_x(38)+p,listUrl).then(function(ph){return matchEpInHtml(ph,wantEp);}).catch(function(){return _x(8);});});});return chain;});});})
+
+.then(async function(cardUrl){
+    if(!cardUrl)return '';
+    if(wantMovie)return cardUrl;
+    var absolute=await tv2AbsoluteEpisode(season, episode);
+    if(!absolute)return '';
+    if((Number(season)||1)>1)__wantAbsEp=absolute;
+    return tv2FindEpisode(cardUrl, absolute);
+})
 .then(function(epUrl){if(!epUrl)return _x(8);pageUrl=epUrl;return text(epUrl,BASE+_x(20)).catch(function(){return _x(8);});})
 .then(function(epHtml){var vid=first(/id="video-element"[^>]*data-id="([^"]+)"/,epHtml)||first(/data-id="([^"]+)"[^>]*id="video-element"/,epHtml);if(!vid)return[];return text(BASE+_x(39)+encodeURIComponent(vid),pageUrl).then(function(body){var link=((JSON.parse(body)||{}).Media||{}).Link||{};var service=String(link.ServiceUrl||_x(8)).replace(/\/+$/,_x(8));var tokens=String(link.SecurePath||_x(8)).split(/\s+/);var path=_x(8);for(var i=0;i<tokens.length;i++)if(tokens[i].indexOf(_x(40))!==-1){path=tokens[i];break;}
 if(!path)return[];var master=/^https?:/i.test(path)?path:service+_x(20)+path.replace(/^\/+/,_x(8));var headers={[_x(2)]:UA,Referer:pageUrl};return text(master,pageUrl).catch(function(){return _x(8);}).then(function(pl){var vars=parseVariants(master,pl);if(!vars.length){return[{name:_x(41),title:_x(42),url:master,quality:_x(29),headers:headers,subtitles:[]}];}

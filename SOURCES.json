@@ -949,10 +949,13 @@
     "origin_id": "tv2",
     "origin_version": "1.0.26",
     "originalSha256": "e1418670936114b3b366cc97e5c9b8968e7c9251f1a11fb5c4b6e3eca8613c9d",
-    "vendoredSha256": "224a7b5a2623a4e3f050feaa1d3e3eab77d6ddda1faa04186bcaea660ab8fa5c",
+    "vendoredSha256": "afb7106d8a07b7f94211dda706c0ab2d090ab3b5ee38d89b78e8133a0da99af0",
     "modified": true,
     "modifications": [
-      "remove a retired source brand token from the generic title-noise filter"
+      "remove a retired source brand token from the generic title-noise filter",
+      "recognize series from exact episode search cards",
+      "use stable ascending archive pagination and exact episode links",
+      "resolve season-relative episode numbers to absolute numbering using metadata"
     ],
     "spdx": "MIT",
     "license_note": "See LICENSES/bigbullapp-cs.LICENSE"
