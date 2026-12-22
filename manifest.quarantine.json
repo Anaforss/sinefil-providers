@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Repository (karantina)",
-  "version": "1.0.33",
+  "version": "1.0.34",
   "description": "Kararsız / kısmi / doğrulanmamış sağlayıcılar. Varsayılan içe aktarma için DEĞİL.",
   "author": "Sinefil (kaynak: falsisdev/anthology, fmustafayaman/turkish-nuvio, Wekmed/nuvio ve mooncrown04/nuviotr [kullanıcı bildirimli izin])",
   "scrapers": [
@@ -26,7 +26,7 @@
     },
     {
       "id": "filmmakinesi-wekmed",
-      "name": "FilmMakinesi (wekmed)",
+      "name": "FilmMakinesi",
       "description": "FilmMakinesi.to uzerinden Turkce dublajli ve altyazili filmler.",
       "version": "1.0.1",
       "author": "patr0n",
@@ -35,7 +35,7 @@
         "tv"
       ],
       "filename": "providers/filmmakinesi.js",
-      "enabled": false,
+      "enabled": true,
       "logo": "https://www.google.com/s2/favicons?domain=filmmakinesi.film&sz=%size%",
       "contentLanguage": [
         "tr"
@@ -50,7 +50,7 @@
     },
     {
       "id": "filmekseni-wekmed",
-      "name": "Film Ekseni (wekmed)",
+      "name": "Film Ekseni",
       "description": "Türkçe film ve diziler - filmekseni.pro",
       "version": "1.1.0",
       "author": "",
@@ -59,7 +59,7 @@
         "tv"
       ],
       "filename": "providers/filmekseni.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "mp4",
         "m3u8"
@@ -71,7 +71,7 @@
     },
     {
       "id": "m3u_provider-wekmed",
-      "name": "M3U Birleşik (wekmed)",
+      "name": "M3U Birleşik",
       "description": "birlesik.m3u dosyasından TMDB eşleştirmeli stream. Vidmody, m3u8 ve direkt linkler desteklenir.",
       "version": "1.0.1",
       "author": "Wekmed",
@@ -79,7 +79,7 @@
         "movie"
       ],
       "filename": "providers/m3u_provider.js",
-      "enabled": false,
+      "enabled": true,
       "contentLanguage": [
         "tr"
       ],
@@ -88,7 +88,7 @@
     },
     {
       "id": "jetfilmizle-wekmed",
-      "name": "JetFilmizle (wekmed)",
+      "name": "JetFilmizle",
       "description": "Türkçe dublaj full HD filmler. jetfilmizle.net üzerinden Pixeldrain mp4 stream sağlar.",
       "version": "1.0.2",
       "author": "port: @keyiflerolsun / nuvio: Wekmed",
@@ -96,7 +96,7 @@
         "movie"
       ],
       "filename": "providers/jetfilmizle.js",
-      "enabled": false,
+      "enabled": true,
       "logo": "https://jetfilmizle.net/public/icons/apple-touch-icon.png",
       "contentLanguage": [
         "tr"
@@ -106,7 +106,7 @@
     },
     {
       "id": "webteizle-wekmed",
-      "name": "WebteIzle (wekmed)",
+      "name": "WebteIzle",
       "description": "Türkçe dublaj ve altyazılı filmler ve diziler. webteizle3.xyz üzerinden VidMoly/Sibnet/FileMoon/Dzen stream sağlar.",
       "version": "1.0.1",
       "author": "port: @kerimmkirac / nuvio: Wekmed",
@@ -115,7 +115,7 @@
         "tv"
       ],
       "filename": "providers/webteizle.js",
-      "enabled": false,
+      "enabled": true,
       "logo": "https://webteizle3.xyz/images/logo.png",
       "contentLanguage": [
         "tr"
@@ -125,7 +125,7 @@
     },
     {
       "id": "sezonlukdizi-wekmed",
-      "name": "SezonlukDizi (wekmed)",
+      "name": "SezonlukDizi",
       "description": "Türkçe dublaj ve altyazılı diziler. sezonlukdizi8.com üzerinden VidMoly/Sibnet stream sağlar.",
       "version": "1.0.0",
       "author": "port: @keyiflerolsun / nuvio: Wekmed",
@@ -133,7 +133,7 @@
         "tv"
       ],
       "filename": "providers/sezonlukdizi.js",
-      "enabled": false,
+      "enabled": true,
       "contentLanguage": [
         "tr"
       ],
@@ -142,15 +142,15 @@
     },
     {
       "id": "cizgimax-wekmed",
-      "name": "CizgiMax (wekmed)",
-      "description": "Türkçe çizgi film ve animasyon dizileri. cizgimax.online üzerinden 500+ içerikle full HD stream sağlar.",
+      "name": "CizgiMax",
+      "description": "CizgiMax.online üzerinden çizgi film ve anime bölümleri.",
       "version": "1.0.8",
       "author": "port: @keyiflerolsun / nuvio: Wekmed",
       "supportedTypes": [
         "tv"
       ],
       "filename": "providers/cizgimax.js",
-      "enabled": false,
+      "enabled": true,
       "logo": "https://www.google.com/s2/favicons?domain=cizgimax.online&sz=64",
       "contentLanguage": [
         "tr"
@@ -160,7 +160,7 @@
     },
     {
       "id": "cizgivedizi-wekmed",
-      "name": "ÇizgiVeDizi (wekmed)",
+      "name": "ÇizgiVeDizi",
       "description": "Çizgi ve Dizi kataloğu; oynatma kaynağın oynatıcısına bağlı.",
       "version": "1.1.2",
       "author": "Wekmed",
@@ -169,33 +169,13 @@
         "movie"
       ],
       "filename": "providers/cizgivedizi.js",
-      "enabled": false,
+      "enabled": true,
       "logo": "https://www.google.com/s2/favicons?domain=cizgivedizi.net&sz=64",
       "contentLanguage": [
         "tr"
       ],
       "limited": false,
       "disabledPlatforms": []
-    },
-    {
-      "id": "dizilife-wekmed",
-      "name": "DiziLife (wekmed)",
-      "description": "Türk dizi ve filmler — Türkçe & İngilizce ses + altyazı",
-      "version": "1.0.1",
-      "author": "Wekmed",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/dizilife.js",
-      "enabled": false,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=dizi62.life&sz=128",
-      "contentLanguage": [
-        "tr"
-      ]
     },
     {
       "id": "anthology_m3u",
@@ -209,7 +189,7 @@
         "series"
       ],
       "filename": "providers/anthology_m3u.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "hls",
         "m3u8",
@@ -233,7 +213,7 @@
         "series"
       ],
       "filename": "providers/liderfilmizle.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "hls",
         "m3u8"
@@ -285,7 +265,7 @@
         "series"
       ],
       "filename": "providers/youtube_dizifilm.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "hls",
         "m3u8",
@@ -337,7 +317,7 @@
         "tv"
       ],
       "filename": "providers/sinewix.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "mp4",
         "mkv"
@@ -388,7 +368,7 @@
         "tv"
       ],
       "filename": "providers/dizibak.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "mp4",
         "hls",
@@ -459,7 +439,7 @@
         "stream"
       ],
       "filename": "providers/anthology_live_m3u.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "mp4",
         "mkv",
@@ -482,7 +462,7 @@
         "tv"
       ],
       "filename": "providers/diziyou.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "hls",
         "m3u8"
@@ -504,7 +484,7 @@
         "movie"
       ],
       "filename": "providers/dizipod.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "hls",
         "m3u8"
@@ -538,7 +518,7 @@
         "tv"
       ],
       "filename": "providers/diziboxizle.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "mp4",
         "hls",
@@ -579,7 +559,7 @@
         "channel"
       ],
       "filename": "providers/anthology_spor.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "hls",
         "m3u8"
@@ -623,7 +603,7 @@
         "channel"
       ],
       "filename": "providers/anthology_haber.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "hls",
         "m3u8"
@@ -667,7 +647,7 @@
         "channel"
       ],
       "filename": "providers/anthology_ulusal.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "hls",
         "m3u8"
@@ -711,7 +691,7 @@
         "tv"
       ],
       "filename": "providers/ddizi.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "mp4",
         "hls",
@@ -752,7 +732,7 @@
         "tv"
       ],
       "filename": "providers/dizimom.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "hls",
         "m3u8"
@@ -782,29 +762,6 @@
       "supportsExternalPlayer": true
     },
     {
-      "id": "vidmody",
-      "name": "Vidmody",
-      "description": "Doğrudan çoklu dil ve altyazı destekli HLS film ve dizi akış sağlayıcısı (1080p).",
-      "version": "1.8.40",
-      "author": "falsisdev",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/vidmody.js",
-      "enabled": false,
-      "formats": [
-        "hls",
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=vidmody.com&sz=128",
-      "contentLanguage": [
-        "tr",
-        "en"
-      ],
-      "supportsExternalPlayer": true
-    },
-    {
       "id": "yabancidizi",
       "name": "YabancıDizi",
       "description": "YabancıDizi arşivi üzerinden Türkçe Dublaj ve Altyazılı VidMoly 1080p master HLS akışları.",
@@ -815,7 +772,7 @@
         "tv"
       ],
       "filename": "providers/yabancidizi.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "hls",
         "m3u8"
@@ -838,7 +795,7 @@
         "tv"
       ],
       "filename": "providers/kultfilmler.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "hls",
         "m3u8"
@@ -878,7 +835,7 @@
         "tv"
       ],
       "filename": "providers/hdfilmdelisi.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "hls",
         "m3u8"
@@ -918,7 +875,7 @@
         "channel"
       ],
       "filename": "providers/anthology_belgesel_cocuk.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "hls",
         "m3u8"
@@ -962,7 +919,7 @@
         "channel"
       ],
       "filename": "providers/anthology_muzik.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "hls",
         "m3u8"
@@ -1006,7 +963,7 @@
         "channel"
       ],
       "filename": "providers/anthology_sinema.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "hls",
         "m3u8"
@@ -1042,7 +999,7 @@
     {
       "author": "falsisdev",
       "version": "1.8.43",
-      "enabled": false,
+      "enabled": true,
       "supportsExternalPlayer": true,
       "id": "anthology_diziler",
       "name": "Anthology Dizi",
@@ -1076,7 +1033,7 @@
     {
       "author": "falsisdev",
       "version": "1.8.43",
-      "enabled": false,
+      "enabled": true,
       "supportsExternalPlayer": true,
       "id": "puhutv",
       "name": "PuhuTV",
@@ -1110,7 +1067,7 @@
     {
       "author": "falsisdev",
       "version": "1.8.44",
-      "enabled": false,
+      "enabled": true,
       "supportsExternalPlayer": true,
       "id": "trdiziizle",
       "name": "TR Dizi İzle",
@@ -1151,7 +1108,7 @@
         "movie"
       ],
       "filename": "providers/fullhdfilm.js",
-      "enabled": false,
+      "enabled": true,
       "logo": "https://www.fullhdfilmizlesene.now/favicon.ico",
       "contentLanguage": [
         "tr"
@@ -1175,7 +1132,7 @@
         "tv"
       ],
       "filename": "providers/dizifilm.js",
-      "enabled": false,
+      "enabled": true,
       "logo": "https://dizifilmizle.to/favicon.ico",
       "contentLanguage": [
         "tr"
@@ -1190,7 +1147,7 @@
     },
     {
       "id": "m3u-mooncrown",
-      "name": "M3u (mooncrown)",
+      "name": "M3u",
       "description": "M3u Film, Dizi İzleme ",
       "version": "1.0.1",
       "author": "MoOnCrOwN",
@@ -1199,7 +1156,7 @@
         "tv"
       ],
       "filename": "providers/m3u.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "mp4",
         "mkv",
@@ -1213,7 +1170,7 @@
     },
     {
       "id": "m3u.mooncrown.addon-mooncrown",
-      "name": "MoOnCrOwN M3U (mooncrown)",
+      "name": "MoOnCrOwN M3U",
       "description": "Otomatik M3U Katalog ve Yayın Eklentisi",
       "logo": "https://play-lh.googleusercontent.com/brwGNmr7IjA_MKk_TTPs0va10hdKE_bD_a1lnKoiMuCayW98EHpRv55edA6aEoJlmwfX=w240-h480",
       "version": "1.0.2",
@@ -1251,7 +1208,7 @@
         "stream"
       ],
       "filename": "providers/mooncrown_live_m3u.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "mp4",
         "mkv",
@@ -1264,7 +1221,7 @@
     },
     {
       "id": "netmirror-mooncrown",
-      "name": "NetMirror (mooncrown)",
+      "name": "NetMirror",
       "description": "Streaming links from netmirror. Automatically disabled on iOS due to compatibility issues.",
       "version": "1.0.2",
       "author": "Nuvio Team",
@@ -1273,7 +1230,7 @@
         "tv"
       ],
       "filename": "providers/netmirror.js",
-      "enabled": false,
+      "enabled": true,
       "logo": "https://net22.cc/favicon.ico",
       "contentLanguage": [
         "en"
@@ -1285,7 +1242,7 @@
     },
     {
       "id": "rec-mooncrown",
-      "name": "Rec (mooncrown)",
+      "name": "Rec",
       "description": "En yeni dizileri güvenli ve hızlı şekilde sunar.",
       "version": "1.0.4",
       "author": "MoOnCrOwN",
@@ -1294,7 +1251,7 @@
         "tv"
       ],
       "filename": "providers/rec.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "m3u8"
       ],
@@ -1305,7 +1262,7 @@
     },
     {
       "id": "altiyuzaltmisaltifilm-mooncrown",
-      "name": "AltiYuzAltmisAltiFilm (mooncrown)",
+      "name": "AltiYuzAltmisAltiFilm",
       "description": "Türkçe Dublaj ve Altyazılı Film izle",
       "version": "1",
       "author": "MoOnCrOwN",
@@ -1313,7 +1270,7 @@
         "movie"
       ],
       "filename": "providers/altiyuzaltmisaltifilm.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "m3u8"
       ],
@@ -1324,7 +1281,7 @@
     },
     {
       "id": "cinemacity-mooncrown",
-      "name": "CinemaCity (mooncrown)",
+      "name": "CinemaCity",
       "description": "Multi Language Provider",
       "version": "1.0.1",
       "author": "Nuvio Team",
@@ -1333,7 +1290,7 @@
         "tv"
       ],
       "filename": "providers/cinemacity.js",
-      "enabled": false,
+      "enabled": true,
       "formats": [
         "mp4",
         "m3u8"

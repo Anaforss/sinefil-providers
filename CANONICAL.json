@@ -1,10 +1,20 @@
 {
-  "manifestVersion": "1.0.25",
+  "manifestVersion": "1.0.34",
   "before": 60,
-  "after": 47,
+  "after": 52,
   "removed": 14,
-  "addedAfterDeduplication": ["hdfilmcehennemi2", "hdfilmcehennemi"],
-  "removedAfterDeduplication": ["tvdiziler"],
+  "addedAfterDeduplication": [
+    "hdfilmcehennemi2",
+    "hdfilmcehennemi",
+    "atv",
+    "tv2",
+    "selcukflix",
+    "startv",
+    "turkcecizgi"
+  ],
+  "removedAfterDeduplication": [
+    "tvdiziler"
+  ],
   "groups": [
     {
       "group": "jetfilmizle",

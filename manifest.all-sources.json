@@ -1,7 +1,7 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.33",
-  "description": "Sinefil tam kaynak kataloğu: 47 sağlayıcı; ana listeden çıkarılan 41 kaynak burada korunur.",
+  "version": "1.0.34",
+  "description": "Sinefil tam kaynak kataloğu: 52 sağlayıcı; ana listede olmayan 43 kaynak burada korunur.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
     {
@@ -1498,6 +1498,106 @@
         "en",
         "hi",
         "ar",
+        "tr"
+      ]
+    },
+    {
+      "id": "atv",
+      "name": "ATV",
+      "description": "Güncel ve klasik ATV dizileri.",
+      "version": "1.0.26",
+      "author": "bigbull",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/atv.js",
+      "enabled": true,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "tv2",
+      "name": "TV2",
+      "description": "TV2 dizi ve film arşivi.",
+      "version": "1.0.26",
+      "author": "bigbull",
+      "supportedTypes": [
+        "tv",
+        "movie"
+      ],
+      "filename": "providers/tv2.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "selcukflix",
+      "name": "SelcukFlix",
+      "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi.",
+      "version": "1.1.42",
+      "author": "bigbull",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/selcukflix.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "startv",
+      "name": "StarTV",
+      "description": "Star TV dizi ve program arşivi.",
+      "version": "1.0.27",
+      "author": "bigbull",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/startv.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "turkcecizgi",
+      "name": "TurkceCizgi",
+      "description": "Türkçe dublajlı çizgi film ve çizgi dizi arşivi.",
+      "version": "1.0.26",
+      "author": "bigbull",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/turkcecizgi.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "contentLanguage": [
         "tr"
       ]
     }

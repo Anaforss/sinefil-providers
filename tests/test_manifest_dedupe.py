@@ -61,9 +61,9 @@ class T(unittest.TestCase):
     def test_main_manifest_is_the_minimal_set_and_full_catalog_keeps_the_rest(self):
         self.assertTrue(all(x["enabled"] is True for x in self.main))
         full = {x["id"]: x for x in self.s}
-        self.assertEqual(len(full), 47)
+        self.assertEqual(len(full), 52)
         self.assertEqual([x["id"] for x in self.main],
-                         ["vidmody", "dizilife-wekmed", "dizibal", "hdfilmcehennemi", "dizipod", "cizgimax-wekmed"])
+                         ["vidmody", "dizilife-wekmed", "dizibal", "atv", "tv2", "selcukflix", "startv", "hdfilmcehennemi2", "turkcecizgi"])
         self.assertEqual(full["cizgimax-wekmed"]["version"], "1.0.8")
         for x in self.main: self.assertEqual(x, full[x["id"]])
         self.assertEqual(J("manifest.json")["version"], J("manifest.all-sources.json")["version"])

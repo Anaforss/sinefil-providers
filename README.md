@@ -1,14 +1,26 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.33.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.34.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 
 `https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/manifest.json`
 
-## Daraltılmış ana liste (1.0.33, 2026-12-22)
-Varsayılan `manifest.json` 6 sağlayıcı içerir: Vidmody, DiziLife, Dizibal, HDFilmCehennemi, DiziPod ve ÇizgiMax. Diğer 41 sağlayıcı silinmedi; `manifest.all-sources.json` içinde duruyor.
+## Güncel ana liste (1.0.34)
+
+Ana manifest 9 sağlayıcı içerir: Vidmody, DiziLife, Dizibal, ATV, TV2, SelcukFlix, StarTV, HDFilmCehennemi2 ve TurkceCizgi. Animeye özel sağlayıcılar seçilmedi. ATV, TV2 ve StarTV kanalın dizi arşivlerini arar. TurkceCizgi Türkçe çizgi film arşividir.
+
+WebView destekli HDFilmCehennemi v1.0.3 kendi manifest kimliğiyle çalışır ve ayrıca şu adres üzerinden kurulmalıdır:
+
+`https://raw.githubusercontent.com/anaforss/sinefil-hdfilmcehennemi/main/manifest.json`
+
+Sinefil ve BigBull kataloglarında toplam 195 sağlayıcı incelendi. 501 ilk tarama ve 686 ayrıntılı doğrulama senaryosu planlandı. 23 ayrıntılı deneme hız sınırı nedeniyle atlandı. Beş yeni BigBull sağlayıcısı gerçek QuickJS çalışma zamanında erişilebilir medya kaynağı verdi. Kaynak erişimi ve tam oynatma ayrı doğrulamalardır.
+
+Beş yeni sağlayıcının MIT lisansı ve tam kaynak SHA-256 değerleri `SOURCES.json` ile `LICENSES/bigbullapp-cs.LICENSE` içinde korunur. 52 sağlayıcının tamamı `manifest.all-sources.json` içinde yer alır.
+
+## Önceki daraltılmış ana liste (1.0.33, 2026-12-22)
+Bu sürümde varsayılan `manifest.json` 6 sağlayıcı içeriyordu: Vidmody, DiziLife, Dizibal, HDFilmCehennemi, DiziPod ve ÇizgiMax. Diğer 41 sağlayıcı tam katalogda korunmuştu.
 
 Seçim ölçüme dayanır: 96 yapım (46 film, 50 dizi; 29'u yerli) denendi, akış listesinin ve ilk video parçasının açıldığı kontrol edildi. Bu, uygulama içi oynatma kabulü değildir.
 - Vidmody 69, DiziLife 65, Dizibal 58, DiziPod 36 yapımda akış verdi. Dördü birlikte 86 yapımı karşılar; denenen bütün sağlayıcıların toplamı 87'dir (fark: Arka Sokaklar, yalnızca Anthology Dizi).
@@ -21,9 +33,9 @@ Seçim ölçüme dayanır: 96 yapım (46 film, 50 dizi; 29'u yerli) denendi, ak�
 ## Dürüst durum
 - Dizi araması bazı sağlayıcılarda benzer addaki ilk sonucu veya başka sezondaki aynı bölüm numarasını seçebiliyordu. 1.0.27, bu yollarda ad, sezon ve bölüm eşleşmesini sıkılaştırır. YouTube yedekleri bölüm başlığını karşılaştırır ve sunulan en yüksek sesli MP4 kalitesini seçer.
 - FilmMakinesi, CinemaCity, SezonlukDizi, SineWix, RecTV, NetMirror ve YouTube Dizi & Film tam katalogda korunuyor. TvDiziler kaldırıldı. Animeye özel kaynaklar geri eklenmedi. Lanettirr servisi gerekmez. TMDB ile eşleştirme yapan sağlayıcılar için TMDB API anahtarı gerekir.
-- `manifest.all-sources.json` 47 benzersiz kaynağı `enabled: true` ile listeler. Her biri doğrudan `providers/` altında tek JS dosyasıdır; kaynak depolarına göre alt klasör yoktur. Aynı oynatıcıyı kullanıp farklı katalog sunan kaynaklar ayrı kaldı. Eşlemeler ve kaldırılan dosyaların geçmişteki konumu `CANONICAL.json` içinde kayıtlıdır. `manifest.alternates.json` artık yayımlanmıyor. Bu değişiklik canlı oynatma doğrulaması değildir.
-- Tam liste çalışıyor anlamına gelmez; yalnızca 5 aday doğrulama sürecinden geçmiştir, diğerlerinin durumu bilinmiyor/doğrulanmadı.
-- `manifest.verified.json`: testlerde akış URL'si üreten 5 sağlayıcı. `manifest.quarantine.json`: 42 kısmi veya doğrulanmamış sağlayıcı.
+- `manifest.all-sources.json` 52 benzersiz kaynağı `enabled: true` ile listeler. Her biri doğrudan `providers/` altında tek JS dosyasıdır; kaynak depolarına göre alt klasör yoktur. Aynı oynatıcıyı kullanıp farklı katalog sunan kaynaklar ayrı kaldı. Eşlemeler ve kaldırılan dosyaların geçmişteki konumu `CANONICAL.json` içinde kayıtlıdır. `manifest.alternates.json` artık yayımlanmıyor. Bu değişiklik canlı oynatma doğrulaması değildir.
+- Doğrulama durumu sağlayıcıya ve denenen başlığa göre değişir.
+- `manifest.verified.json`: testlerde akış üreten veya erişimi doğrulanan 12 sağlayıcı. `manifest.quarantine.json`: 40 kısmi veya doğrulanmamış sağlayıcı.
 - HDFilmCehennemi2 1.0.28, hdfilmcehennemi2.biz üzerinden film ve dizilere erişir. Farklı sezonlarda doğru bölüm sayfasını bulur. Oynatıcı verisi olmayan sayfalarda kaynak dönmez.
 - Sağlayıcıların ortak ayarları ile hazır M3U listeleri Sinefil Sources deposundan okunur. Film, dizi ve kanal oynatma adreslerinin çalışması yayıncı sunucularına bağlıdır.
 - Gömülü kimlik bilgileri/istemci anahtarları kaldırıldı; gerekirse çağıran `globalThis.*` ile sağlar (ör. TMDB_API_KEY, YOUTUBE_API_KEY). Anahtarsız kalan sağlayıcılar tam çalışmayabilir.

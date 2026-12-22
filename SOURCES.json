@@ -924,5 +924,85 @@
     "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",
     "permissionBasis": "user-reported-permission",
     "permissionDate": "2026-11-15"
+  },
+  {
+    "file": "providers/atv.js",
+    "origin_repo": "F0Rextasy/bigbullapp-cs",
+    "origin_sha": "98ac10e20d855e9c994b67ff8edfb622f83b18f8",
+    "origin_path": "nuvio/providers/atv.js",
+    "origin_id": "atv",
+    "origin_version": "1.0.26",
+    "originalSha256": "06195567a34a6e95e7998550ca01885fbb52b28a20b9b9cb40738d5bbfd5faf4",
+    "vendoredSha256": "a0e0dc46aad54d3d0becfba4a186d2d80dfd30589be7d11b485b8aef4fbc4221",
+    "modified": true,
+    "modifications": [
+      "remove a retired source brand token from the generic title-noise filter"
+    ],
+    "spdx": "MIT",
+    "license_note": "See LICENSES/bigbullapp-cs.LICENSE"
+  },
+  {
+    "file": "providers/tv2.js",
+    "origin_repo": "F0Rextasy/bigbullapp-cs",
+    "origin_sha": "98ac10e20d855e9c994b67ff8edfb622f83b18f8",
+    "origin_path": "nuvio/providers/tv2.js",
+    "origin_id": "tv2",
+    "origin_version": "1.0.26",
+    "originalSha256": "e1418670936114b3b366cc97e5c9b8968e7c9251f1a11fb5c4b6e3eca8613c9d",
+    "vendoredSha256": "224a7b5a2623a4e3f050feaa1d3e3eab77d6ddda1faa04186bcaea660ab8fa5c",
+    "modified": true,
+    "modifications": [
+      "remove a retired source brand token from the generic title-noise filter"
+    ],
+    "spdx": "MIT",
+    "license_note": "See LICENSES/bigbullapp-cs.LICENSE"
+  },
+  {
+    "file": "providers/selcukflix.js",
+    "origin_repo": "F0Rextasy/bigbullapp-cs",
+    "origin_sha": "98ac10e20d855e9c994b67ff8edfb622f83b18f8",
+    "origin_path": "nuvio/providers/selcukflix.js",
+    "origin_id": "selcukflix",
+    "origin_version": "1.1.42",
+    "originalSha256": "95cb30d808cfbeea5ba4c51d188b14cacb3f1b0cfe2cf7a18f168b65dad3bc01",
+    "vendoredSha256": "7fb1a4c4f22be0eff2fa03b12f16c7b49152504ab6bdf464ed6b3ac23fba2e62",
+    "modified": true,
+    "modifications": [
+      "remove a retired source brand token from the generic title-noise filter"
+    ],
+    "spdx": "MIT",
+    "license_note": "See LICENSES/bigbullapp-cs.LICENSE"
+  },
+  {
+    "file": "providers/startv.js",
+    "origin_repo": "F0Rextasy/bigbullapp-cs",
+    "origin_sha": "98ac10e20d855e9c994b67ff8edfb622f83b18f8",
+    "origin_path": "nuvio/providers/startv.js",
+    "origin_id": "startv",
+    "origin_version": "1.0.27",
+    "originalSha256": "35cb0510e139c685db99e106a97a02c88b4a3313951cc46d1ca231c612fcdd0c",
+    "vendoredSha256": "142f40fcde625680bed4600edae82f8faba8bd49ca22f0c2df43c46dc14e9855",
+    "modified": true,
+    "modifications": [
+      "remove a retired source brand token from the generic title-noise filter"
+    ],
+    "spdx": "MIT",
+    "license_note": "See LICENSES/bigbullapp-cs.LICENSE"
+  },
+  {
+    "file": "providers/turkcecizgi.js",
+    "origin_repo": "F0Rextasy/bigbullapp-cs",
+    "origin_sha": "98ac10e20d855e9c994b67ff8edfb622f83b18f8",
+    "origin_path": "nuvio/providers/turkcecizgi.js",
+    "origin_id": "turkcecizgi",
+    "origin_version": "1.0.26",
+    "originalSha256": "4ffc8b2f8a214629007c5f4113016e8de6d7864d06988f001fc2ece66ae74077",
+    "vendoredSha256": "b929b50fa27e423c63dc9a16c9ff005c52a814c8f5dea993507925c94488905a",
+    "modified": true,
+    "modifications": [
+      "remove a retired source brand token from the generic title-noise filter"
+    ],
+    "spdx": "MIT",
+    "license_note": "See LICENSES/bigbullapp-cs.LICENSE"
   }
 ]
