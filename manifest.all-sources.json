@@ -1,9 +1,29 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.32",
-  "description": "Sinefil tam kaynak kataloğu: 46 sağlayıcı; ana listeden geçici olarak çıkarılan 7 kaynak burada korunur.",
+  "version": "1.0.33",
+  "description": "Sinefil tam kaynak kataloğu: 47 sağlayıcı; ana listeden çıkarılan 41 kaynak burada korunur.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
+    {
+      "id": "hdfilmcehennemi",
+      "name": "HDFilmCehennemi",
+      "description": "HDFilmCehennemi.is üzerinden Türkçe dublajlı ve altyazılı film ve diziler. Site bot doğrulaması isterse boş döner.",
+      "version": "1.0.3",
+      "author": "enXov / Batuhan4 (Sinefil uyarlaması)",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/hdfilmcehennemi.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "tr"
+      ]
+    },
     {
       "id": "hdfilmcehennemi2",
       "name": "HDFilmCehennemi2",
@@ -181,7 +201,7 @@
       "id": "dizilife-wekmed",
       "name": "DiziLife",
       "description": "Türk dizi ve filmler — Türkçe & İngilizce ses + altyazı",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Wekmed",
       "supportedTypes": [
         "movie",

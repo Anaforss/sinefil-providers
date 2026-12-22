@@ -1,5 +1,22 @@
 [
   {
+    "file": "providers/hdfilmcehennemi.js",
+    "origin_repo": "Batuhan4/hdfilmcehennemi-stremio",
+    "origin_sha": "c8cb041dba63b472c86e2f842bd0a68d06ac9d79",
+    "origin_path": "scraper.js",
+    "origin_id": "hdfilmcehennemi",
+    "origin_version": "1.0.3",
+    "originalSha256": "b7afca7bf78c1b3a7c5523ce9f6a20369b22fd2a0e63bb0932aa627b9394ebb7",
+    "vendoredSha256": "91cfa5eebdbb702a9d1ba52ecbbd8444ddec5294117b5c4b4f25e57cef0e21b8",
+    "modified": true,
+    "modifications": [
+      "adapted to the Sinefil plugin runtime",
+      "copied from Anaforss/sinefil-hdfilmcehennemi@eaa4b67"
+    ],
+    "spdx": "MIT",
+    "license_note": "See LICENSES/hdfilmcehennemi.LICENSE"
+  },
+  {
     "file": "providers/hdfilmcehennemi2.js",
     "origin_repo": "F0Rextasy/bigbullapp-cs",
     "origin_sha": "5485c230d828cc8258b9a1d1c9abdcff0d7a1a70",
@@ -188,10 +205,11 @@
     "origin_id": "dizilife",
     "origin_version": "1.0.0",
     "originalSha256": "40b695483eeba7b13fc17b160a23ea6fa2e31a22955fdacf591625cb551b2223",
-    "vendoredSha256": "96e7c31e9524db8291e107d3eb4d192c172edfe79634291f5bd7221c74afb3dd",
+    "vendoredSha256": "274dabc4e1e818b73f90a1cf01b91015ed285c8f497ffba50e3ad4249cd8dad1",
     "modified": true,
     "modifications": [
-      "tmdb-key-removed"
+      "tmdb-key-removed",
+      "exact-title-and-year-match"
     ],
     "spdx": "NONE-FOUND",
     "license_note": "user-reported owner permission (2026-11-15); no upstream licence file",

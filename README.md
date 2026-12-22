@@ -1,16 +1,27 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.32.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.33.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 
 `https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/manifest.json`
 
+## Daraltılmış ana liste (1.0.33, 2026-12-22)
+Varsayılan `manifest.json` 6 sağlayıcı içerir: Vidmody, DiziLife, Dizibal, HDFilmCehennemi, DiziPod ve ÇizgiMax. Diğer 41 sağlayıcı silinmedi; `manifest.all-sources.json` içinde duruyor.
+
+Seçim ölçüme dayanır: 96 yapım (46 film, 50 dizi; 29'u yerli) denendi, akış listesinin ve ilk video parçasının açıldığı kontrol edildi. Bu, uygulama içi oynatma kabulü değildir.
+- Vidmody 69, DiziLife 65, Dizibal 58, DiziPod 36 yapımda akış verdi. Dördü birlikte 86 yapımı karşılar; denenen bütün sağlayıcıların toplamı 87'dir (fark: Arka Sokaklar, yalnızca Anthology Dizi).
+- HDFilmDelisi, SinemaCX, M3U Birleşik ve Anthology M3U, Vidmody ile aynı video sunucusunu kullanır.
+- Yerli dizilerin çoğu yalnızca Dizibal'da bulundu. Denenen 20 yerli diziden 9'u hiçbir sağlayıcıda çıkmadı (ör. Yargı, Ezel, Kuruluş: Osman).
+- ÇizgiMax ayrı denenen 8 çizgi filmin 5'inde akış verdi; diğer dört kaynaktan yalnızca DiziPod birini buldu.
+- DiziLife 1.0.1: eşleşme artık ad birebir ve yıl ±1 ister. Önceden aynı adlı başka yılın filmini açabiliyordu.
+- HDFilmCehennemi kullanıcı isteğiyle eklendi. Site bot doğrulaması istediğinde kaynak dönmez; ölçümde düz isteklerle akış alınamadı.
+
 ## Dürüst durum
 - Dizi araması bazı sağlayıcılarda benzer addaki ilk sonucu veya başka sezondaki aynı bölüm numarasını seçebiliyordu. 1.0.27, bu yollarda ad, sezon ve bölüm eşleşmesini sıkılaştırır. YouTube yedekleri bölüm başlığını karşılaştırır ve sunulan en yüksek sesli MP4 kalitesini seçer.
-- Varsayılan `manifest.json` 39 sağlayıcı içerir. TvDiziler kaldırıldı. ÇizgiVeDizi, PuhuTV ve FullHDFilmizlesene kod düzeltmelerinin ardından ana kataloğa eklendi. Bu üç kaynağın canlı oynatması henüz doğrulanmadı. FilmMakinesi, CinemaCity, SezonlukDizi, SineWix, RecTV, NetMirror ve YouTube Dizi & Film tam katalogda korunuyor. Animeye özel kaynaklar geri eklenmedi. Lanettirr servisi gerekmez. Dizibal ve TMDB ile eşleştirme yapan diğer sağlayıcılar için TMDB API anahtarı gerekir.
-- `manifest.all-sources.json` 46 benzersiz kaynağı `enabled: true` ile listeler. Her biri doğrudan `providers/` altında tek JS dosyasıdır; kaynak depolarına göre alt klasör yoktur. Aynı oynatıcıyı kullanıp farklı katalog sunan kaynaklar ayrı kaldı. Eşlemeler ve kaldırılan dosyaların geçmişteki konumu `CANONICAL.json` içinde kayıtlıdır. `manifest.alternates.json` artık yayımlanmıyor. Bu değişiklik canlı oynatma doğrulaması değildir.
+- FilmMakinesi, CinemaCity, SezonlukDizi, SineWix, RecTV, NetMirror ve YouTube Dizi & Film tam katalogda korunuyor. TvDiziler kaldırıldı. Animeye özel kaynaklar geri eklenmedi. Lanettirr servisi gerekmez. TMDB ile eşleştirme yapan sağlayıcılar için TMDB API anahtarı gerekir.
+- `manifest.all-sources.json` 47 benzersiz kaynağı `enabled: true` ile listeler. Her biri doğrudan `providers/` altında tek JS dosyasıdır; kaynak depolarına göre alt klasör yoktur. Aynı oynatıcıyı kullanıp farklı katalog sunan kaynaklar ayrı kaldı. Eşlemeler ve kaldırılan dosyaların geçmişteki konumu `CANONICAL.json` içinde kayıtlıdır. `manifest.alternates.json` artık yayımlanmıyor. Bu değişiklik canlı oynatma doğrulaması değildir.
 - Tam liste çalışıyor anlamına gelmez; yalnızca 5 aday doğrulama sürecinden geçmiştir, diğerlerinin durumu bilinmiyor/doğrulanmadı.
 - `manifest.verified.json`: testlerde akış URL'si üreten 5 sağlayıcı. `manifest.quarantine.json`: 42 kısmi veya doğrulanmamış sağlayıcı.
 - HDFilmCehennemi2 1.0.28, hdfilmcehennemi2.biz üzerinden film ve dizilere erişir. Farklı sezonlarda doğru bölüm sayfasını bulur. Oynatıcı verisi olmayan sayfalarda kaynak dönmez.
@@ -90,4 +101,4 @@ Tercih edilen Dzen sunucusu (etiket önceliği; asıl tür yönlendirme sonrası
 - Bilinen, düzeltilmeyen: bazı bölümler yalnız Google Drive ya da telif engelli Sibnet sunucusu sunuyor (ör. SüngerBob 1x1, Naruto 1x1); bunlarda kaynak çıkmaz.
 
 ## Kaldırılanlar (1.0.11)
-FilmModu, DDiziBox ve HDFilmCehennemi kullanıcı isteğiyle depodan kaldırıldı (git geçmişinde durur). Daha önce kurulmuş kopyalar kullanıcının cihazında kalabilir; uygulamadan elle silinebilir.
+FilmModu, DDiziBox ve HDFilmCehennemi kullanıcı isteğiyle depodan kaldırıldı (git geçmişinde durur). HDFilmCehennemi 1.0.33'te yeni bir uygulamayla geri eklendi. Daha önce kurulmuş kopyalar kullanıcının cihazında kalabilir; uygulamadan elle silinebilir.

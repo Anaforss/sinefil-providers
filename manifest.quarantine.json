@@ -1,9 +1,29 @@
 {
   "name": "Sinefil Repository (karantina)",
-  "version": "1.0.32",
+  "version": "1.0.33",
   "description": "Kararsız / kısmi / doğrulanmamış sağlayıcılar. Varsayılan içe aktarma için DEĞİL.",
   "author": "Sinefil (kaynak: falsisdev/anthology, fmustafayaman/turkish-nuvio, Wekmed/nuvio ve mooncrown04/nuviotr [kullanıcı bildirimli izin])",
   "scrapers": [
+    {
+      "id": "hdfilmcehennemi",
+      "name": "HDFilmCehennemi",
+      "description": "HDFilmCehennemi.is üzerinden Türkçe dublajlı ve altyazılı film ve diziler. Site bot doğrulaması isterse boş döner.",
+      "version": "1.0.3",
+      "author": "enXov / Batuhan4 (Sinefil uyarlaması)",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/hdfilmcehennemi.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "tr"
+      ]
+    },
     {
       "id": "filmmakinesi-wekmed",
       "name": "FilmMakinesi (wekmed)",
@@ -161,7 +181,7 @@
       "id": "dizilife-wekmed",
       "name": "DiziLife (wekmed)",
       "description": "Türk dizi ve filmler — Türkçe & İngilizce ses + altyazı",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Wekmed",
       "supportedTypes": [
         "movie",

@@ -28,7 +28,9 @@ function get(url, referer) {
 
 var TR_MAP = {"ğ":"g","ü":"u","ş":"s","ı":"i","ö":"o","ç":"c","Ğ":"g","Ü":"u","Ş":"s","İ":"i","Ö":"o","Ç":"c"};
 function trSlug(s) {
-  return s.replace(/[ğüşıöçĞÜŞİÖÇ]/g, function(c) { return TR_MAP[c] || c; })
+  s = String(s || "").replace(/[ğüşıöçĞÜŞİÖÇ]/g, function(c) { return TR_MAP[c] || c; });
+  if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return s
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
@@ -43,6 +45,7 @@ function getTmdbInfo(tmdbId, mediaType) {
       return {
         title:     (d.name || d.title || "").trim(),
         origTitle: (d.original_name || d.original_title || "").trim(),
+        year:      parseInt(d.first_air_date || d.release_date || "", 10) || 0,
       };
     });
 }
@@ -231,43 +234,45 @@ function extractPlayerUrl(html){
   return m?m[1]:null;
 }
 
-function similarity(a,b){
-  if(!a||!b)return 0;
-  a=a.toLowerCase();b=b.toLowerCase();
-  if(a===b)return 1;
-  if(a.indexOf(b)!==-1||b.indexOf(a)!==-1)return 0.8;
-  var aw=a.split(/\s+/),bw=b.split(/\s+/),c=0;
-  aw.forEach(function(w){if(bw.indexOf(w)!==-1&&w.length>1)c++;});
-  return c/Math.max(aw.length,bw.length);
+// Ad birebir, yıl ±1 tutmalı. TMDB yılı biliniyorken sayfada yıl yoksa eşleşme sayılmaz.
+function yearMatches(found,wanted){
+  return !wanted||(!!found&&Math.abs(found-wanted)<=1);
 }
 
-function trySlug(slug,season,episode,mediaType){
-  var url=mediaType==="movie"
+function filmYear(html){
+  var m=html.match(/"@type":\s*"Movie"[\s\S]*?"datePublished":\s*"(\d{4})/);
+  return m?Number(m[1]):0;
+}
+
+function decodeEntities(s){
+  return s.replace(/&#0*39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,"&");
+}
+
+function trySlug(slug,season,episode,mediaType,year){
+  var movie=mediaType==="movie";
+  var url=movie
     ?BASE_URL+"/film/"+slug
     :BASE_URL+"/dizi/"+slug+"/sezon/"+season+"/bolum/"+episode;
   return get(url,BASE_URL+"/")
     .then(function(html){
+      if(movie&&!yearMatches(filmYear(html),year))return null;
       var p=extractPlayerUrl(html);
       return p?{playerUrl:p,pageUrl:url}:null;
     })
     .catch(function(){return null;});
 }
 
-function searchSlug(info,mediaType){
-  var q=info.title||info.origTitle;
-  return get(BASE_URL+"/ara?q="+encodeURIComponent(q),BASE_URL+"/")
+function searchSlug(query,names,year,mediaType){
+  return get(BASE_URL+"/ara?q="+encodeURIComponent(query),BASE_URL+"/")
     .then(function(html){
-      var prefix=mediaType==="movie"?"/film/":"/dizi/";
-      var re2=new RegExp("href=[\"']"+prefix+"([^\"'/]+)[\"']","g");
-      var seen={},results=[],m;
-      while((m=re2.exec(html))!==null)if(!seen[m[1]]){seen[m[1]]=1;results.push(m[1]);}
-      var best=null,bestScore=0.25;
-      results.forEach(function(sl){
-        var s=Math.max(similarity(sl.replace(/-/g," "),(info.title||"").toLowerCase()),
-                       similarity(sl.replace(/-/g," "),(info.origTitle||"").toLowerCase()));
-        if(s>bestScore){bestScore=s;best=sl;}
-      });
-      return best;
+      var re=new RegExp("<a\\b[^>]*href=[\"'](?:https?://[^\"'/]+)?/"+(mediaType==="movie"?"film":"dizi")+"/([^\"'/]+)[\"'][^>]*>([\\s\\S]*?)</a>","g");
+      var m;
+      while((m=re.exec(html))!==null){
+        var title=m[2].match(/data-fallback-title="([^"]*)"/);
+        var shown=m[2].match(/<span[^>]*>\s*((?:19|20)\d{2})\s*<\/span>/);
+        if(title&&names.indexOf(trSlug(decodeEntities(title[1])))!==-1&&yearMatches(shown?Number(shown[1]):0,year))return m[1];
+      }
+      return null;
     })
     .catch(function(){return null;});
 }
@@ -281,21 +286,23 @@ function getStreams(tmdbId,mediaType,season,episode){
   return getTmdbInfo(tmdbId,mediaType)
     .then(function(info){
       console.log("[DiziLife] "+info.title+" / "+info.origTitle);
-      var slugs=[];
-      var s1=trSlug(info.origTitle),s2=trSlug(info.title);
-      if(s1)slugs.push(s1);
-      if(s2&&s2!==s1)slugs.push(s2);
+      var queries=[info.title,info.origTitle].filter(function(q,i,all){return q&&all.indexOf(q)===i;});
+      var names=queries.map(trSlug).filter(Boolean);
+      // Film sayfası yılını taşır; dizi bölüm sayfası taşımaz, bu yüzden dizi yalnızca arama kartından seçilir.
+      var steps=mediaType==="movie"?names.map(function(slug){
+        return function(){return trySlug(slug,season,episode,mediaType,info.year);};
+      }):[];
+      queries.forEach(function(q){
+        steps.push(function(){
+          return searchSlug(q,names,info.year,mediaType).then(function(found){
+            return found?trySlug(found,season,episode,mediaType,info.year):null;
+          });
+        });
+      });
 
       function tryNext(i){
-        if(i>=slugs.length){
-          return searchSlug(info,mediaType).then(function(found){
-            if(!found)return null;
-            console.log("[DiziLife] Arama: "+found);
-            return trySlug(found,season,episode,mediaType);
-          });
-        }
-        return trySlug(slugs[i],season,episode,mediaType)
-          .then(function(r){return r||tryNext(i+1);});
+        if(i>=steps.length)return Promise.resolve(null);
+        return steps[i]().then(function(r){return r||tryNext(i+1);});
       }
       return tryNext(0);
     })
