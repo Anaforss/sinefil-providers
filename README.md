@@ -1,6 +1,6 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.35.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.36.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
@@ -11,13 +11,11 @@ Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 
 TV2 1.0.27, aramada doğrudan dizi kartı çıkmadığında aynı adlı bölüm kartından dizi arşivine ulaşır. Bölüm listesi tarih sırasına göre sayfalanır ve yalnızca istenen bölüm bağlantısı seçilir. İkinci ve sonraki sezonlar toplam bölüm numarasıyla eşleştirilir. Sihirli Annem, Yalan Dünya, Arka Sokaklar ve Yaprak Dökümü için sekiz canlı kaynak erişimi senaryosu doğrulandı.
 
-## Güncel ana liste (1.0.35)
+## Güncel ana liste (1.0.36)
 
-Ana manifest 9 sağlayıcı içerir: Vidmody, DiziLife, Dizibal, ATV, TV2, SelcukFlix, StarTV, HDFilmCehennemi2 ve TurkceCizgi. Animeye özel sağlayıcılar seçilmedi. ATV, TV2 ve StarTV kanalın dizi arşivlerini arar. TurkceCizgi Türkçe çizgi film arşividir.
+Ana manifest 10 sağlayıcı içerir: Vidmody, DiziLife, Dizibal, ATV, TV2, SelcukFlix, StarTV, HDFilmCehennemi, HDFilmCehennemi2 ve TurkceCizgi. Animeye özel sağlayıcılar seçilmedi. ATV, TV2 ve StarTV kanalın dizi arşivlerini arar. TurkceCizgi Türkçe çizgi film arşividir.
 
-WebView destekli HDFilmCehennemi v1.0.3 kendi manifest kimliğiyle çalışır ve ayrıca şu adres üzerinden kurulmalıdır:
-
-`https://raw.githubusercontent.com/anaforss/sinefil-hdfilmcehennemi/main/manifest.json`
+HDFilmCehennemi 1.0.3 ana listeden kurulabilir. WebView desteği Sinefil Sources kimliğini tanıyan bir Sinefil sürümü gerektirir.
 
 Sinefil ve BigBull kataloglarında toplam 195 sağlayıcı incelendi. 501 ilk tarama ve 686 ayrıntılı doğrulama senaryosu planlandı. 23 ayrıntılı deneme hız sınırı nedeniyle atlandı. Beş yeni BigBull sağlayıcısı gerçek QuickJS çalışma zamanında erişilebilir medya kaynağı verdi. Kaynak erişimi ve tam oynatma ayrı doğrulamalardır.
 

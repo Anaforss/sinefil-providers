@@ -1,13 +1,13 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.35",
-  "description": "Sinefil tam kaynak kataloğu: 52 sağlayıcı; ana listede olmayan 43 kaynak burada korunur.",
+  "version": "1.0.36",
+  "description": "Sinefil tam kaynak kataloğu: 52 sağlayıcı; ana listede olmayan 42 kaynak burada korunur.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
     {
       "id": "hdfilmcehennemi",
       "name": "HDFilmCehennemi",
-      "description": "HDFilmCehennemi.is üzerinden Türkçe dublajlı ve altyazılı film ve diziler. Site bot doğrulaması isterse boş döner.",
+      "description": "HDFilmCehennemi.is üzerinden Türkçe dublajlı ve altyazılı film ve diziler. Uyumlu Sinefil sürümlerinde WebView desteklenir.",
       "version": "1.0.3",
       "author": "enXov / Batuhan4 (Sinefil uyarlaması)",
       "supportedTypes": [
