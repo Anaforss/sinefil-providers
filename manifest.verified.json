@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Repository",
-  "version": "1.0.38",
+  "version": "1.0.39",
   "description": "QuickJS çalışma zamanı denetimlerinde akış üreten veya akış erişimi doğrulanan 12 sağlayıcı. Tam oynatma ayrıca doğrulanmadı.",
   "author": "Sinefil (kaynak: falsisdev/anthology, fmustafayaman/turkish-nuvio, Wekmed/nuvio ve mooncrown04/nuviotr [kullanıcı bildirimli izin], BigBullApp [MIT])",
   "scrapers": [
@@ -182,7 +182,7 @@
       "id": "dizibal",
       "name": "Dizibal",
       "description": "Türkçe dublaj/altyazılı film, dizi ve anime kaynağı — dizibal.icu",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "author": "turkish-nuvio",
       "supportedTypes": [
         "movie",

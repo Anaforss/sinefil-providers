@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.38",
+  "version": "1.0.39",
   "description": "12 sağlayıcı: film, yerli/yabancı dizi ve Türkçe çizgi film. HDFilmCehennemi uyumlu Sinefil sürümlerinde WebView kullanabilir.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
@@ -51,7 +51,7 @@
       "id": "dizibal",
       "name": "Dizibal",
       "description": "Türkçe dublaj/altyazılı film, dizi ve anime kaynağı — dizibal.icu",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "author": "turkish-nuvio",
       "supportedTypes": [
         "movie",

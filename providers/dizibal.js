@@ -56,7 +56,12 @@ var __async = (__this, __arguments, generator) => {
 
 // src/shared/http.js
 var DEFAULT_TIMEOUT_MS = 15e3;
+// Sinefil 1.1.72 ve öncesi, iptal edilmiş zamanlayıcıların da dolmasını bekler: 1 saniyede hazır olan sonuç
+// 15 saniye geç gelir ve dublaj araması onu atar. Orada zamanlayıcı kurulmaz; süreyi uygulama sınırlar.
+var TIMERS_HOLD_RESULT = typeof __plugin_sleep === "function";
 function timeoutSignal(ms = DEFAULT_TIMEOUT_MS) {
+  if (TIMERS_HOLD_RESULT)
+    return void 0;
   try {
     if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
       return AbortSignal.timeout(ms);
@@ -81,7 +86,7 @@ function timeoutSignal(ms = DEFAULT_TIMEOUT_MS) {
   return void 0;
 }
 function withTimeout(promise, ms = DEFAULT_TIMEOUT_MS, label = "") {
-  if (typeof setTimeout !== "function") {
+  if (TIMERS_HOLD_RESULT || typeof setTimeout !== "function") {
     return Promise.resolve(promise);
   }
   let timer = null;
@@ -328,7 +333,7 @@ var SITE_HEADERS = {
 };
 
 // src/dizibal/index.js
-var VERSION = "1.4.1";
+var VERSION = "1.4.2";
 var TR_ASCII_MAP = {
   "\xE7": "c",
   "\xC7": "c",

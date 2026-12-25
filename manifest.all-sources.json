@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.38",
+  "version": "1.0.39",
   "description": "Sinefil tam kaynak kataloğu: 52 sağlayıcı; ana listede olmayan 40 kaynak burada korunur.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
@@ -1322,7 +1322,7 @@
       "id": "dizibal",
       "name": "Dizibal",
       "description": "Türkçe dublaj/altyazılı film, dizi ve anime kaynağı — dizibal.icu",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "author": "turkish-nuvio",
       "supportedTypes": [
         "movie",

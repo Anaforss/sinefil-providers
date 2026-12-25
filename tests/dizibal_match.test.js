@@ -10,7 +10,7 @@ const stream = `${player}/api/stream.php?v=1`;
 const page = slug => `<div data-player-type="embed" data-pv="${slug}"></div><script src="${player}/assets/js/core.js"></script>`;
 const item = (kind, slug, title, year, alt = null) => ({ type: kind, title, alt, year, url: `${site}/${kind}/${slug}`, poster: `${site}/storage/tmdb/posters/w780/${slug}.webp` });
 
-function run(info, results, pages, args) {
+function run(info, results, pages, args, globals = {}) {
   const opened = [];
   const context = vm.createContext({
     module: { exports: {} }, TMDB_API_KEY: 'fixture', console: { log() {}, warn() {}, error() {} },
@@ -26,6 +26,7 @@ function run(info, results, pages, args) {
       opened.push(key);
       return pages.includes(key) ? new Response(page(key)) : new Response('', { status: 404 });
     },
+    ...globals,
   });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../providers/dizibal.js'), 'utf8'), context);
   return context.module.exports.getStreams(...args).then(streams => ({ streams: [...streams], opened }));
@@ -69,4 +70,17 @@ test('series and anime open the requested episode', async () => {
   const evil = { name: 'Resident Evil: Infinite Darkness', original_name: 'x', first_air_date: '2021-07-08' };
   const anime = await run(evil, { anime: [item('anime', 'resident-evil-infinite-darkness', 'RESIDENT EVIL: Infinite Darkness', 2021)] }, ['/anime/resident-evil-infinite-darkness/season/1/episode/1'], ['1', 'tv', 1, 1]);
   assert.equal(anime.streams.length, 1);
+});
+
+// Sinefil 1.1.72 waits for every timer a plugin starts, cleared ones too: 15 s late, the dub search dropped the result.
+test('no timer is started where timers hold the result back', async () => {
+  const count = async (extra) => {
+    let started = 0;
+    const setTimeoutCounted = (...a) => { started++; return setTimeout(...a); };
+    const { streams } = await run(baba, { movies: babas }, ['/movie/baba'], ['238', 'movie'], { setTimeout: setTimeoutCounted, ...extra });
+    assert.equal(streams.length, 1);
+    return started;
+  };
+  assert.equal(await count({ __plugin_sleep: async () => {} }), 0);
+  assert.ok(await count({}) > 0);
 });

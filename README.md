@@ -1,11 +1,15 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.38.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.39.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 
 `https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/manifest.json`
+
+## Dizibal gecikmesi (1.0.39, 2026-12-25)
+
+Dizibal 1.4.2, Sinefil içinde zamanlayıcı kurmaz. Sinefil 1.1.72 ve öncesi, eklentinin iptal ettiği zamanlayıcıların da dolmasını beklediği için 1 saniyede hazır olan sonuç 15 saniye geç geliyor, dublaj araması da onu atıyordu. Kurulu 1.1.72'nin motorunda denendi: Dark, Silo ve Inception'da 1.4.1 hiç çıkmadı, 1.4.2 üçünde de 2-4 saniyede çıktı.
 
 ## Dizibal yeni adresi (1.0.37, 2026-12-25)
 
@@ -15,7 +19,7 @@ Dizibal 1.4.1, sitenin yeni adresi dizibal.icu'yu kullanır; eski dizibal.org ya
 
 TV2 1.0.27, aramada doğrudan dizi kartı çıkmadığında aynı adlı bölüm kartından dizi arşivine ulaşır. Bölüm listesi tarih sırasına göre sayfalanır ve yalnızca istenen bölüm bağlantısı seçilir. İkinci ve sonraki sezonlar toplam bölüm numarasıyla eşleştirilir. Sihirli Annem, Yalan Dünya, Arka Sokaklar ve Yaprak Dökümü için sekiz canlı kaynak erişimi senaryosu doğrulandı.
 
-## Güncel ana liste (1.0.38)
+## Güncel ana liste (1.0.39)
 
 Ana manifest 12 sağlayıcı içerir: Vidmody, DiziLife, Dizibal, ATV, TV2, SelcukFlix, StarTV, HDFilmCehennemi, HDFilmCehennemi2, TurkceCizgi, SineWix ve YabancıDizi. Animeye özel sağlayıcılar seçilmedi. ATV, TV2 ve StarTV kanalın dizi arşivlerini arar. TurkceCizgi Türkçe çizgi film arşividir.
 
