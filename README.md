@@ -1,6 +1,6 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.39.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.40.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
@@ -19,11 +19,13 @@ Dizibal 1.4.1, sitenin yeni adresi dizibal.icu'yu kullanır; eski dizibal.org ya
 
 TV2 1.0.27, aramada doğrudan dizi kartı çıkmadığında aynı adlı bölüm kartından dizi arşivine ulaşır. Bölüm listesi tarih sırasına göre sayfalanır ve yalnızca istenen bölüm bağlantısı seçilir. İkinci ve sonraki sezonlar toplam bölüm numarasıyla eşleştirilir. Sihirli Annem, Yalan Dünya, Arka Sokaklar ve Yaprak Dökümü için sekiz canlı kaynak erişimi senaryosu doğrulandı.
 
-## Güncel ana liste (1.0.39)
+## Güncel ana liste (1.0.40)
 
-Ana manifest 12 sağlayıcı içerir: Vidmody, DiziLife, Dizibal, ATV, TV2, SelcukFlix, StarTV, HDFilmCehennemi, HDFilmCehennemi2, TurkceCizgi, SineWix ve YabancıDizi. Animeye özel sağlayıcılar seçilmedi. ATV, TV2 ve StarTV kanalın dizi arşivlerini arar. TurkceCizgi Türkçe çizgi film arşividir.
+Ana manifest 11 sağlayıcı içerir: Vidmody, DiziLife, Dizibal, ATV, TV2, SelcukFlix, StarTV, HDFilmCehennemi, HDFilmCehennemi2, TurkceCizgi ve YabancıDizi. Animeye özel sağlayıcılar seçilmedi. ATV, TV2 ve StarTV kanalın dizi arşivlerini arar. TurkceCizgi Türkçe çizgi film arşividir.
 
-SineWix ve YabancıDizi kullanıcı isteğiyle eklendi. SineWix paneli, depoda bulunmayan bir anahtar istediği için denemelerde 403 verdi ve akış dönmedi. YabancıDizi 1.8.43 yalnızca Türkçe dublajlı kaynağı getirir; dublajı olmayan bölümde boş döner. Uygulamada kaynak getirdiğini kullanıcı bildirdi, ama sitesi zaman zaman Cloudflare doğrulaması isteyebilir. Bu korumalar aşılmaz.
+SineWix 1.0.40'ta ana listeden çıkarıldı, tam katalogda duruyor. Paneli, depoda bulunmayan bir anahtar istediği için her aramada 403 veriyordu. 2026-12-25'te GitHub'daki yirmi kopyaya bakıldı: güncel olanlar SineWix uygulamasının gizli anahtarını kullanıyor, anahtarsız olanların adresleri kapanmış.
+
+YabancıDizi kullanıcı isteğiyle eklendi. YabancıDizi 1.8.43 yalnızca Türkçe dublajlı kaynağı getirir; dublajı olmayan bölümde boş döner. Uygulamada kaynak getirdiğini kullanıcı bildirdi, ama sitesi zaman zaman Cloudflare doğrulaması isteyebilir. Bu korumalar aşılmaz.
 
 HDFilmCehennemi 1.0.3 ana listeden kurulabilir. WebView desteği Sinefil Sources kimliğini tanıyan bir Sinefil sürümü gerektirir.
 
