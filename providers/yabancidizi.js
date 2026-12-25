@@ -441,7 +441,6 @@ function extractStreamsFromEpisodePage(epUrl) {
       if (!epRes.ok || episodePath(epRes.url || epUrl) !== episodePath(epUrl)) return [];
       var html = yield epRes.text();
       var dlRegex = /<a[^>]+href=["'](https?:\/\/vidmoly\.[a-z0-9]+\/dl\/([a-zA-Z0-9_-]+))["'][^>]*>([\s\S]*?)<\/a>/gi;
-      var vmRegex = /vidmoly\.[a-z0-9]+\/(?:dl\/|embed-)([a-zA-Z0-9_-]+)/gi;
       var streams = [];
       var seenUrls = /* @__PURE__ */ new Set();
       var seenIds = /* @__PURE__ */ new Set();
@@ -449,11 +448,10 @@ function extractStreamsFromEpisodePage(epUrl) {
       while ((m = dlRegex.exec(html)) !== null) {
         var vidId = m[2];
         var label = m[3].replace(/<[^>]+>/g, "").trim();
-        if (seenIds.has(vidId)) continue;
+        // Yalnızca Türkçe dublaj istenir; altyazılı ve dili yazmayan oynatıcılar alınmaz.
+        if (!/dublaj/i.test(label) || seenIds.has(vidId)) continue;
         seenIds.add(vidId);
-        var langText = "T\xFCrk\xE7e Altyaz\u0131l\u0131";
-        if (/dublaj/i.test(label)) langText = "T\xFCrk\xE7e Dublaj";
-        else if (/ingilizce/i.test(label)) langText = "\u0130ngilizce Altyaz\u0131l\u0131";
+        var langText = "T\xFCrk\xE7e Dublaj";
         var embedUrl = "https://vidmoly.biz/embed-" + vidId + ".html";
         try {
           var vmRes = yield safeFetch(embedUrl, {
@@ -490,46 +488,6 @@ function extractStreamsFromEpisodePage(epUrl) {
             }
           }
         } catch (err) {
-        }
-      }
-      while ((m = vmRegex.exec(html)) !== null) {
-        var vidId2 = m[1];
-        if (seenIds.has(vidId2)) continue;
-        seenIds.add(vidId2);
-        var embedUrl2 = "https://vidmoly.biz/embed-" + vidId2 + ".html";
-        try {
-          var vmRes2 = yield safeFetch(embedUrl2, {
-            headers: {
-              "User-Agent": HEADERS["User-Agent"],
-              "Referer": BASE_URL + "/"
-            }
-          });
-          if (vmRes2.ok) {
-            var vmHtml2 = yield vmRes2.text();
-            var m3u8Match2 = vmHtml2.match(/file\s*:\s*['"](https?:\/\/[^'"<>]+\.m3u8[^'"<>]*)['"]/i);
-            if (m3u8Match2 && !seenUrls.has(m3u8Match2[1])) {
-              seenUrls.add(m3u8Match2[1]);
-              var vmHeaders2 = {
-                "User-Agent": HEADERS["User-Agent"],
-                "Referer": "https://vidmoly.biz/"
-              };
-              streams.push({
-                name: "Yabanc\u0131Dizi",
-                title: "\u231C Yabanc\u0131Dizi \u231F | VidMoly (1080p HLS)",
-                url: m3u8Match2[1],
-                quality: "1080p",
-                format: "hls",
-                isHls: true,
-                headers: vmHeaders2,
-                behaviorHints: {
-                  notWebReady: true,
-                  proxyHeaders: { request: vmHeaders2 }
-                },
-                provider: "yabancidizi"
-              });
-            }
-          }
-        } catch (e) {
         }
       }
       return streams;

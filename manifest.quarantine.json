@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Repository (karantina)",
-  "version": "1.0.37",
+  "version": "1.0.38",
   "description": "Kararsız / kısmi / doğrulanmamış sağlayıcılar. Varsayılan içe aktarma için DEĞİL.",
   "author": "Sinefil (kaynak: falsisdev/anthology, fmustafayaman/turkish-nuvio, Wekmed/nuvio ve mooncrown04/nuviotr [kullanıcı bildirimli izin])",
   "scrapers": [
@@ -764,8 +764,8 @@
     {
       "id": "yabancidizi",
       "name": "YabancıDizi",
-      "description": "YabancıDizi arşivi üzerinden Türkçe Dublaj ve Altyazılı VidMoly 1080p master HLS akışları.",
-      "version": "1.8.42",
+      "description": "YabancıDizi arşivinden yalnızca Türkçe dublajlı diziler (VidMoly HLS).",
+      "version": "1.8.43",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -779,8 +779,7 @@
       ],
       "logo": "https://www.google.com/s2/favicons?domain=yabancidizi.news&sz=128",
       "contentLanguage": [
-        "tr",
-        "en"
+        "tr"
       ],
       "supportsExternalPlayer": true
     },

@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.37",
+  "version": "1.0.38",
   "description": "12 sağlayıcı: film, yerli/yabancı dizi ve Türkçe çizgi film. HDFilmCehennemi uyumlu Sinefil sürümlerinde WebView kullanabilir.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
@@ -265,8 +265,8 @@
     {
       "id": "yabancidizi",
       "name": "YabancıDizi",
-      "description": "YabancıDizi arşivi üzerinden Türkçe Dublaj ve Altyazılı VidMoly 1080p master HLS akışları.",
-      "version": "1.8.42",
+      "description": "YabancıDizi arşivinden yalnızca Türkçe dublajlı diziler (VidMoly HLS).",
+      "version": "1.8.43",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -280,8 +280,7 @@
       ],
       "logo": "https://www.google.com/s2/favicons?domain=yabancidizi.news&sz=128",
       "contentLanguage": [
-        "tr",
-        "en"
+        "tr"
       ],
       "supportsExternalPlayer": true
     }

@@ -1,6 +1,6 @@
 {
   "name": "Sinefil Sources",
-  "version": "1.0.37",
+  "version": "1.0.38",
   "description": "Sinefil tam kaynak kataloğu: 52 sağlayıcı; ana listede olmayan 40 kaynak burada korunur.",
   "author": "Sinefil (kaynaklar: SOURCES.json)",
   "scrapers": [
@@ -848,8 +848,8 @@
     {
       "id": "yabancidizi",
       "name": "YabancıDizi",
-      "description": "YabancıDizi arşivi üzerinden Türkçe Dublaj ve Altyazılı VidMoly 1080p master HLS akışları.",
-      "version": "1.8.42",
+      "description": "YabancıDizi arşivinden yalnızca Türkçe dublajlı diziler (VidMoly HLS).",
+      "version": "1.8.43",
       "author": "falsisdev",
       "supportedTypes": [
         "movie",
@@ -863,8 +863,7 @@
       ],
       "logo": "https://www.google.com/s2/favicons?domain=yabancidizi.news&sz=128",
       "contentLanguage": [
-        "tr",
-        "en"
+        "tr"
       ],
       "supportsExternalPlayer": true
     },

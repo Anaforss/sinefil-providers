@@ -1,6 +1,6 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.37.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.38.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
@@ -15,11 +15,11 @@ Dizibal 1.4.1, sitenin yeni adresi dizibal.icu'yu kullanır; eski dizibal.org ya
 
 TV2 1.0.27, aramada doğrudan dizi kartı çıkmadığında aynı adlı bölüm kartından dizi arşivine ulaşır. Bölüm listesi tarih sırasına göre sayfalanır ve yalnızca istenen bölüm bağlantısı seçilir. İkinci ve sonraki sezonlar toplam bölüm numarasıyla eşleştirilir. Sihirli Annem, Yalan Dünya, Arka Sokaklar ve Yaprak Dökümü için sekiz canlı kaynak erişimi senaryosu doğrulandı.
 
-## Güncel ana liste (1.0.37)
+## Güncel ana liste (1.0.38)
 
 Ana manifest 12 sağlayıcı içerir: Vidmody, DiziLife, Dizibal, ATV, TV2, SelcukFlix, StarTV, HDFilmCehennemi, HDFilmCehennemi2, TurkceCizgi, SineWix ve YabancıDizi. Animeye özel sağlayıcılar seçilmedi. ATV, TV2 ve StarTV kanalın dizi arşivlerini arar. TurkceCizgi Türkçe çizgi film arşividir.
 
-SineWix ve YabancıDizi kullanıcı isteğiyle eklendi ve çoğu zaman boş dönebilir. SineWix paneli, depoda bulunmayan bir anahtar istediği için denemelerde 403 verdi ve akış dönmedi. YabancıDizi sitesi Cloudflare doğrulaması istiyor; denemelerde yalnızca Dark için akış geldi. Bu korumalar aşılmaz.
+SineWix ve YabancıDizi kullanıcı isteğiyle eklendi. SineWix paneli, depoda bulunmayan bir anahtar istediği için denemelerde 403 verdi ve akış dönmedi. YabancıDizi 1.8.43 yalnızca Türkçe dublajlı kaynağı getirir; dublajı olmayan bölümde boş döner. Uygulamada kaynak getirdiğini kullanıcı bildirdi, ama sitesi zaman zaman Cloudflare doğrulaması isteyebilir. Bu korumalar aşılmaz.
 
 HDFilmCehennemi 1.0.3 ana listeden kurulabilir. WebView desteği Sinefil Sources kimliğini tanıyan bir Sinefil sürümü gerektirir.
 

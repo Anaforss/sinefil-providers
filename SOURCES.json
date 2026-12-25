@@ -541,11 +541,12 @@
     "origin_id": "yabancidizi",
     "origin_version": "1.8.39",
     "originalSha256": "e6966a0f80234193a7da6979fa8bc105ce37915a2e3c0e2a8270bbd6de2da110",
-    "vendoredSha256": "9e06e4c8ef1cca27d9485ce1dff7cd2c6bc627a4a87cebc8cbc87ad17d0b7f7f",
+    "vendoredSha256": "389ed5677230c324bbced943ce4c0179339dec719522f03d449b8d9dde5958da",
     "modified": true,
     "modifications": [
       "tmdb-key-removed",
       "yabancidizi-skip-movies-for-episodes",
+      "yabancidizi-turkish-dub-only",
       "strict-series-and-episode-matching",
       "sinefil-hosted-runtime-assets"
     ],
