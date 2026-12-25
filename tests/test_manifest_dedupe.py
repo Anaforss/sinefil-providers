@@ -63,7 +63,7 @@ class T(unittest.TestCase):
         full = {x["id"]: x for x in self.s}
         self.assertEqual(len(full), 52)
         self.assertEqual([x["id"] for x in self.main],
-                         ["vidmody", "dizilife-wekmed", "dizibal", "atv", "tv2", "selcukflix", "startv", "hdfilmcehennemi", "hdfilmcehennemi2", "turkcecizgi"])
+                         ["vidmody", "dizilife-wekmed", "dizibal", "atv", "tv2", "selcukflix", "startv", "hdfilmcehennemi", "hdfilmcehennemi2", "turkcecizgi", "sinewix", "yabancidizi"])
         self.assertEqual(full["cizgimax-wekmed"]["version"], "1.0.8")
         for x in self.main: self.assertEqual(x, full[x["id"]])
         self.assertEqual(J("manifest.json")["version"], J("manifest.all-sources.json")["version"])

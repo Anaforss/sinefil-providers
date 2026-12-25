@@ -1,19 +1,25 @@
 # Sinefil Sources
 
-Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.36.
+Sinefil için sağlayıcı (kaynak) paketi, sürüm 1.0.37.
 
 ## İçe aktarma
 Sinefil > Eklentiler > Sağlayıcı deposu ekle alanına şu adresi girin:
 
 `https://raw.githubusercontent.com/Anaforss/sinefil-providers/main/manifest.json`
 
+## Dizibal yeni adresi (1.0.37, 2026-12-25)
+
+Dizibal 1.4.1, sitenin yeni adresi dizibal.icu'yu kullanır; eski dizibal.org yanıt vermiyor (522). Sitenin arama yanıtı da değiştiği için uyarlandı: yıl artık `year` alanından okunur ve ±1 tutmalıdır, kartın ikinci adı (`alt`) da eşleşir, dizi isteğinde `anime` sonuçlarına da bakılır. Yılı birebir tutan yapım varken aynı adlı komşu yılın yapımı açılmaz (Baba 1972 / 1971). 13 canlı denemenin 11'inde akış ve ilk video parçası açıldı, ikisi sitede bulunamadı (Yalı Çapkını, One Piece 1999). Canlı eşleşme denetiminde 7 doğru, 0 yanlış; TMDB ad ve yılları elle girildi. Uygulama içi oynatma ayrıca denenmedi.
+
 ## TV2 bölüm araması (1.0.35)
 
 TV2 1.0.27, aramada doğrudan dizi kartı çıkmadığında aynı adlı bölüm kartından dizi arşivine ulaşır. Bölüm listesi tarih sırasına göre sayfalanır ve yalnızca istenen bölüm bağlantısı seçilir. İkinci ve sonraki sezonlar toplam bölüm numarasıyla eşleştirilir. Sihirli Annem, Yalan Dünya, Arka Sokaklar ve Yaprak Dökümü için sekiz canlı kaynak erişimi senaryosu doğrulandı.
 
-## Güncel ana liste (1.0.36)
+## Güncel ana liste (1.0.37)
 
-Ana manifest 10 sağlayıcı içerir: Vidmody, DiziLife, Dizibal, ATV, TV2, SelcukFlix, StarTV, HDFilmCehennemi, HDFilmCehennemi2 ve TurkceCizgi. Animeye özel sağlayıcılar seçilmedi. ATV, TV2 ve StarTV kanalın dizi arşivlerini arar. TurkceCizgi Türkçe çizgi film arşividir.
+Ana manifest 12 sağlayıcı içerir: Vidmody, DiziLife, Dizibal, ATV, TV2, SelcukFlix, StarTV, HDFilmCehennemi, HDFilmCehennemi2, TurkceCizgi, SineWix ve YabancıDizi. Animeye özel sağlayıcılar seçilmedi. ATV, TV2 ve StarTV kanalın dizi arşivlerini arar. TurkceCizgi Türkçe çizgi film arşividir.
+
+SineWix ve YabancıDizi kullanıcı isteğiyle eklendi ve çoğu zaman boş dönebilir. SineWix paneli, depoda bulunmayan bir anahtar istediği için denemelerde 403 verdi ve akış dönmedi. YabancıDizi sitesi Cloudflare doğrulaması istiyor; denemelerde yalnızca Dark için akış geldi. Bu korumalar aşılmaz.
 
 HDFilmCehennemi 1.0.3 ana listeden kurulabilir. WebView desteği Sinefil Sources kimliğini tanıyan bir Sinefil sürümü gerektirir.
 

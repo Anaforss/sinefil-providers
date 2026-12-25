@@ -319,7 +319,7 @@ function embedSubsSettingsLayout() {
 
 // src/dizibal/constants.js
 var DOMAIN_CANDIDATES = [
-  "https://dizibal.org"
+  "https://dizibal.icu"
 ];
 var SITE_HEADERS = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
@@ -328,7 +328,7 @@ var SITE_HEADERS = {
 };
 
 // src/dizibal/index.js
-var VERSION = "1.4.0";
+var VERSION = "1.4.1";
 var TR_ASCII_MAP = {
   "\xE7": "c",
   "\xC7": "c",
@@ -382,10 +382,6 @@ function suggest(domain, query) {
     return JSON.parse(text);
   });
 }
-function metaYear(meta) {
-  const match = String(meta || "").match(/(\d{4})/);
-  return match ? match[1] : "";
-}
 function posterKey(value) {
   const name = String(value || "").split("/").pop() || "";
   return name.replace(/\.[a-z0-9]+$/i, "");
@@ -394,21 +390,18 @@ function scoreItem(item, targets, year, posterPath) {
   const posterMatch = !!posterPath && posterKey(item.poster) === posterKey(posterPath);
   if (posterMatch)
     return 100;
-  const title = normalizeTitle(item.title);
-  if (!title || !targets.includes(title))
+  if (![item.title, item.alt].map(normalizeTitle).some((t) => t && targets.includes(t)))
     return null;
-  const itemYear = metaYear(item.meta);
-  if (year && itemYear) {
-    const diff = Math.abs(Number(itemYear) - Number(year));
-    if (diff > 1)
-      return null;
-    return diff === 0 ? 20 : 15;
-  }
-  return 10;
+  if (!year)
+    return 10;
+  const diff = Math.abs(Number(item.year) - Number(year));
+  if (!item.year || !(diff <= 1))
+    return null;
+  return diff === 0 ? 20 : 15;
 }
 function searchContent(type, titles, year, posterPath) {
   return __async(this, null, function* () {
-    const group = type === "tv" ? "series" : "movies";
+    const groups = type === "tv" ? ["series", "anime"] : ["movies"];
     const targets = titles.map(normalizeTitle).filter(Boolean);
     for (const domain of DOMAIN_CANDIDATES) {
       const byUrl = /* @__PURE__ */ new Map();
@@ -421,7 +414,7 @@ function searchContent(type, titles, year, posterPath) {
         } catch (e) {
           continue;
         }
-        for (const item of data && data[group] || []) {
+        for (const item of groups.flatMap((group) => data && data[group] || [])) {
           if (!item || !item.url || byUrl.has(item.url))
             continue;
           const score = scoreItem(item, targets, year, posterPath);
@@ -433,7 +426,9 @@ function searchContent(type, titles, year, posterPath) {
       }
       if (!reachable)
         continue;
-      const items = [...byUrl.values()].sort((a, b) => b.score - a.score).map((c) => c.item);
+      const found = [...byUrl.values()].sort((a, b) => b.score - a.score);
+      // Yılı birebir tutan yapım varsa, oynatıcısı olmasa bile aynı adlı komşu yıla düşülmez (Baba 1972 / 1971).
+      const items = found.filter((c) => c.score >= 20 || found[0].score < 20).map((c) => c.item);
       return { domain, items };
     }
     return { domain: null, items: [] };

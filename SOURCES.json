@@ -803,10 +803,12 @@
     "origin_id": "dizibal",
     "origin_version": "1.4.0",
     "originalSha256": "f09ee1942f1c73908cfff845c76393f6edad3c17f0a7fabb814e2e6c4ad60491",
-    "vendoredSha256": "cadc80cc119d8a47a50f6ba18835d3801e0ceae3421ce96647ea4a28361b98ca",
+    "vendoredSha256": "b1f9242d6ba496481815048b89a4a0be61f985a5c5f35d39850e4a3fc833b106",
     "modified": true,
     "modifications": [
-      "tmdb-key-removed"
+      "tmdb-key-removed",
+      "site-moved-to-dizibal-icu",
+      "strict-year-and-alternate-title-match"
     ],
     "spdx": "GPL-3.0",
     "license_note": "LICENSE GPL-3.0, Copyright (C) 2026 Mustafa Yaman.",
